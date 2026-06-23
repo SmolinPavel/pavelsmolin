@@ -1,0 +1,30 @@
+---
+import { localeLabels, locales, type AlternateLinks, type Locale } from '../i18n/config';
+import { useTranslations } from '../i18n/translations';
+
+interface Props {
+  locale: Locale;
+  alternates: AlternateLinks;
+}
+
+const { locale, alternates } = Astro.props;
+const t = useTranslations(locale);
+---
+
+<div class="flex items-center gap-1" aria-label={t.nav.language}>
+  {locales.map((item) => alternates[item] && (
+    <a
+      href={alternates[item]}
+      lang={item}
+      hreflang={item}
+      aria-current={item === locale ? 'page' : undefined}
+      aria-label={localeLabels[item]}
+      class:list={[
+        'rounded-full px-2.5 py-1.5 text-xs font-bold uppercase tracking-[0.08em] transition-colors',
+        item === locale ? 'bg-ink text-white' : 'text-muted hover:bg-surface hover:text-ink',
+      ]}
+    >
+      {item}
+    </a>
+  ))}
+</div>

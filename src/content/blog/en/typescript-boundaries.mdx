@@ -1,0 +1,23 @@
+---
+title: 'TypeScript gets valuable at the boundaries'
+description: 'Why strong runtime boundaries, narrow domain types, and explicit failure states matter more than adding types to every local variable.'
+language: 'en'
+translationKey: 'typescript-boundaries'
+pubDate: 2026-05-28
+author: 'Pavel Smolin'
+category: 'TypeScript'
+tags: ['TypeScript', 'Architecture', 'APIs']
+featured: true
+---
+
+TypeScript is most valuable where confidence is lowest: network responses, user input, environment configuration, database records, and messages from other systems.
+
+Inside a small function, the compiler already sees almost everything. At a system boundary, it sees only what we claim to be true.
+
+## Parse, then trust
+
+Treat external data as `unknown`. Parse it once at the edge, return a narrow domain type, and let the rest of the application operate on trusted values. This makes validation visible and prevents defensive checks from spreading through the codebase.
+
+Good boundaries also model failure explicitly. “The request failed” is rarely one useful state. Authentication failure, rate limiting, invalid data, and temporary unavailability need different product behavior.
+
+The result is not merely safer code. It is a system whose assumptions can be found, reviewed, and changed.

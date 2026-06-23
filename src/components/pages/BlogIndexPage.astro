@@ -1,0 +1,29 @@
+---
+import { getCollection } from 'astro:content';
+import { getLocalizedPath, type Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/translations';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getPublishedPosts } from '../../lib/blog';
+import ArticleCard from '../ArticleCard.astro';
+import Container from '../Container.astro';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale);
+const posts = getPublishedPosts(await getCollection('blog'), locale);
+---
+
+<BaseLayout {locale} title={t.seo.blogTitle} description={t.seo.blogDescription} canonicalPath={getLocalizedPath(locale, '/blog/')}>
+  <section class="border-b border-line py-20 sm:py-28 lg:py-36">
+    <Container>
+      <p class="eyebrow">{t.blog.eyebrow}</p>
+      <h1 class="mt-7 max-w-6xl text-[clamp(3.4rem,9vw,8rem)] font-bold leading-[0.88] tracking-[-0.07em]">{t.blog.title}</h1>
+      <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{t.blog.intro}</p>
+    </Container>
+  </section>
+  <section class="bg-surface py-20 sm:py-28">
+    <Container>
+      {posts.length ? <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{posts.map((post, index) => <ArticleCard {post} {locale} featured={index === 0} />)}</div> : <p class="rounded-2xl border border-line bg-white p-8 text-muted">{t.blog.empty}</p>}
+    </Container>
+  </section>
+</BaseLayout>

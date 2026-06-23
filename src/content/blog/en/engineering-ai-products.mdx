@@ -1,0 +1,39 @@
+---
+title: 'Engineering AI products beyond the impressive demo'
+description: 'A practical framework for turning an AI prototype into a dependable product with evaluation, observability, and thoughtful fallback paths.'
+language: 'en'
+translationKey: 'engineering-ai-products'
+pubDate: 2026-06-12
+author: 'Pavel Smolin'
+category: 'AI Engineering'
+tags: ['AI', 'Architecture', 'Product Engineering']
+featured: true
+---
+
+An AI demo answers one question: **can the model produce a compelling result once?** A product has to answer a harder one: can the whole system produce a useful result repeatedly, under real constraints, for real people?
+
+That gap is where most of the engineering lives.
+
+## Start with the decision, not the model
+
+Before choosing a model or framework, define the user decision the feature should improve. A support copilot might reduce time-to-resolution. A research assistant might improve the evidence behind an investment memo. These are measurable outcomes; “use an LLM” is not.
+
+Once the decision is clear, separate the system into three layers:
+
+1. **Context assembly** — selecting trustworthy, relevant information.
+2. **Inference** — giving the model a constrained job and structured output.
+3. **Product control** — validation, permissions, fallback paths, and user feedback.
+
+This decomposition keeps model behavior from leaking into every corner of the product.
+
+## Evaluation is part of the architecture
+
+Create a small, representative evaluation set before optimizing prompts. Include ordinary cases, edge cases, malicious inputs, and examples where the correct behavior is to decline. Run it whenever the prompt, context pipeline, model, or tool definitions change.
+
+Offline evaluation cannot predict every production interaction, but it gives the team a shared definition of “better.” Without that, iteration becomes a sequence of persuasive anecdotes.
+
+## Design graceful uncertainty
+
+Reliable AI products do not pretend uncertainty has disappeared. They expose sources, ask clarifying questions, constrain high-risk actions, and offer a deterministic route when confidence is low.
+
+The best AI interfaces feel less like magic and more like a capable colleague: fast, useful, and clear about what they know.

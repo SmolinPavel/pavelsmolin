@@ -1,5 +1,6 @@
-// Place any global data in this file.
-// You can import this data from anywhere in your site by using the `import` keyword.
-
-export const SITE_TITLE = 'Astro Blog';
-export const SITE_DESCRIPTION = 'Welcome to my website!';
+export const SITE_NAME = 'Pavel Smolin';
+export const SITE_URL = 'https://pavelsmolin.com';
+export const SITE_EMAIL = 'hello@pavelsmolin.com';
+export const SITE_TITLE = `${SITE_NAME} — Senior Software Engineer & Consultant`;
+export const SITE_DESCRIPTION =
+  'Senior software engineer and consultant building dependable web platforms, AI products, and blockchain applications.';

@@ -1,0 +1,43 @@
+---
+import { SITE_EMAIL, SITE_NAME } from '../../consts';
+import { getLocalizedPath, type Locale } from '../../i18n/config';
+import { useTranslations } from '../../i18n/translations';
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import Container from '../Container.astro';
+
+type Kind = 'services' | 'about' | 'contact';
+interface Props { locale: Locale; kind: Kind }
+const { locale, kind } = Astro.props;
+const t = useTranslations(locale);
+const seo = {
+  services: [t.seo.servicesTitle, t.seo.servicesDescription],
+  about: [t.seo.aboutTitle, t.seo.aboutDescription],
+  contact: [t.seo.contactTitle, t.seo.contactDescription],
+} as const;
+const copy = t[kind];
+---
+
+<BaseLayout {locale} title={seo[kind][0]} description={seo[kind][1]} canonicalPath={getLocalizedPath(locale, `/${kind}/`)}>
+  <section class="border-b border-line py-20 sm:py-28 lg:py-36">
+    <Container>
+      <p class="eyebrow">{copy.eyebrow}</p>
+      <h1 class="mt-7 max-w-6xl text-[clamp(3.2rem,8vw,7.5rem)] font-bold leading-[0.9] tracking-[-0.065em]">{copy.title}</h1>
+      <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{copy.intro}</p>
+    </Container>
+  </section>
+
+  {kind === 'services' && (
+    <>
+      <section class="py-20 sm:py-28"><Container><div class="grid gap-5 md:grid-cols-2">{t.services.items.map((item) => <article class="rounded-[1.5rem] border border-line p-7 sm:p-9"><span class="text-xs font-bold tracking-[0.15em] text-muted">{item.number}</span><h2 class="mt-10 text-3xl font-bold tracking-[-0.04em]">{item.title}</h2><p class="mt-4 leading-7 text-muted">{item.description}</p><ul class="mt-7 space-y-3 border-t border-line pt-6">{item.outcomes.map((outcome) => <li class="flex gap-3 text-sm"><span class="text-violet">◆</span>{outcome}</li>)}</ul></article>)}</div></Container></section>
+      <section class="border-t border-line bg-surface py-20 sm:py-28"><Container><h2 class="section-title">{t.services.processTitle}</h2><ol class="mt-14 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-3">{t.services.process.map((item, index) => <li class="bg-white p-7 sm:p-9"><span class="text-sm font-bold text-violet">0{index + 1}</span><h3 class="mt-12 text-2xl font-bold tracking-[-0.035em]">{item.title}</h3><p class="mt-3 leading-7 text-muted">{item.description}</p></li>)}</ol></Container></section>
+    </>
+  )}
+
+  {kind === 'about' && (
+    <section class="py-20 sm:py-28"><Container><div class="grid gap-16 lg:grid-cols-[0.7fr_1.3fr]"><aside><div class="aspect-[4/5] rounded-[1.75rem] bg-ink p-7 text-white shadow-soft"><div class="flex h-full flex-col justify-between"><span class="grid size-16 place-items-center rounded-full bg-lime text-xl font-bold text-ink">PS</span><div><p class="text-3xl font-bold tracking-[-0.04em]">{SITE_NAME}</p><p class="mt-2 text-sm text-white/55">Senior Software Engineer<br />Independent Consultant</p></div></div></div></aside><div><div class="space-y-7 text-xl leading-9 text-muted">{t.about.paragraphs.map((paragraph) => <p>{paragraph}</p>)}</div><h2 class="mt-20 text-4xl font-bold tracking-[-0.05em]">{t.about.principlesTitle}</h2><div class="mt-8 border-t border-line">{t.about.principles.map((principle, index) => <article class="grid gap-4 border-b border-line py-7 sm:grid-cols-[3rem_1fr]"><span class="text-xs font-bold text-violet">0{index + 1}</span><div><h3 class="text-xl font-bold">{principle.title}</h3><p class="mt-2 leading-7 text-muted">{principle.description}</p></div></article>)}</div></div></div></Container></section>
+  )}
+
+  {kind === 'contact' && (
+    <section class="py-20 sm:py-28"><Container><div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]"><a href={`mailto:${SITE_EMAIL}`} class="group flex min-h-[22rem] flex-col justify-between rounded-[1.75rem] bg-lime p-7 no-underline sm:p-10"><span class="text-sm font-bold uppercase tracking-[0.12em]">{t.common.emailMe}</span><div><span class="break-all text-[clamp(2rem,5vw,4.4rem)] font-bold leading-none tracking-[-0.055em]">{SITE_EMAIL}</span><span class="mt-7 grid size-14 place-items-center rounded-full bg-ink text-xl text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span></div></a><aside class="rounded-[1.75rem] border border-line p-7 sm:p-10"><h2 class="text-2xl font-bold tracking-[-0.035em]">{t.contact.detailsTitle}</h2><ul class="mt-7 space-y-5">{t.contact.details.map((detail, index) => <li class="flex gap-4 border-t border-line pt-5"><span class="text-xs font-bold text-violet">0{index + 1}</span><span>{detail}</span></li>)}</ul><p class="mt-10 rounded-xl bg-surface p-4 text-sm leading-6 text-muted">{t.contact.availability}</p></aside></div></Container></section>
+  )}
+</BaseLayout>

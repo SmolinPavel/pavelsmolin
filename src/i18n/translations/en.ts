@@ -1,0 +1,71 @@
+import type { Dictionary } from '../types';
+
+export const en: Dictionary = {
+  localeName: 'English',
+  nav: { home: 'Home', services: 'Services', about: 'About', blog: 'Blog', contact: 'Contact', menu: 'Menu', language: 'Language' },
+  common: {
+    readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to blog', startConversation: 'Start a conversation', emailMe: 'Email me', rights: 'All rights reserved.',
+  },
+  seo: {
+    homeTitle: 'Pavel Smolin — Senior Software Engineer & Consultant',
+    homeDescription: 'Senior software engineer helping ambitious teams ship dependable web platforms, AI products, and blockchain applications.',
+    servicesTitle: 'Software Engineering & Technology Consulting',
+    servicesDescription: 'Product engineering, technical leadership, and architecture consulting for web, AI, and blockchain products.',
+    aboutTitle: 'About Pavel Smolin — Senior Software Engineer',
+    aboutDescription: 'A senior software engineer and consultant focused on clear thinking, durable systems, and measurable product outcomes.',
+    blogTitle: 'Engineering Notes — Pavel Smolin',
+    blogDescription: 'Practical writing about TypeScript, React, Next.js, AI applications, architecture, and Web3 engineering.',
+    contactTitle: 'Contact Pavel Smolin',
+    contactDescription: 'Discuss a product build, architecture challenge, technical audit, or engineering advisory engagement.',
+    notFoundTitle: 'Page not found — Pavel Smolin',
+    notFoundDescription: 'The requested page could not be found.',
+  },
+  home: {
+    eyebrow: 'Senior Software Engineer · Independent Consultant',
+    title: 'I turn ambitious product ideas into',
+    titleAccent: 'software that holds up.',
+    intro: 'I help founders and engineering leaders design, build, and improve high-stakes digital products—from TypeScript platforms and AI applications to blockchain infrastructure.',
+    primaryCta: 'Discuss your project', secondaryCta: 'Explore my work',
+    proofLabel: 'Selected expertise', proofItems: ['Product engineering', 'Technical strategy', 'Hands-on delivery'],
+    signalLabel: 'Currently', signalTitle: 'Available for select consulting engagements', signalBody: 'Product builds, architecture reviews, and technical leadership for teams that value speed without shortcuts.',
+    stats: [{ value: '10+', label: 'years building software' }, { value: '0→1', label: 'products and platforms' }, { value: '3', label: 'languages supported' }],
+    servicesEyebrow: 'How I help', servicesTitle: 'Senior judgment, paired with hands-on execution.', servicesIntro: 'I work at the point where product decisions, architecture, and delivery meet.',
+    featuredEyebrow: 'Field notes', featuredTitle: 'Ideas for building better software.',
+    technologiesEyebrow: 'Technology', technologiesTitle: 'A modern stack, chosen with intent.', technologiesIntro: 'Tools are decisions, not identity. I use proven technology that fits the product, team, and stage.',
+    technologies: ['TypeScript', 'React', 'Next.js', 'Astro', 'Node.js', 'PostgreSQL', 'AI / LLMs', 'Web3', 'Cloud architecture'],
+    experienceEyebrow: 'Experience', experienceTitle: 'Built in the messy middle between strategy and shipping.', experienceBody: 'I have led and delivered work across early-stage products, scaling platforms, and complex technical domains.',
+    experienceItems: [
+      { period: 'Now', role: 'Independent consultant', description: 'Helping teams de-risk architecture, accelerate delivery, and turn technical complexity into product leverage.' },
+      { period: 'Recent', role: 'Technical leadership', description: 'Guiding product engineering across TypeScript systems, AI-enabled workflows, and blockchain applications.' },
+      { period: 'Foundation', role: 'Senior software engineer', description: 'Building resilient web products end-to-end, from interface systems to APIs, data models, and infrastructure.' },
+    ],
+    ctaTitle: 'Have a hard product problem?', ctaBody: 'Let’s turn it into a clear plan—and then into software your team can trust.',
+  },
+  services: {
+    eyebrow: 'Services', title: 'Technical depth applied to business-critical work.', intro: 'Focused consulting for teams that need senior engineering judgment, stronger execution, or a clear path through complexity.',
+    items: [
+      { number: '01', title: 'Product engineering', description: 'End-to-end delivery for modern web products, from first architecture decisions to production launch.', outcomes: ['React and Next.js applications', 'TypeScript APIs and platforms', 'Design systems and performance'] },
+      { number: '02', title: 'AI application development', description: 'Practical AI features built around real workflows, reliable evaluation, and maintainable product architecture.', outcomes: ['LLM product architecture', 'Retrieval and agent workflows', 'Evaluation and observability'] },
+      { number: '03', title: 'Architecture & advisory', description: 'Senior-level technical direction when the cost of a wrong decision is high.', outcomes: ['Architecture reviews', 'Technical due diligence', 'Delivery and team strategy'] },
+      { number: '04', title: 'Blockchain & Web3', description: 'User-facing applications and integration layers for complex on-chain systems.', outcomes: ['Wallet and protocol integrations', 'Data and indexing systems', 'Security-minded UX'] },
+    ],
+    processTitle: 'A compact, transparent process',
+    process: [{ title: 'Frame', description: 'Clarify the outcome, constraints, and riskiest assumptions.' }, { title: 'Shape', description: 'Turn ambiguity into a pragmatic architecture and delivery plan.' }, { title: 'Ship', description: 'Build in small, visible increments with quality controls from day one.' }],
+  },
+  about: {
+    eyebrow: 'About', title: 'I care about software as a business capability—not a collection of tickets.', intro: 'I am Pavel, a senior software engineer and consultant working across product engineering, technical strategy, AI, and blockchain.',
+    paragraphs: [
+      'My best work happens on consequential problems: a new product that needs the right foundation, a platform that has outgrown its architecture, or a team that needs experienced technical direction without adding layers of management.',
+      'I move comfortably between product conversations and implementation details. That means I can challenge a requirement in the morning, shape an architecture at noon, and ship production TypeScript in the afternoon.',
+      'The goal is not maximum novelty. It is a system that is understandable, adaptable, and valuable—one your team can continue to own after the engagement ends.',
+    ],
+    principlesTitle: 'How I work',
+    principles: [{ title: 'Clarity before velocity', description: 'Speed compounds when the team shares a precise model of the problem.' }, { title: 'Simple, not simplistic', description: 'Reduce accidental complexity while respecting the complexity the domain actually requires.' }, { title: 'Ownership over ceremony', description: 'Make decisions visible, communicate early, and stay accountable for the outcome.' }],
+  },
+  blog: { eyebrow: 'Engineering notes', title: 'Useful ideas, tested in real systems.', intro: 'Practical writing on product engineering, TypeScript, React, AI applications, architecture, and Web3.', empty: 'No articles in this language yet.' },
+  contact: {
+    eyebrow: 'Contact', title: 'Let’s make the technical path clearer.', intro: 'Tell me what you are building, where it feels stuck, and what a good outcome looks like. I will reply with a candid view of how I can help.',
+    detailsTitle: 'A useful first message includes', details: ['Your product and current stage', 'The technical or delivery challenge', 'Timing, team context, and desired outcome'], availability: 'Available for a limited number of remote consulting engagements.',
+  },
+  notFound: { code: '404', title: 'This page took a wrong turn.', body: 'The link may be outdated, or the page may have moved.', action: 'Return home' },
+};
