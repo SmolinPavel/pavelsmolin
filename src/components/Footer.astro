@@ -14,8 +14,9 @@ const year = new Date().getFullYear();
   <Container>
     <div class="grid gap-12 lg:grid-cols-[1.4fr_1fr]">
       <div>
-        <a href={getLocalizedPath(locale)} class="inline-flex items-center gap-3 text-lg font-bold no-underline">
-          <img src="/logo/logo-mark-dark.svg" width="36" height="36" alt="" class="size-9" />{SITE_NAME}
+        <a href={getLocalizedPath(locale)} class="inline-flex items-center gap-3 no-underline" aria-label={SITE_NAME}>
+          <img src="/logo/logo-mark-dark.svg" width="36" height="36" alt="" class="size-9" />
+          <span class="font-mono text-[18px] font-medium tracking-[-0.02em]">pavel<span class="text-[#a9c72f]">·</span>smolin</span>
         </a>
         <p class="mt-5 max-w-md text-sm leading-7 text-white/60">{t.home.intro}</p>
       </div>
