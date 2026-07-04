@@ -1,0 +1,14 @@
+{
+  "name": "Pavel Smolin",
+  "short_name": "Pavel Smolin",
+  "icons": [
+    { "src": "/favicon-48.png", "sizes": "48x48", "type": "image/png" },
+    { "src": "/favicon-64.png", "sizes": "64x64", "type": "image/png" },
+    { "src": "/avatar-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/favicon.svg", "sizes": "any", "type": "image/svg+xml" }
+  ],
+  "theme_color": "#16161a",
+  "background_color": "#16161a",
+  "display": "standalone",
+  "start_url": "/"
+}

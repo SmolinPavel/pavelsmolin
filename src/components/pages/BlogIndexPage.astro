@@ -6,6 +6,7 @@ import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
+import { buildBreadcrumbList } from '../../lib/breadcrumbs';
 import ArticleCard from '../ArticleCard.astro';
 import Container from '../Container.astro';
 
@@ -13,9 +14,13 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const posts = getPublishedPosts(await getCollection('blog'), locale);
+const structuredData = buildBreadcrumbList([
+  { name: t.nav.home, path: getLocalizedPath(locale, '/') },
+  { name: t.nav.blog, path: getLocalizedPath(locale, '/blog/') },
+]);
 ---
 
-<BaseLayout {locale} title={t.seo.blogTitle} description={t.seo.blogDescription} canonicalPath={getLocalizedPath(locale, '/blog/')}>
+<BaseLayout {locale} title={t.seo.blogTitle} description={t.seo.blogDescription} canonicalPath={getLocalizedPath(locale, '/blog/')} {structuredData}>
   <section class="border-b border-line py-20 sm:py-28 lg:py-36">
     <Container>
       <div class="grid gap-14 lg:grid-cols-[1.3fr_0.7fr] lg:items-end">

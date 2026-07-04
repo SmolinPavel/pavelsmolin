@@ -2,8 +2,8 @@
 import type { ImageMetadata } from 'astro';
 import { Font, getImage } from 'astro:assets';
 import DefaultImage from '../assets/images/pavel-sf.jpg';
-import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../consts';
-import { defaultLocale, locales, type AlternateLinks, type Locale } from '../i18n/config';
+import { SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL } from '../consts';
+import { defaultLocale, getLocalizedPath, locales, type AlternateLinks, type Locale } from '../i18n/config';
 import '../styles/global.css';
 
 interface Props {
@@ -51,6 +51,7 @@ const graph: Record<string, unknown>[] = [
     image: imageURL.toString(),
     jobTitle: 'Senior Software Engineer & Consultant',
     knowsAbout: ['TypeScript', 'React', 'Next.js', 'Artificial Intelligence', 'Blockchain'],
+    sameAs: [SITE_LINKEDIN_URL, SITE_GITHUB_URL],
   },
   {
     '@type': 'WebSite',
@@ -79,9 +80,10 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
+<link rel="manifest" href="/site.webmanifest" />
 <meta name="theme-color" content="#16161a" />
 <link rel="sitemap" href="/sitemap-index.xml" />
-<link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href="/rss.xml" />
+<link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href={getLocalizedPath(locale, '/rss.xml')} />
 
 {locales.map((item) => alternates[item] && <link rel="alternate" hreflang={item} href={new URL(alternates[item]!, Astro.site ?? SITE_URL)} />)}
 {alternates[defaultLocale] && <link rel="alternate" hreflang="x-default" href={new URL(alternates[defaultLocale]!, Astro.site ?? SITE_URL)} />}

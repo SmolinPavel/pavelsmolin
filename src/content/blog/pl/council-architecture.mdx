@@ -8,14 +8,21 @@ author: 'Pavel Smolin'
 category: 'Studium przypadku'
 tags: ['Next.js', 'TypeScript', 'React Native', 'Supabase', 'RevenueCat']
 featured: true
+heroImage: ../../../assets/blog/council/opengraph-image.png
 ---
+
+import { Image } from 'astro:assets';
+import Hook from '../../../assets/blog/council/01-hook.png';
+import Experts from '../../../assets/blog/council/02-experts.png';
+import Verdict from '../../../assets/blog/council/03-verdict.png';
+import Consensus from '../../../assets/blog/council/04-consensus.png';
 
 Zadaj trudne pytanie jednemu modelowi AI, a dostaniesz jedną opinię. Zadaj to samo pytanie trzem niezależnym modelom (nie pozwalając im widzieć swoich odpowiedzi) i pogódź wyniki, a dostaniesz coś bliższego konsylium drugiej opinii. Właśnie tym jest [Council](https://trycouncil.app): wpisujesz decyzję, trzy modele analizują ją niezależnie od siebie, a syntezator łączy ich wnioski w jedną rekomendację, wynik zgodności i wyraźny podział na to, gdzie eksperci się zgadzają, a gdzie się różnią.
 
 Council zbudowałem jako prawdziwy produkt, a nie demo. To aplikacja webowa na Next.js 16 oraz aplikacja mobilna na React Native, które obecnie czekają na przegląd w App Store i Google Play, przy czym każde konto, sesja i subskrypcja są uzgadniane przez jeden backend na Next.js + Supabase. Oto architektura, która za tym stoi: części, które naprawdę ciekawie było budować, oraz te, które okazały się po cichu trudne.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/01-hook.png" alt="Ekran pytania w Council: wpisanie decyzji i przycisk zwołania council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Hook} width={600} format="webp" quality={80} alt="Ekran pytania w Council: wpisanie decyzji i przycisk zwołania council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Ekran pytania: pierwszy council można zwołać bez konta.</figcaption>
 </figure>
 
@@ -115,19 +122,19 @@ type CouncilEvent =
 Każde wywołanie dostawcy jest niezależnie opakowane: awaria jednego eksperta nie wywraca całego przebiegu. Każdy runner dostawcy zamiast rzucać wyjątkiem, zwraca `ExpertResult` z `answer: null` i tekstem błędu, a syntezator kontynuuje pracę na podstawie tego podzbioru, który faktycznie odpowiedział. Jeśli Gemini przekroczy limit czasu, klient dostaje zdarzenie `expert` ze `status: "error"` dla tej karty, a wynik końcowy zawiera wpis `warnings` zamiast fatalnego błędu.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/02-experts.png" alt="Trzy karty ekspertów, każda z własnym poziomem pewności i uzasadnieniem" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Experts} width={600} format="webp" quality={80} alt="Trzy karty ekspertów, każda z własnym poziomem pewności i uzasadnieniem" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Karta każdego eksperta pojawia się w strumieniu, gdy tylko dany model odpowie.</figcaption>
 </figure>
 
 To także miejsce, w którym TypeScript naprawdę się przydaje. Odpowiedź SDK dostawcy ma typ `unknown`, dopóki nie przejdzie przez parser, który weryfikuje oczekiwany kształt (`{recommendation, confidence, reasoning}`) i zwraca wąski, zaufany typ. Nic dalej w łańcuchu (writer SSE, siatka kart, prompt syntezy) nie dotyka surowej odpowiedzi dostawcy: operuje na wartości, która została już raz zweryfikowana, w jedynym miejscu, gdzie zły kształt w ogóle mógłby się przedostać.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/03-verdict.png" alt="Karta z rekomendacją syntezatora" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Verdict} width={600} format="webp" quality={80} alt="Karta z rekomendacją syntezatora" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Jedna zsyntetyzowana rekomendacja zamiast trzech odpowiedzi do samodzielnego uzgodnienia.</figcaption>
 </figure>
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/04-consensus.png" alt="Wynik zgodności wraz z listą zgodności i rozbieżności" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Consensus} width={600} format="webp" quality={80} alt="Wynik zgodności wraz z listą zgodności i rozbieżności" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Wynik zgodności plus jawna lista tego, gdzie eksperci się zgadzają, a gdzie nie.</figcaption>
 </figure>
 

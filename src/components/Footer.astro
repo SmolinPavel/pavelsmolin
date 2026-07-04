@@ -1,5 +1,5 @@
 ---
-import { SITE_EMAIL, SITE_NAME } from '../consts';
+import { SITE_EMAIL, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME } from '../consts';
 import { getLocalizedPath, type Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
 import Container from './Container.astro';
@@ -29,8 +29,8 @@ const year = new Date().getFullYear();
         </nav>
         <div class="flex flex-col gap-3">
           <a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a>
-          <a href="https://www.linkedin.com/in/p-smolin/" rel="me noreferrer">LinkedIn ↗</a>
-          <a href="https://github.com/SmolinPavel" rel="me noreferrer">GitHub ↗</a>
+          <a href={SITE_LINKEDIN_URL} rel="me noreferrer">LinkedIn ↗</a>
+          <a href={SITE_GITHUB_URL} rel="me noreferrer">GitHub ↗</a>
         </div>
       </div>
     </div>

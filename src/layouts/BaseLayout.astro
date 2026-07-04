@@ -1,4 +1,5 @@
 ---
+import type { ImageMetadata } from 'astro';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
 import SEO from '../components/SEO.astro';
@@ -10,6 +11,7 @@ interface Props {
   description: string;
   canonicalPath?: string;
   alternates?: AlternateLinks;
+  image?: ImageMetadata | string;
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: Date;
@@ -18,13 +20,13 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { locale, title, description, canonicalPath = Astro.url.pathname, alternates = getPageAlternates(canonicalPath), type = 'website', noindex = false, publishedTime, modifiedTime, tags, structuredData } = Astro.props;
+const { locale, title, description, canonicalPath = Astro.url.pathname, alternates = getPageAlternates(canonicalPath), image, type = 'website', noindex = false, publishedTime, modifiedTime, tags, structuredData } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
-    <SEO {title} {description} {locale} {canonicalPath} {alternates} {type} {noindex} {publishedTime} {modifiedTime} {tags} {structuredData} />
+    <SEO {title} {description} {locale} {canonicalPath} {alternates} {image} {type} {noindex} {publishedTime} {modifiedTime} {tags} {structuredData} />
   </head>
   <body>
     <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white focus:translate-y-0">Skip to content</a>

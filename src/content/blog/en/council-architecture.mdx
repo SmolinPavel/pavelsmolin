@@ -8,14 +8,21 @@ author: 'Pavel Smolin'
 category: 'Case Study'
 tags: ['Next.js', 'TypeScript', 'React Native', 'Supabase', 'RevenueCat']
 featured: true
+heroImage: ../../../assets/blog/council/opengraph-image.png
 ---
+
+import { Image } from 'astro:assets';
+import Hook from '../../../assets/blog/council/01-hook.png';
+import Experts from '../../../assets/blog/council/02-experts.png';
+import Verdict from '../../../assets/blog/council/03-verdict.png';
+import Consensus from '../../../assets/blog/council/04-consensus.png';
 
 Ask one AI model a hard question and you get an opinion. Ask three independent models the same question (without letting them see each other's answers) and reconcile the results, and you get something closer to a second-opinion panel. That's [Council](https://trycouncil.app): you type in a decision, three models each analyze it in isolation, and a synthesizer reconciles their takes into one recommendation, a consensus score, and an explicit breakdown of where the experts agree and where they split.
 
 I built Council as a real product, not a demo. It's a Next.js 16 web app and a React Native mobile app, currently sitting in iOS and Android store review, with every account, session, and subscription reconciled through one Next.js + Supabase backend. This is the architecture behind it: the parts that were genuinely interesting to build, and the ones that turned out to be quietly hard.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/01-hook.png" alt="Council's ask screen: type in a decision and tap Convene the council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Hook} width={600} format="webp" quality={80} alt="Council's ask screen: type in a decision and tap Convene the council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">The ask screen — a council can be convened without an account.</figcaption>
 </figure>
 
@@ -115,19 +122,19 @@ type CouncilEvent =
 Each provider call is independently wrapped: one failing expert doesn't take down the run. Every provider runner returns an `ExpertResult` with `answer: null` and an `error` string instead of throwing, and the synthesizer proceeds from whichever subset actually responded. If Gemini times out, the client gets an `expert` event with `status: "error"` for that card, and the final result carries a `warnings` entry instead of a fatal failure.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/02-experts.png" alt="Three expert cards, each with its own confidence score and reasoning" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Experts} width={600} format="webp" quality={80} alt="Three expert cards, each with its own confidence score and reasoning" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Each expert's card streams in as soon as that model responds.</figcaption>
 </figure>
 
 This is also where TypeScript earns its keep. A provider SDK's response is `unknown` until it's been through a parser that validates the expected shape (`{recommendation, confidence, reasoning}`) and returns a narrow, trusted type. Nothing downstream (the SSE writer, the card grid, the synthesis prompt) touches a raw provider response. It touches a value that's already been checked once, at the one place a bad shape could actually get in.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/03-verdict.png" alt="The synthesizer's top-pick recommendation card" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Verdict} width={600} format="webp" quality={80} alt="The synthesizer's top-pick recommendation card" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">One synthesized recommendation, not three answers to reconcile yourself.</figcaption>
 </figure>
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
-<img src="/images/blog/council/04-consensus.png" alt="An alignment score with lists of where the experts agree and diverge" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<Image src={Consensus} width={600} format="webp" quality={80} alt="An alignment score with lists of where the experts agree and diverge" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">The alignment score, plus the explicit agreements and divergences behind it.</figcaption>
 </figure>
 
