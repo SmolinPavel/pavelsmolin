@@ -8,7 +8,7 @@ export const pl: Dictionary = {
     homeTitle: 'Pavel Smolin — Senior Software Engineer i konsultant', homeDescription: 'Pomagam ambitnym zespołom tworzyć niezawodne platformy webowe, produkty AI i aplikacje blockchain.',
     servicesTitle: 'Inżynieria oprogramowania i doradztwo technologiczne', servicesDescription: 'Product engineering, przywództwo techniczne i konsulting architektoniczny dla web, AI i blockchain.',
     aboutTitle: 'O Pavlu Smolinie — Senior Software Engineer', aboutDescription: 'Senior software engineer i konsultant skupiony na jasnych decyzjach, trwałych systemach i mierzalnych rezultatach.',
-    blogTitle: 'Notatki inżynierskie — Pavel Smolin', blogDescription: 'Praktyczne teksty o TypeScript, React, Next.js, aplikacjach AI, architekturze i Web3.',
+    blogTitle: 'Notatki inżynierskie — Pavel Smolin', blogDescription: 'Studia przypadków wdrożeń full-stack na Next.js, TypeScript, React Native i Supabase.',
     contactTitle: 'Kontakt z Pavlem Smolinem', contactDescription: 'Porozmawiajmy o budowie produktu, wyzwaniu architektonicznym, audycie technicznym lub doradztwie.',
     notFoundTitle: 'Nie znaleziono strony — Pavel Smolin', notFoundDescription: 'Żądana strona nie została znaleziona.',
   },
@@ -37,7 +37,7 @@ export const pl: Dictionary = {
     paragraphs: ['Najlepiej odnajduję się w ważnych problemach: nowym produkcie potrzebującym właściwych fundamentów, platformie, która przerosła swoją architekturę, albo zespole potrzebującym doświadczonego kierunku technicznego bez dodatkowych warstw zarządzania.', 'Swobodnie poruszam się między rozmową produktową a detalami implementacji. Rano mogę zakwestionować wymaganie, w południe ułożyć architekturę, a po południu wdrożyć produkcyjny TypeScript.', 'Celem nie jest maksymalna nowość. Celem jest system zrozumiały, elastyczny i wartościowy — taki, który zespół może dalej rozwijać po zakończeniu współpracy.'],
     principlesTitle: 'Jak pracuję', principles: [{ title: 'Klarowność przed tempem', description: 'Szybkość rośnie, gdy zespół dzieli precyzyjny obraz problemu.' }, { title: 'Prosto, nie prostacko', description: 'Usuwam przypadkową złożoność, zachowując tę, której naprawdę wymaga domena.' }, { title: 'Odpowiedzialność ponad ceremonie', description: 'Uwspólniam decyzje, komunikuję się wcześnie i biorę odpowiedzialność za rezultat.' }],
   },
-  blog: { eyebrow: 'Notatki inżynierskie', title: 'Przydatne idee sprawdzone w realnych systemach.', intro: 'Praktyczne teksty o product engineeringu, TypeScript, React, AI, architekturze i Web3.', empty: 'Nie ma jeszcze artykułów w tym języku.' },
+  blog: { eyebrow: 'Notatki inżynierskie', title: 'Przydatne idee sprawdzone w realnych systemach.', intro: 'Studia przypadków wdrożeń full-stack na Next.js, TypeScript, React Native i Supabase.', empty: 'Nie ma jeszcze artykułów w tym języku.' },
   contact: { eyebrow: 'Kontakt', title: 'Uczyńmy drogę techniczną bardziej przejrzystą.', intro: 'Napisz, co budujesz, gdzie pojawił się problem i jak wygląda dobry rezultat. Odpowiem szczerze, w jaki sposób mogę pomóc.', detailsTitle: 'W pierwszej wiadomości warto uwzględnić', details: ['Produkt i jego obecny etap', 'Wyzwanie techniczne lub delivery', 'Termin, kontekst zespołu i oczekiwany rezultat'], availability: 'Dostępny dla ograniczonej liczby zdalnych projektów konsultingowych.' },
   notFound: { code: '404', title: 'Ta strona skręciła nie tam, gdzie trzeba.', body: 'Link może być nieaktualny albo strona została przeniesiona.', action: 'Wróć na start' },
 };

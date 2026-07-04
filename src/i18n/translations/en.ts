@@ -14,7 +14,7 @@ export const en: Dictionary = {
     aboutTitle: 'About Pavel Smolin — Senior Software Engineer',
     aboutDescription: 'A senior software engineer and consultant focused on clear thinking, durable systems, and measurable product outcomes.',
     blogTitle: 'Engineering Notes — Pavel Smolin',
-    blogDescription: 'Practical writing about TypeScript, React, Next.js, AI applications, architecture, and Web3 engineering.',
+    blogDescription: 'Case studies on shipping full-stack products with Next.js, TypeScript, React Native, and Supabase.',
     contactTitle: 'Contact Pavel Smolin',
     contactDescription: 'Discuss a product build, architecture challenge, technical audit, or engineering advisory engagement.',
     notFoundTitle: 'Page not found — Pavel Smolin',
@@ -63,7 +63,7 @@ export const en: Dictionary = {
     principlesTitle: 'How I work',
     principles: [{ title: 'Clarity before velocity', description: 'Speed compounds when the team shares a precise model of the problem.' }, { title: 'Simple, not simplistic', description: 'Reduce accidental complexity while respecting the complexity the domain actually requires.' }, { title: 'Ownership over ceremony', description: 'Make decisions visible, communicate early, and stay accountable for the outcome.' }],
   },
-  blog: { eyebrow: 'Engineering notes', title: 'Useful ideas, tested in real systems.', intro: 'Practical writing on product engineering, TypeScript, React, AI applications, architecture, and Web3.', empty: 'No articles in this language yet.' },
+  blog: { eyebrow: 'Engineering notes', title: 'Useful ideas, tested in real systems.', intro: 'Case studies on shipping full-stack products with Next.js, TypeScript, React Native, and Supabase.', empty: 'No articles in this language yet.' },
   contact: {
     eyebrow: 'Contact', title: 'Let’s make the technical path clearer.', intro: 'Tell me what you are building, where it feels stuck, and what a good outcome looks like. I will reply with a candid view of how I can help.',
     detailsTitle: 'A useful first message includes', details: ['Your product and current stage', 'The technical or delivery challenge', 'Timing, team context, and desired outcome'], availability: 'Available for a limited number of remote consulting engagements.',
