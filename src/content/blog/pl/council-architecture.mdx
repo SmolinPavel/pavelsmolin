@@ -16,12 +16,12 @@ Council zbudowałem jako prawdziwy produkt, a nie demo. To aplikacja webowa na N
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
 <img src="/images/blog/council/01-hook.png" alt="Ekran pytania w Council: wpisanie decyzji i przycisk zwołania council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
-<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Ekran pytania — pierwszy council można zwołać bez konta.</figcaption>
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Ekran pytania: pierwszy council można zwołać bez konta.</figcaption>
 </figure>
 
 ## Co oznacza „council”
 
-Council jednocześnie sadza przy stole trzy modele, a naturalnym topowym składem są GPT-5.5, Claude Opus 4.8 i Gemini 3.1 Pro. Trójka nie jest jednak sztywnym limitem wbudowanym w produkt — to po prostu rozmiar składu, a lista modeli obejmuje zarówno te darmowe, jak i modele pro, do których dostęp jest weryfikowany po stronie serwera na podstawie subskrypcji. Już teraz jako opcje do wyboru dostępne są Grok, DeepSeek, Llama, Mistral i Qwen:
+Council jednocześnie sadza przy stole trzy modele, a naturalnym topowym składem są GPT-5.5, Claude Opus 4.8 i Gemini 3.1 Pro. Trójka nie jest jednak sztywnym limitem wbudowanym w produkt: to po prostu rozmiar składu, a lista modeli obejmuje zarówno te darmowe, jak i modele pro, do których dostęp jest weryfikowany po stronie serwera na podstawie subskrypcji. Już teraz jako opcje do wyboru dostępne są Grok, DeepSeek, Llama, Mistral i Qwen:
 
 ```ts
 export const SEAT_COUNT = 3;
@@ -36,7 +36,7 @@ export const ROSTER: RosterModel[] = [
 ];
 ```
 
-Council potrzebuje co najmniej dwóch opinii, żeby było co uzgadniać (`MIN_SEATED`), a interfejs, walidacja i synteza — wszystko to bazuje na `SEAT_COUNT`, a nie na zaszytej gdzieś w kodzie trójce. Dodanie nowego dostawcy sprowadza się do napisania jednej funkcji uruchamiającej i dodania wpisów do listy modeli — bez dotykania rozgałęzienia zapytań, siatki kart czy promptu syntezy. To właśnie sprawia, że „wkrótce więcej modeli” jest małą zmianą, a nie przepisaniem od zera.
+Council potrzebuje co najmniej dwóch opinii, żeby było co uzgadniać (`MIN_SEATED`), a interfejs, walidacja i synteza bazują na `SEAT_COUNT`, a nie na zaszytej gdzieś w kodzie trójce. Dodanie nowego dostawcy sprowadza się do napisania jednej funkcji uruchamiającej i dodania wpisów do listy modeli, bez dotykania rozgałęzienia zapytań, siatki kart czy promptu syntezy. To właśnie sprawia, że „wkrótce więcej modeli” jest małą zmianą, a nie przepisaniem od zera.
 
 ## Architektura w skrócie
 
@@ -98,7 +98,7 @@ Council potrzebuje co najmniej dwóch opinii, żeby było co uzgadniać (`MIN_SE
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Jedno API oparte na Supabase obsługuje oba klienty i rozsyła zapytania do wszystkich modeli na pokładzie.</figcaption>
 </figure>
 
-Jeden projekt Supabase jest jedynym źródłem prawdy (uwierzytelnianie, tabele Postgres, row-level security) dla obu klientów. Aplikacja na Next.js to nie tylko frontend webowy — to API, które wywołuje każdy klient, w tym aplikacja mobilna. React Native nigdy nie rozmawia bezpośrednio z Supabase ani z dostawcami modeli — wywołuje tę samą trasę `/api/council`, co przeglądarka.
+Jeden projekt Supabase jest jedynym źródłem prawdy (uwierzytelnianie, tabele Postgres, row-level security) dla obu klientów. Aplikacja na Next.js to nie tylko frontend webowy: to API, które wywołuje każdy klient, w tym aplikacja mobilna. React Native nigdy nie rozmawia bezpośrednio z Supabase ani z dostawcami modeli: wywołuje tę samą trasę `/api/council`, co przeglądarka.
 
 ## Jak trzech ekspertów łączy się w strumieniu w jedną odpowiedź
 
@@ -119,7 +119,7 @@ Każde wywołanie dostawcy jest niezależnie opakowane: awaria jednego eksperta 
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Karta każdego eksperta pojawia się w strumieniu, gdy tylko dany model odpowie.</figcaption>
 </figure>
 
-To także miejsce, w którym TypeScript naprawdę się przydaje. Odpowiedź SDK dostawcy ma typ `unknown`, dopóki nie przejdzie przez parser, który weryfikuje oczekiwany kształt (`{recommendation, confidence, reasoning}`) i zwraca wąski, zaufany typ. Nic dalej w łańcuchu (writer SSE, siatka kart, prompt syntezy) nie dotyka surowej odpowiedzi dostawcy — operuje na wartości, która została już raz zweryfikowana, w jedynym miejscu, gdzie zły kształt w ogóle mógłby się przedostać.
+To także miejsce, w którym TypeScript naprawdę się przydaje. Odpowiedź SDK dostawcy ma typ `unknown`, dopóki nie przejdzie przez parser, który weryfikuje oczekiwany kształt (`{recommendation, confidence, reasoning}`) i zwraca wąski, zaufany typ. Nic dalej w łańcuchu (writer SSE, siatka kart, prompt syntezy) nie dotyka surowej odpowiedzi dostawcy: operuje na wartości, która została już raz zweryfikowana, w jedynym miejscu, gdzie zły kształt w ogóle mógłby się przedostać.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
 <img src="/images/blog/council/03-verdict.png" alt="Karta z rekomendacją syntezatora" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
@@ -153,11 +153,11 @@ export async function claimSessions(
 }
 ```
 
-Żadnego interfejsu do scalania, żadnego kroku „zaimportuj swoją historię”: przeglądarka, która zadawała pytania, jest tożsamością — dopóki nie przejmie jej prawdziwe konto.
+Żadnego interfejsu do scalania, żadnego kroku „zaimportuj swoją historię”: przeglądarka, która zadawała pytania, jest tożsamością, dopóki nie przejmie jej prawdziwe konto.
 
 ## Udostępnianie bez konta
 
-Każde zakończone posiedzenie Council jest zapisywane w tabeli `sessions` z `user_id` lub `anon_id` i może je odczytać każdy, kto ma link (`/s/[id]` w wersji webowej, deep link `council://s/[id]` na urządzeniach mobilnych) — bez konieczności logowania się, by je zobaczyć. Granica prywatności to nie kontrola uprawnień rozrzucona po całej trasie — to fakt, że publiczna ścieżka odczytu w ogóle nigdy nie wybiera niczego poza kolumnami publicznymi:
+Każde zakończone posiedzenie Council jest zapisywane w tabeli `sessions` z `user_id` lub `anon_id` i może je odczytać każdy, kto ma link (`/s/[id]` w wersji webowej, deep link `council://s/[id]` na urządzeniach mobilnych), bez konieczności logowania się, by je zobaczyć. Granica prywatności to nie kontrola uprawnień rozrzucona po całej trasie, lecz fakt, że publiczna ścieżka odczytu w ogóle nigdy nie wybiera niczego poza kolumnami publicznymi:
 
 ```ts
 export async function getPublicSession(id: string): Promise<{
@@ -180,7 +180,7 @@ export async function getPublicSession(id: string): Promise<{
 }
 ```
 
-`user_id` i `anon_id` po prostu nigdy nie pojawiają się w zapytaniu, więc nie ma żadnej ścieżki w kodzie, która mogłaby je wyciek na publiczną stronę. Udostępnienie wyniku daje też jednorazowy bonus w postaci kilku dodatkowych darmowych pytań — wystarczająco, by nagrodzić tę akcję, ale nie na tyle, by zmienić ją w pętlę do farmienia. A właściciel sesji może oznaczyć wynik jako `discoverable`, co uruchamia zadanie w tle dodające go do mapy witryny: prawdziwe rozmowy użytkowników stające się indeksowalnymi stronami to mały element programistycznego SEO, wyrastający z funkcji produktu, a nie osobny wysiłek contentowy.
+`user_id` i `anon_id` po prostu nigdy nie pojawiają się w zapytaniu, więc nie ma żadnej ścieżki w kodzie, która mogłaby je wyciek na publiczną stronę. Udostępnienie wyniku daje też jednorazowy bonus w postaci kilku dodatkowych darmowych pytań: wystarczająco, by nagrodzić tę akcję, ale nie na tyle, by zmienić ją w pętlę do farmienia. A właściciel sesji może oznaczyć wynik jako `discoverable`, co uruchamia zadanie w tle dodające go do mapy witryny: prawdziwe rozmowy użytkowników stające się indeksowalnymi stronami to mały element programistycznego SEO, wyrastający z funkcji produktu, a nie osobny wysiłek contentowy.
 
 ## Dwaj dostawcy płatności, jedna prawda
 
@@ -214,7 +214,7 @@ if (GRANT_ACCESS.has(type)) {
 }
 ```
 
-Każda kontrola limitu i decyzja o paywallu w aplikacji odczytuje z tej jednej tabeli — nigdy nie musi wiedzieć ani przejmować się tym, przez który sklep zapłacił dany użytkownik. Jedna pułapka, o której warto wspomnieć każdemu, kto robi to samo: natywny moduł RevenueCat nie jest dostępny w Expo Go, tylko w prawdziwym buildzie deweloperskim, co oznacza, że testowanie zakupów nie mieści się w najszybszej lokalnej pętli — trzeba na to zarezerwować czas przy planowaniu wdrożenia subskrypcji mobilnych. Płatności kryptowalutowe są kolejnym punktem na mapie drogowej, jako trzeci dostawca uzgadniany w tej samej tabeli, a nie w równoległym systemie.
+Każda kontrola limitu i decyzja o paywallu w aplikacji odczytuje z tej jednej tabeli: nigdy nie musi wiedzieć ani przejmować się tym, przez który sklep zapłacił dany użytkownik. Jedna pułapka, o której warto wspomnieć każdemu, kto robi to samo: natywny moduł RevenueCat nie jest dostępny w Expo Go, tylko w prawdziwym buildzie deweloperskim, co oznacza, że testowanie zakupów nie mieści się w najszybszej lokalnej pętli, więc trzeba na to zarezerwować czas przy planowaniu wdrożenia subskrypcji mobilnych. Płatności kryptowalutowe są kolejnym punktem na mapie drogowej, jako trzeci dostawca uzgadniany w tej samej tabeli, a nie w równoległym systemie.
 
 ## Jeden projekt Supabase, dwa niezależnie zakodowane klienty
 
@@ -222,8 +222,8 @@ Każda kontrola limitu i decyzja o paywallu w aplikacji odczytuje z tej jednej t
 
 ## Wydawanie na wielu platformach, solo
 
-Aplikacja webowa jest wdrażana na Vercel. Aplikacja mobilna jest budowana przez pipeline EAS Build od Expo, zarówno dla binarek iOS, jak i Android; w chwili publikacji tego wpisu obie czekają na przegląd w sklepach. CI przy każdym pushu uruchamia lint, typecheck i zestaw testów dla aplikacji webowej, a także przebieg typecheck dla aplikacji mobilnej — dzięki temu zmiana we wspólnym kontrakcie API nie może po cichu zepsuć klienta, którego akurat nie masz przed oczami.
+Aplikacja webowa jest wdrażana na Vercel. Aplikacja mobilna jest budowana przez pipeline EAS Build od Expo, zarówno dla binarek iOS, jak i Android; w chwili publikacji tego wpisu obie czekają na przegląd w sklepach. CI przy każdym pushu uruchamia lint, typecheck i zestaw testów dla aplikacji webowej, a także przebieg typecheck dla aplikacji mobilnej: dzięki temu zmiana we wspólnym kontrakcie API nie może po cichu zepsuć klienta, którego akurat nie masz przed oczami.
 
 ## Wypróbuj
 
-Council działa już pod adresem [trycouncil.app](https://trycouncil.app); aplikacje na iOS i Android czekają na przegląd w sklepach i powinny pojawić się wkrótce. Jeśli budujesz coś o podobnym kształcie (aplikacja webowa, aplikacja mobilna, jeden backend, prawdziwe subskrypcje, wdrożone od początku do końca) — to właśnie taki typ projektów podejmuję. [Skontaktuj się ze mną](/pl/contact), jeśli potrzebujesz pomocy w doprowadzeniu produktu od zera do produkcji, pełnym cyklem, na webie i mobile.
+Council działa już pod adresem [trycouncil.app](https://trycouncil.app); aplikacje na iOS i Android czekają na przegląd w sklepach i powinny pojawić się wkrótce. Jeśli budujesz coś o podobnym kształcie (aplikacja webowa, aplikacja mobilna, jeden backend, prawdziwe subskrypcje, wdrożone od początku do końca), to właśnie taki typ projektów podejmuję. [Skontaktuj się ze mną](/pl/contact), jeśli potrzebujesz pomocy w doprowadzeniu produktu od zera do produkcji, pełnym cyklem, na webie i mobile.
