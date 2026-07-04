@@ -16,6 +16,10 @@
 @layer base {
   *, *::before, *::after { box-sizing: border-box; }
   html { scroll-behavior: smooth; background: #fff; }
+  html[lang='ru'],
+  html[lang='pl'] {
+    --font-sans: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI", Arial, sans-serif;
+  }
   body {
     margin: 0;
     min-width: 320px;
@@ -73,6 +77,13 @@
     font-weight: 700;
     letter-spacing: -0.055em;
     line-height: 0.98;
+  }
+  html[lang='ru'] .display-title,
+  html[lang='ru'] .section-title,
+  html[lang='pl'] .display-title,
+  html[lang='pl'] .section-title {
+    letter-spacing: -0.045em;
+    line-height: 1;
   }
   .prose {
     color: #353b42;

@@ -27,7 +27,8 @@ export const en: Dictionary = {
     intro: 'I help founders and engineering leaders design, build, and improve high-stakes digital products—from TypeScript platforms and AI applications to blockchain infrastructure.',
     primaryCta: 'Discuss your project', secondaryCta: 'Explore my work',
     proofLabel: 'Selected expertise', proofItems: ['Product engineering', 'Technical strategy', 'Hands-on delivery'],
-    signalLabel: 'Currently', signalTitle: 'Available for select consulting engagements', signalBody: 'Product builds, architecture reviews, and technical leadership for teams that value speed without shortcuts.',
+    signalLabel: 'Currently', signalStatus: 'Open', signalTitle: 'Available for select consulting engagements', signalBody: 'Product builds, architecture reviews, and technical leadership for teams that value speed without shortcuts.',
+    portraitAlt: 'Pavel Smolin overlooking the Golden Gate Bridge in San Francisco', portraitLocation: 'San Francisco · 2026',
     stats: [{ value: '10+', label: 'years building software' }, { value: '0→1', label: 'products and platforms' }, { value: '3', label: 'languages supported' }],
     servicesEyebrow: 'How I help', servicesTitle: 'Senior judgment, paired with hands-on execution.', servicesIntro: 'I work at the point where product decisions, architecture, and delivery meet.',
     featuredEyebrow: 'Field notes', featuredTitle: 'Ideas for building better software.',
@@ -53,7 +54,7 @@ export const en: Dictionary = {
     process: [{ title: 'Frame', description: 'Clarify the outcome, constraints, and riskiest assumptions.' }, { title: 'Shape', description: 'Turn ambiguity into a pragmatic architecture and delivery plan.' }, { title: 'Ship', description: 'Build in small, visible increments with quality controls from day one.' }],
   },
   about: {
-    eyebrow: 'About', title: 'I care about software as a business capability—not a collection of tickets.', intro: 'I am Pavel, a senior software engineer and consultant working across product engineering, technical strategy, AI, and blockchain.',
+    eyebrow: 'About', title: 'I care about software as a business capability—not a collection of tickets.', intro: 'I am Pavel, a senior software engineer and consultant working across product engineering, technical strategy, AI, and blockchain.', portraitAlt: 'Pavel Smolin with the Manhattan skyline in New York', portraitLocation: 'New York City · 2026',
     paragraphs: [
       'My best work happens on consequential problems: a new product that needs the right foundation, a platform that has outgrown its architecture, or a team that needs experienced technical direction without adding layers of management.',
       'I move comfortably between product conversations and implementation details. That means I can challenge a requirement in the morning, shape an architecture at noon, and ship production TypeScript in the afternoon.',

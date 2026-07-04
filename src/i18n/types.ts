@@ -38,8 +38,11 @@ export interface Dictionary {
     proofLabel: string;
     proofItems: string[];
     signalLabel: string;
+    signalStatus: string;
     signalTitle: string;
     signalBody: string;
+    portraitAlt: string;
+    portraitLocation: string;
     stats: { value: string; label: string }[];
     servicesEyebrow: string;
     servicesTitle: string;
@@ -69,6 +72,8 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     intro: string;
+    portraitAlt: string;
+    portraitLocation: string;
     paragraphs: string[];
     principlesTitle: string;
     principles: { title: string; description: string }[];

@@ -13,10 +13,11 @@ export const pl: Dictionary = {
     notFoundTitle: 'Nie znaleziono strony — Pavel Smolin', notFoundDescription: 'Żądana strona nie została znaleziona.',
   },
   home: {
-    eyebrow: 'Senior Software Engineer · Niezależny konsultant', title: 'Zamieniam ambitne pomysły w', titleAccent: 'oprogramowanie, które wytrzymuje próbę czasu.',
+    eyebrow: 'Senior Software Engineer · Niezależny konsultant', title: 'Zamieniam ambitne pomysły w', titleAccent: 'niezawodne oprogramowanie.',
     intro: 'Pomagam founderom i liderom technicznym projektować, budować i rozwijać wymagające produkty cyfrowe — od platform TypeScript i aplikacji AI po infrastrukturę blockchain.',
     primaryCta: 'Omówmy projekt', secondaryCta: 'Zobacz moje doświadczenie', proofLabel: 'Wybrane kompetencje', proofItems: ['Product engineering', 'Strategia techniczna', 'Praktyczna realizacja'],
-    signalLabel: 'Aktualnie', signalTitle: 'Dostępny dla wybranych projektów konsultingowych', signalBody: 'Budowa produktów, przeglądy architektury i przywództwo techniczne dla zespołów, które cenią tempo bez skrótów.',
+    signalLabel: 'Aktualnie', signalStatus: 'Dostępny', signalTitle: 'Dostępny dla wybranych projektów', signalBody: 'Budowa produktów, przeglądy architektury i przywództwo techniczne dla zespołów, które cenią tempo bez skrótów.',
+    portraitAlt: 'Pavel Smolin na tle mostu Golden Gate w San Francisco', portraitLocation: 'San Francisco · 2026',
     stats: [{ value: '10+', label: 'lat w inżynierii' }, { value: '0→1', label: 'produkty i platformy' }, { value: '3', label: 'wersje językowe' }],
     servicesEyebrow: 'Jak pomagam', servicesTitle: 'Dojrzałe decyzje i praktyczne wykonanie.', servicesIntro: 'Pracuję tam, gdzie spotykają się decyzje produktowe, architektura i dowożenie.',
     featuredEyebrow: 'Notatki', featuredTitle: 'Pomysły na tworzenie lepszego oprogramowania.',
@@ -32,7 +33,7 @@ export const pl: Dictionary = {
     processTitle: 'Zwięzły i przejrzysty proces', process: [{ title: 'Zdefiniuj', description: 'Doprecyzuj rezultat, ograniczenia i najbardziej ryzykowne założenia.' }, { title: 'Zaprojektuj', description: 'Zamień niepewność w pragmatyczną architekturę i plan realizacji.' }, { title: 'Dostarcz', description: 'Buduj małymi, widocznymi krokami z kontrolą jakości od pierwszego dnia.' }],
   },
   about: {
-    eyebrow: 'O mnie', title: 'Traktuję oprogramowanie jako zdolność biznesową, nie listę ticketów.', intro: 'Jestem Pavel — senior software engineer i konsultant pracujący w product engineeringu, strategii technicznej, AI i blockchain.',
+    eyebrow: 'O mnie', title: 'Traktuję oprogramowanie jako zdolność biznesową, nie listę ticketów.', intro: 'Jestem Pavel — senior software engineer i konsultant pracujący w product engineeringu, strategii technicznej, AI i blockchain.', portraitAlt: 'Pavel Smolin na tle Manhattanu w Nowym Jorku', portraitLocation: 'Nowy Jork · 2026',
     paragraphs: ['Najlepiej odnajduję się w ważnych problemach: nowym produkcie potrzebującym właściwych fundamentów, platformie, która przerosła swoją architekturę, albo zespole potrzebującym doświadczonego kierunku technicznego bez dodatkowych warstw zarządzania.', 'Swobodnie poruszam się między rozmową produktową a detalami implementacji. Rano mogę zakwestionować wymaganie, w południe ułożyć architekturę, a po południu wdrożyć produkcyjny TypeScript.', 'Celem nie jest maksymalna nowość. Celem jest system zrozumiały, elastyczny i wartościowy — taki, który zespół może dalej rozwijać po zakończeniu współpracy.'],
     principlesTitle: 'Jak pracuję', principles: [{ title: 'Klarowność przed tempem', description: 'Szybkość rośnie, gdy zespół dzieli precyzyjny obraz problemu.' }, { title: 'Prosto, nie prostacko', description: 'Usuwam przypadkową złożoność, zachowując tę, której naprawdę wymaga domena.' }, { title: 'Odpowiedzialność ponad ceremonie', description: 'Uwspólniam decyzje, komunikuję się wcześnie i biorę odpowiedzialność za rezultat.' }],
   },
