@@ -14,6 +14,11 @@ Zadaj trudne pytanie jednemu modelowi AI, a dostaniesz jedną opinię. Zadaj to 
 
 Council zbudowałem jako prawdziwy produkt, a nie demo. To aplikacja webowa na Next.js 16 oraz aplikacja mobilna na React Native, które obecnie czekają na przegląd w App Store i Google Play, przy czym każde konto, sesja i subskrypcja są uzgadniane przez jeden backend na Next.js + Supabase. Oto architektura, która za tym stoi: części, które naprawdę ciekawie było budować, oraz te, które okazały się po cichu trudne.
 
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/01-hook.png" alt="Ekran pytania w Council: wpisanie decyzji i przycisk zwołania council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Ekran pytania — pierwszy council można zwołać bez konta.</figcaption>
+</figure>
+
 ## Co oznacza „council”
 
 Council jednocześnie sadza przy stole trzy modele, a naturalnym topowym składem są GPT-5.5, Claude Opus 4.8 i Gemini 3.1 Pro. Trójka nie jest jednak sztywnym limitem wbudowanym w produkt — to po prostu rozmiar składu, a lista modeli obejmuje zarówno te darmowe, jak i modele pro, do których dostęp jest weryfikowany po stronie serwera na podstawie subskrypcji. Już teraz jako opcje do wyboru dostępne są Grok, DeepSeek, Llama, Mistral i Qwen:
@@ -109,7 +114,22 @@ type CouncilEvent =
 
 Każde wywołanie dostawcy jest niezależnie opakowane: awaria jednego eksperta nie wywraca całego przebiegu. Każdy runner dostawcy zamiast rzucać wyjątkiem, zwraca `ExpertResult` z `answer: null` i tekstem błędu, a syntezator kontynuuje pracę na podstawie tego podzbioru, który faktycznie odpowiedział. Jeśli Gemini przekroczy limit czasu, klient dostaje zdarzenie `expert` ze `status: "error"` dla tej karty, a wynik końcowy zawiera wpis `warnings` zamiast fatalnego błędu.
 
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/02-experts.png" alt="Trzy karty ekspertów, każda z własnym poziomem pewności i uzasadnieniem" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Karta każdego eksperta pojawia się w strumieniu, gdy tylko dany model odpowie.</figcaption>
+</figure>
+
 To także miejsce, w którym TypeScript naprawdę się przydaje. Odpowiedź SDK dostawcy ma typ `unknown`, dopóki nie przejdzie przez parser, który weryfikuje oczekiwany kształt (`{recommendation, confidence, reasoning}`) i zwraca wąski, zaufany typ. Nic dalej w łańcuchu (writer SSE, siatka kart, prompt syntezy) nie dotyka surowej odpowiedzi dostawcy — operuje na wartości, która została już raz zweryfikowana, w jedynym miejscu, gdzie zły kształt w ogóle mógłby się przedostać.
+
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/03-verdict.png" alt="Karta z rekomendacją syntezatora" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Jedna zsyntetyzowana rekomendacja zamiast trzech odpowiedzi do samodzielnego uzgodnienia.</figcaption>
+</figure>
+
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/04-consensus.png" alt="Wynik zgodności wraz z listą zgodności i rozbieżności" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Wynik zgodności plus jawna lista tego, gdzie eksperci się zgadzają, a gdzie nie.</figcaption>
+</figure>
 
 ## Jedna tożsamość, dwie aplikacje
 

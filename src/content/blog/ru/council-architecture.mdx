@@ -14,6 +14,11 @@ featured: true
 
 Council — реальный продукт, а не демо. Это веб-приложение на Next.js 16 и мобильное приложение на React Native, которые сейчас проходят проверку в App Store и Google Play, причём все аккаунты, сессии и подписки сведены через один бэкенд на Next.js + Supabase. Дальше — архитектура, которая за этим стоит: части, которые было по-настоящему интересно строить, и те, что оказались незаметно, но ощутимо сложными.
 
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/01-hook.png" alt="Экран запроса Council: ввод вопроса и кнопка «Собрать совет»" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Экран запроса — совет можно созвать без аккаунта.</figcaption>
+</figure>
+
 ## Что значит «совет»
 
 Совет одновременно рассаживает три модели за стол, и естественный топ-состав — это GPT-5.5, Claude Opus 4.8 и Gemini 3.1 Pro. Впрочем, тройка — не жёсткий потолок, зашитый в продукт, а просто размер скамейки запасных: список моделей включает как бесплатные, так и pro-модели, доступ к которым проверяется на сервере по статусу подписки. Уже сейчас в качестве выбираемых опций доступны Grok, DeepSeek, Llama, Mistral и Qwen:
@@ -109,7 +114,22 @@ type CouncilEvent =
 
 Каждый вызов провайдера независимо обёрнут: падение одного эксперта не валит весь прогон. Любой раннер провайдера вместо выброса исключения возвращает `ExpertResult` с `answer: null` и строкой `error`, а синтезатор работает с тем подмножеством, которое реально ответило. Если у Gemini истекает тайм-аут, клиент получает событие `expert` со `status: "error"` для этой карточки, а в финальном результате появляется запись `warnings` вместо фатального сбоя.
 
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/02-experts.png" alt="Три карточки экспертов, каждая — со своей оценкой уверенности и рассуждением" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Карточка каждого эксперта появляется в стриме сразу, как только эта модель отвечает.</figcaption>
+</figure>
+
 Именно здесь TypeScript окупает себя. Ответ SDK провайдера имеет тип `unknown`, пока не пройдёт через парсер, который проверяет ожидаемую форму (`{recommendation, confidence, reasoning}`) и возвращает узкий, проверенный тип. Ничто ниже по цепочке (запись SSE, сетка карточек, промпт синтеза) не трогает сырой ответ провайдера — оно работает со значением, которое уже один раз проверено, в единственном месте, где неверная форма вообще могла бы проникнуть.
+
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/03-verdict.png" alt="Карточка с итоговой рекомендацией синтезатора" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Один синтезированный ответ вместо трёх, которые пришлось бы сверять самому.</figcaption>
+</figure>
+
+<figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
+<img src="/images/blog/council/04-consensus.png" alt="Оценка совпадения мнений и списки согласий и расхождений" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
+<figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Оценка совпадения плюс явный список того, в чём согласия, а в чём расхождения.</figcaption>
+</figure>
 
 ## Один аккаунт, два приложения
 
