@@ -2,6 +2,7 @@
 
 @theme {
   --font-sans: var(--font-atkinson), Inter, ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
   --color-ink: #101317;
   --color-muted: #616871;
   --color-line: #dfe3e8;
