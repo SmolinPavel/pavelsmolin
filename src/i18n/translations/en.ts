@@ -44,6 +44,7 @@ export const en: Dictionary = {
   },
   services: {
     eyebrow: 'Services', title: 'Technical depth applied to business-critical work.', intro: 'Focused consulting for teams that need senior engineering judgment, stronger execution, or a clear path through complexity.',
+    portraitAlt: 'Pavel Smolin on the Las Vegas Strip', portraitLocation: 'Las Vegas · 2026',
     items: [
       { number: '01', title: 'Product engineering', description: 'End-to-end delivery for modern web products, from first architecture decisions to production launch.', outcomes: ['React and Next.js applications', 'TypeScript APIs and platforms', 'Design systems and performance'] },
       { number: '02', title: 'AI application development', description: 'Practical AI features built around real workflows, reliable evaluation, and maintainable product architecture.', outcomes: ['LLM product architecture', 'Retrieval and agent workflows', 'Evaluation and observability'] },
@@ -63,10 +64,11 @@ export const en: Dictionary = {
     principlesTitle: 'How I work',
     principles: [{ title: 'Clarity before velocity', description: 'Speed compounds when the team shares a precise model of the problem.' }, { title: 'Simple, not simplistic', description: 'Reduce accidental complexity while respecting the complexity the domain actually requires.' }, { title: 'Ownership over ceremony', description: 'Make decisions visible, communicate early, and stay accountable for the outcome.' }],
   },
-  blog: { eyebrow: 'Engineering notes', title: 'Useful ideas, tested in real systems.', intro: 'Case studies on shipping full-stack products with Next.js, TypeScript, React Native, and Supabase.', empty: 'No articles in this language yet.' },
+  blog: { eyebrow: 'Engineering notes', title: 'Useful ideas, tested in real systems.', intro: 'Case studies on shipping full-stack products with Next.js, TypeScript, React Native, and Supabase.', empty: 'No articles in this language yet.', portraitAlt: 'Pavel Smolin in New York City', portraitLocation: 'New York City · 2026' },
   contact: {
     eyebrow: 'Contact', title: 'Let’s make the technical path clearer.', intro: 'Tell me what you are building, where it feels stuck, and what a good outcome looks like. I will reply with a candid view of how I can help.',
     detailsTitle: 'A useful first message includes', details: ['Your product and current stage', 'The technical or delivery challenge', 'Timing, team context, and desired outcome'], availability: 'Available for a limited number of remote consulting engagements.',
+    portraitAlt: 'Pavel Smolin in Los Angeles', portraitLocation: 'Los Angeles · 2026',
   },
   notFound: { code: '404', title: 'This page took a wrong turn.', body: 'The link may be outdated, or the page may have moved.', action: 'Return home' },
 };

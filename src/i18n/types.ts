@@ -64,6 +64,8 @@ export interface Dictionary {
     eyebrow: string;
     title: string;
     intro: string;
+    portraitAlt: string;
+    portraitLocation: string;
     items: ServiceCopy[];
     processTitle: string;
     process: { title: string; description: string }[];
@@ -78,7 +80,7 @@ export interface Dictionary {
     principlesTitle: string;
     principles: { title: string; description: string }[];
   };
-  blog: { eyebrow: string; title: string; intro: string; empty: string };
+  blog: { eyebrow: string; title: string; intro: string; empty: string; portraitAlt: string; portraitLocation: string };
   contact: {
     eyebrow: string;
     title: string;
@@ -86,6 +88,8 @@ export interface Dictionary {
     detailsTitle: string;
     details: string[];
     availability: string;
+    portraitAlt: string;
+    portraitLocation: string;
   };
   notFound: { code: string; title: string; body: string; action: string };
 }
