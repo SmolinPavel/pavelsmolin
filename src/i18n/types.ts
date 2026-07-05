@@ -69,6 +69,12 @@ export interface Dictionary {
     items: ServiceCopy[];
     processTitle: string;
     process: { title: string; description: string }[];
+    recentWork: {
+      eyebrow: string;
+      title: string;
+      stats: { value: string; label: string }[];
+      cta: string;
+    };
   };
   about: {
     eyebrow: string;

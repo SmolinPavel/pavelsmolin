@@ -53,6 +53,16 @@ export const en: Dictionary = {
     ],
     processTitle: 'A compact, transparent process',
     process: [{ title: 'Frame', description: 'Clarify the outcome, constraints, and riskiest assumptions.' }, { title: 'Shape', description: 'Turn ambiguity into a pragmatic architecture and delivery plan.' }, { title: 'Ship', description: 'Build in small, visible increments with quality controls from day one.' }],
+    recentWork: {
+      eyebrow: 'Recent work',
+      title: 'Currently shipping: Council, a multi-model AI decision app',
+      stats: [
+        { value: '2', label: 'apps, one reconciled backend' },
+        { value: '3', label: 'AI models synthesized per session' },
+        { value: 'Solo', label: 'built and shipped end-to-end' },
+      ],
+      cta: 'Read the case study',
+    },
   },
   about: {
     eyebrow: 'About', title: 'I care about software as a business capability, not a collection of tickets.', intro: 'I am Pavel, a senior software engineer and consultant working across product engineering, technical strategy, AI, and blockchain.', portraitAlt: 'Pavel Smolin with the Manhattan skyline in New York', portraitLocation: 'New York City · 2026',

@@ -32,6 +32,16 @@ export const pl: Dictionary = {
     portraitAlt: 'Pavel Smolin na Las Vegas Strip', portraitLocation: 'Las Vegas · 2026',
     items: [{ number: '01', title: 'Product engineering', description: 'Kompleksowa realizacja nowoczesnych produktów webowych: od architektury po produkcyjne wdrożenie.', outcomes: ['Aplikacje React i Next.js', 'API i platformy TypeScript', 'Design systems i wydajność'] }, { number: '02', title: 'Aplikacje AI', description: 'Praktyczne funkcje AI oparte na realnych procesach, rzetelnej ewaluacji i utrzymywalnej architekturze.', outcomes: ['Architektura produktów LLM', 'RAG i przepływy agentowe', 'Ewaluacja i obserwowalność'] }, { number: '03', title: 'Architektura i advisory', description: 'Kierunek techniczny na poziomie senior, gdy koszt złej decyzji jest wysoki.', outcomes: ['Przeglądy architektury', 'Technical due diligence', 'Strategia zespołu i realizacji'] }, { number: '04', title: 'Blockchain i Web3', description: 'Aplikacje użytkowe i warstwy integracyjne dla złożonych systemów on-chain.', outcomes: ['Integracje portfeli i protokołów', 'Systemy danych i indeksowania', 'UX zorientowany na bezpieczeństwo'] }],
     processTitle: 'Zwięzły i przejrzysty proces', process: [{ title: 'Zdefiniuj', description: 'Doprecyzuj rezultat, ograniczenia i najbardziej ryzykowne założenia.' }, { title: 'Zaprojektuj', description: 'Zamień niepewność w pragmatyczną architekturę i plan realizacji.' }, { title: 'Dostarcz', description: 'Buduj małymi, widocznymi krokami z kontrolą jakości od pierwszego dnia.' }],
+    recentWork: {
+      eyebrow: 'Ostatni projekt',
+      title: 'Aktualnie rozwijam: Council — aplikację AI do decyzji na wielu modelach',
+      stats: [
+        { value: '2', label: 'aplikacje, jeden wspólny backend' },
+        { value: '3', label: 'modele AI syntetyzowane na sesję' },
+        { value: 'Solo', label: 'zbudowane i wdrożone od A do Z' },
+      ],
+      cta: 'Przeczytaj studium przypadku',
+    },
   },
   about: {
     eyebrow: 'O mnie', title: 'Traktuję oprogramowanie jako zdolność biznesową, nie listę ticketów.', intro: 'Jestem Pavel — senior software engineer i konsultant pracujący w product engineeringu, strategii technicznej, AI i blockchain.', portraitAlt: 'Pavel Smolin na tle Manhattanu w Nowym Jorku', portraitLocation: 'Nowy Jork · 2026',
