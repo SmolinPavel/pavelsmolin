@@ -1,0 +1,58 @@
+# SEO Improvements — Status & Next Steps
+
+_Last updated: 2026-07-05_
+
+A living reference for pavelsmolin.com's SEO/launch work. Update this file as items get done or new ones come up — it's meant to be picked back up in a future session without re-deriving context.
+
+## Done — technical SEO foundation
+
+- [x] Dynamic per-page title/description, canonical URLs, OG/Twitter cards, JSON-LD (`Person` + `WebSite`) — `src/components/SEO.astro`
+- [x] Full hreflang/x-default alternates across `en`/`ru`/`pl` — `src/i18n/config.ts`, `src/lib/blog.ts`
+- [x] `@astrojs/sitemap` with i18n locale map, generates `sitemap-index.xml` + per-locale sitemaps with correct hreflang
+- [x] `robots.txt` present and correct
+- [x] Blog inline images converted from raw 456KB–1.3MB PNGs to Astro `<Image>` WebP (30-48KB) with explicit width/height (no CLS)
+- [x] `heroImage` wired end-to-end: `BaseLayout` → `SEO.astro` `image` prop; Council post uses a purpose-built 1200×630 `opengraph-image.png`
+- [x] JSON-LD `Person.sameAs` → LinkedIn + GitHub
+- [x] `BreadcrumbList` structured data on About/Services/Contact/Blog-index/Blog-post
+- [x] `site.webmanifest` using previously-unused icon assets, linked from `SEO.astro`
+- [x] Locale-specific RSS feeds (`/rss.xml`, `/ru/rss.xml`, `/pl/rss.xml`), RSS `<link>` tag is locale-aware
+- [x] Render-blocking CSS eliminated — `astro.config.mjs` `build.inlineStylesheets: 'always'`
+- [x] Hero image `sizes` attributes corrected to account for `Container`'s padding (were claiming `100vw`, actual render width is narrower); added smaller responsive breakpoints; since then further tuned (AVIF format, lower quality, `min()`-based sizes) independently — current state is good, don't re-touch without re-measuring first
+
+## Done — reach & infra
+
+- [x] Internal linking: "Field notes" section on `/services` linking to `/blog/`, reusing Home's existing pattern
+- [x] "Recent work" (E-E-A-T) section on `/services` using concrete facts from the Council case study, linking to the post
+- [x] GA4 wired via `src/components/Analytics.astro`, gated on `PUBLIC_GA_MEASUREMENT_ID` env var (currently `G-7J7E3D8GCV`); since further optimized to defer loading `gtag.js` until first user interaction or a few seconds after load, so it no longer competes with initial render
+- [x] GA4 property created, Measurement ID set in Cloudflare Pages env vars, confirmed live
+- [x] Google Search Console: `pavelsmolin.com` domain property verified
+- [x] Cloudflare "Managed robots.txt" (AI Crawl Control) toggle turned **off** — confirmed via `curl` that `GPTBot`/`ClaudeBot`/`Google-Extended`/etc. are no longer disallowed
+- [x] Live PageSpeed check run on blog post: Performance 92, Accessibility 96, Best Practices 100, SEO 100 (pre-CSS-inlining and pre-image-sizing fixes — worth re-running now)
+
+## Next steps (roughly in priority order)
+
+- [ ] **Re-run PageSpeed Insights** on Home and the blog post now that CSS inlining + hero image `sizes`/format fixes are deployed — confirm the render-blocking and oversized-image flags are actually gone in production, not just in the local build
+- [ ] **Submit sitemap in Google Search Console** — Sitemaps section, submit `sitemap-index.xml` (confirm this was actually done — instructions were given but not verified as completed)
+- [ ] **Bing Webmaster Tools** — verify (can import directly from GSC in one click), near-zero effort
+- [ ] **Google Rich Results Test** on the live blog post URL — confirm `BlogPosting` + `BreadcrumbList` parse cleanly with no errors
+- [ ] **Distribution push** — the biggest remaining lever. Now that analytics + Search Console are live, push the Council case study out:
+  - Show HN (title + link, optional first comment) — ask for drafts when ready
+  - dev.to / Hashnode cross-post with `canonical_url` pointing back to `pavelsmolin.com` (avoids duplicate-content issues, keeps link equity)
+  - Relevant subreddits / X threads, respecting each community's self-promo norms
+- [ ] **Content cadence** — publish on a regular rhythm; freshness and depth compound more than any further on-page tweak at this point
+- [ ] **Multilingual content** — `ru`/`pl` infrastructure is solid but only the one post is translated; translate future posts too if there's real audience intent in those markets
+- [ ] **Cookie consent decision for GA4** — flagged, not resolved. If EU traffic is meaningful, revisit whether a consent banner is needed given your GA4 configuration
+- [ ] **README.md cleanup** — still unmodified `create-astro` boilerplate; cosmetic, not SEO, but worth doing before the repo is more publicly visible
+- [ ] **Core Web Vitals field data** — GSC's Core Web Vitals report and PageSpeed's "real user experience" panel both need real traffic volume (~28 days) before they populate; nothing to action, just check back once there's traffic
+
+## Explicitly decided against (don't re-litigate without new information)
+
+- `Organization`/`ProfessionalService` JSON-LD — redundant with the existing `Person` node for a solo-consultant site, no rich-result payoff
+- Fabricated testimonials — the "recent work" section deliberately uses only verifiable facts from the Council post instead
+
+## Reference
+
+- Live domain: `https://pavelsmolin.com`
+- GA4 Measurement ID: `G-7J7E3D8GCV` (in `.env` locally, gitignored; in Cloudflare Pages env vars for production)
+- Deploy target: Cloudflare Pages (dashboard/Git-integration based, no `wrangler.toml` in repo)
+- Blog post used as the current growth/distribution asset: `/blog/council-architecture/`

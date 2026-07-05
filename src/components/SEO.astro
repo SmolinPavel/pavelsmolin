@@ -13,6 +13,7 @@ interface Props {
   canonicalPath?: string;
   alternates?: AlternateLinks;
   image?: ImageMetadata | string;
+  imageFit?: 'cover' | 'contain';
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: Date;
@@ -28,6 +29,7 @@ const {
   canonicalPath = Astro.url.pathname,
   alternates = {},
   image = DefaultImage,
+  imageFit = 'cover',
   type = 'website',
   noindex = false,
   publishedTime,
@@ -39,7 +41,16 @@ const {
 const canonicalURL = new URL(canonicalPath, Astro.site ?? SITE_URL);
 const socialImage = typeof image === 'string'
   ? image
-  : (await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'center', format: 'webp', quality: 84 })).src;
+  : (await getImage({
+      src: image,
+      width: 1200,
+      height: 630,
+      fit: imageFit,
+      position: 'center',
+      background: imageFit === 'contain' ? '#ffffff' : undefined,
+      format: 'webp',
+      quality: 84,
+    })).src;
 const imageURL = new URL(socialImage, Astro.site ?? SITE_URL);
 const localeCode = { en: 'en_US', ru: 'ru_RU', pl: 'pl_PL' }[locale];
 const graph: Record<string, unknown>[] = [

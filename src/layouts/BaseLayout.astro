@@ -13,6 +13,7 @@ interface Props {
   canonicalPath?: string;
   alternates?: AlternateLinks;
   image?: ImageMetadata | string;
+  imageFit?: 'cover' | 'contain';
   type?: 'website' | 'article';
   noindex?: boolean;
   publishedTime?: Date;
@@ -21,13 +22,13 @@ interface Props {
   structuredData?: Record<string, unknown> | Record<string, unknown>[];
 }
 
-const { locale, title, description, canonicalPath = Astro.url.pathname, alternates = getPageAlternates(canonicalPath), image, type = 'website', noindex = false, publishedTime, modifiedTime, tags, structuredData } = Astro.props;
+const { locale, title, description, canonicalPath = Astro.url.pathname, alternates = getPageAlternates(canonicalPath), image, imageFit, type = 'website', noindex = false, publishedTime, modifiedTime, tags, structuredData } = Astro.props;
 ---
 
 <!doctype html>
 <html lang={locale}>
   <head>
-    <SEO {title} {description} {locale} {canonicalPath} {alternates} {image} {type} {noindex} {publishedTime} {modifiedTime} {tags} {structuredData} />
+    <SEO {title} {description} {locale} {canonicalPath} {alternates} {image} {imageFit} {type} {noindex} {publishedTime} {modifiedTime} {tags} {structuredData} />
     <Analytics />
   </head>
   <body>

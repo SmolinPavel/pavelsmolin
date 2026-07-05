@@ -42,6 +42,7 @@ const structuredData = [blogPostingSchema, breadcrumb];
   {canonicalPath}
   {alternates}
   image={post.data.heroImage}
+  imageFit={post.data.heroImage ? 'contain' : undefined}
   type="article"
   publishedTime={post.data.pubDate}
   modifiedTime={post.data.updatedDate}
