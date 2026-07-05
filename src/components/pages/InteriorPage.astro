@@ -39,7 +39,7 @@ const portrait = kind === 'services' || kind === 'contact' ? heroPortrait[kind] 
 <BaseLayout {locale} title={seo[kind][0]} description={seo[kind][1]} canonicalPath={getLocalizedPath(locale, `/${kind}/`)} {structuredData}>
   <section class="border-b border-line py-20 sm:py-28 lg:py-36">
     <Container>
-      <div class:list={['grid gap-14', portrait && 'lg:grid-cols-[1.3fr_0.7fr] lg:items-end']}>
+      <div class:list={['grid gap-14', portrait && 'lg:grid-cols-[1.3fr_0.7fr] lg:items-start']}>
         <div>
           <p class="eyebrow">{copy.eyebrow}</p>
           <h1 class="display-title mt-7 max-w-6xl text-[clamp(2.8rem,6.5vw,5.5rem)] font-bold leading-[1.05] tracking-[-0.02em]">{copy.title}</h1>
