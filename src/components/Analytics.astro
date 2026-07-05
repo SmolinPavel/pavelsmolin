@@ -3,13 +3,25 @@ const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
 ---
 
 {measurementId && (
-  <>
-    <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${measurementId}`}></script>
-    <script is:inline define:vars={{ measurementId }}>
-      window.dataLayer = window.dataLayer || [];
-      function gtag() { dataLayer.push(arguments); }
-      gtag('js', new Date());
-      gtag('config', measurementId);
-    </script>
-  </>
+  <script is:inline define:vars={{ measurementId }}>
+    window.dataLayer = window.dataLayer || [];
+    function gtag() { dataLayer.push(arguments); }
+    gtag('js', new Date());
+    gtag('config', measurementId);
+
+    let gtagLoaded = false;
+    function loadGtag() {
+      if (gtagLoaded) return;
+      gtagLoaded = true;
+      const script = document.createElement('script');
+      script.async = true;
+      script.src = `https://www.googletagmanager.com/gtag/js?id=${measurementId}`;
+      document.head.appendChild(script);
+    }
+
+    ['pointerdown', 'keydown', 'touchstart', 'wheel'].forEach((type) =>
+      window.addEventListener(type, loadGtag, { once: true, passive: true })
+    );
+    window.addEventListener('load', () => setTimeout(loadGtag, 3500));
+  </script>
 )}

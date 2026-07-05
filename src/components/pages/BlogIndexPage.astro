@@ -30,7 +30,7 @@ const structuredData = buildBreadcrumbList([
           <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{t.blog.intro}</p>
         </div>
         <figure class="relative aspect-[4/5] overflow-hidden rounded-[1.75rem] bg-ink shadow-soft">
-          <Image src={PavelNyc2} alt={t.blog.portraitAlt} width={720} widths={[360, 540, 720]} sizes="(min-width: 1024px) 28vw, calc(100vw - 2.5rem)" format="webp" quality={82} class="absolute inset-0 h-full w-full object-cover object-center" />
+          <Image src={PavelNyc2} alt={t.blog.portraitAlt} width={720} widths={[360, 540, 720]} sizes="(min-width: 1024px) min(28vw, 320px), (min-width: 640px) calc(100vw - 4rem), calc(100vw - 2.5rem)" format="webp" quality={72} class="absolute inset-0 h-full w-full object-cover object-center" />
           <div class="absolute inset-0 bg-gradient-to-t from-ink/80 via-transparent to-ink/10" aria-hidden="true"></div>
           <figcaption class="absolute inset-x-0 bottom-0 p-6">
             <span class="inline-flex rounded-full border border-white/25 bg-ink/35 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md">{t.blog.portraitLocation}</span>
