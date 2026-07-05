@@ -57,7 +57,7 @@ const structuredData = [blogPostingSchema, breadcrumb];
           <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, locale)}</time>
           <span>{readingTime} {t.common.minutesRead}</span>
         </div>
-        <h1 class="mt-7 text-[clamp(3rem,8vw,6.8rem)] font-bold leading-[0.92] tracking-[-0.065em]">{post.data.title}</h1>
+        <h1 class="mt-7 text-[clamp(2.7rem,6.5vw,5rem)] font-bold leading-[1.05] tracking-[-0.02em]">{post.data.title}</h1>
         <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl">{post.data.description}</p>
         <div class="mt-10 flex flex-wrap gap-2">{post.data.tags.map((tag) => <span class="rounded-full border border-line px-3 py-1 text-xs font-bold text-muted">{tag}</span>)}</div>
       </Container>

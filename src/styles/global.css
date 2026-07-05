@@ -74,17 +74,17 @@
   .button-secondary:hover { background: var(--color-surface); }
   .section-title {
     max-width: 52rem;
-    font-size: clamp(2.25rem, 6vw, 4.7rem);
+    font-size: clamp(2.25rem, 5vw, 3.75rem);
     font-weight: 700;
-    letter-spacing: -0.055em;
-    line-height: 0.98;
+    letter-spacing: -0.02em;
+    line-height: 1.08;
   }
   html[lang='ru'] .display-title,
   html[lang='ru'] .section-title,
   html[lang='pl'] .display-title,
   html[lang='pl'] .section-title {
-    letter-spacing: -0.045em;
-    line-height: 1;
+    letter-spacing: -0.02em;
+    line-height: 1.1;
   }
   .prose {
     color: #353b42;
@@ -92,10 +92,10 @@
     line-height: 1.8;
   }
   .prose > * + * { margin-top: 1.5rem; }
-  .prose h2, .prose h3 { color: var(--color-ink); font-weight: 700; letter-spacing: -0.035em; line-height: 1.15; }
+  .prose h2, .prose h3 { color: var(--color-ink); font-weight: 700; letter-spacing: -0.02em; line-height: 1.2; }
   .prose h2 { margin-top: 3.5rem; font-size: clamp(1.75rem, 4vw, 2.5rem); }
   .prose h3 { margin-top: 2.5rem; font-size: 1.5rem; }
-  .prose a { text-decoration-color: var(--color-violet); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+  .prose a { text-decoration-line: underline; text-decoration-color: var(--color-violet); text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
   .prose ul, .prose ol { padding-left: 1.5rem; }
   .prose li + li { margin-top: 0.5rem; }
   .prose blockquote { border-left: 3px solid var(--color-violet); padding-left: 1.25rem; color: var(--color-ink); font-size: 1.2em; }

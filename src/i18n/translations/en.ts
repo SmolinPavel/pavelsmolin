@@ -24,7 +24,7 @@ export const en: Dictionary = {
     eyebrow: 'Senior Software Engineer · Independent Consultant',
     title: 'I turn ambitious product ideas into',
     titleAccent: 'software that holds up.',
-    intro: 'I help founders and engineering leaders design, build, and improve high-stakes digital products—from TypeScript platforms and AI applications to blockchain infrastructure.',
+    intro: 'I help founders and engineering leaders design, build, and improve high-stakes digital products, from TypeScript platforms and AI applications to blockchain infrastructure.',
     primaryCta: 'Discuss your project', secondaryCta: 'Explore my work',
     proofLabel: 'Selected expertise', proofItems: ['Product engineering', 'Technical strategy', 'Hands-on delivery'],
     signalLabel: 'Currently', signalStatus: 'Open', signalTitle: 'Available for select consulting engagements', signalBody: 'Product builds, architecture reviews, and technical leadership for teams that value speed without shortcuts.',
@@ -40,7 +40,7 @@ export const en: Dictionary = {
       { period: 'Recent', role: 'Technical leadership', description: 'Guiding product engineering across TypeScript systems, AI-enabled workflows, and blockchain applications.' },
       { period: 'Foundation', role: 'Senior software engineer', description: 'Building resilient web products end-to-end, from interface systems to APIs, data models, and infrastructure.' },
     ],
-    ctaTitle: 'Have a hard product problem?', ctaBody: 'Let’s turn it into a clear plan—and then into software your team can trust.',
+    ctaTitle: 'Have a hard product problem?', ctaBody: 'Let’s turn it into a clear plan, and then into software your team can trust.',
   },
   services: {
     eyebrow: 'Services', title: 'Technical depth applied to business-critical work.', intro: 'Focused consulting for teams that need senior engineering judgment, stronger execution, or a clear path through complexity.',
@@ -55,11 +55,11 @@ export const en: Dictionary = {
     process: [{ title: 'Frame', description: 'Clarify the outcome, constraints, and riskiest assumptions.' }, { title: 'Shape', description: 'Turn ambiguity into a pragmatic architecture and delivery plan.' }, { title: 'Ship', description: 'Build in small, visible increments with quality controls from day one.' }],
   },
   about: {
-    eyebrow: 'About', title: 'I care about software as a business capability—not a collection of tickets.', intro: 'I am Pavel, a senior software engineer and consultant working across product engineering, technical strategy, AI, and blockchain.', portraitAlt: 'Pavel Smolin with the Manhattan skyline in New York', portraitLocation: 'New York City · 2026',
+    eyebrow: 'About', title: 'I care about software as a business capability, not a collection of tickets.', intro: 'I am Pavel, a senior software engineer and consultant working across product engineering, technical strategy, AI, and blockchain.', portraitAlt: 'Pavel Smolin with the Manhattan skyline in New York', portraitLocation: 'New York City · 2026',
     paragraphs: [
       'My best work happens on consequential problems: a new product that needs the right foundation, a platform that has outgrown its architecture, or a team that needs experienced technical direction without adding layers of management.',
       'I move comfortably between product conversations and implementation details. That means I can challenge a requirement in the morning, shape an architecture at noon, and ship production TypeScript in the afternoon.',
-      'The goal is not maximum novelty. It is a system that is understandable, adaptable, and valuable—one your team can continue to own after the engagement ends.',
+      'The goal is not maximum novelty. It is a system that is understandable, adaptable, and valuable: one your team can continue to own after the engagement ends.',
     ],
     principlesTitle: 'How I work',
     principles: [{ title: 'Clarity before velocity', description: 'Speed compounds when the team shares a precise model of the problem.' }, { title: 'Simple, not simplistic', description: 'Reduce accidental complexity while respecting the complexity the domain actually requires.' }, { title: 'Ownership over ceremony', description: 'Make decisions visible, communicate early, and stay accountable for the outcome.' }],
