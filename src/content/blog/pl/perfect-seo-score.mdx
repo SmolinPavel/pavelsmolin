@@ -61,7 +61,7 @@ Skrypty analityczne to klasyczny przypadek: nie muszą uruchamiać się zanim od
 
 Najbardziej zaskakujące odkrycie wcale nie dotyczyło kodu. Cloudflare Pages ma przełącznik „Managed robots.txt” (w sekcji AI Crawl Control), który po cichu dokłada reguły `Disallow` dla GPTBot, ClaudeBot, Google-Extended i kilku innych crawlerów AI na wierzch tego, co strona faktycznie serwuje jako `robots.txt`. Nie wpływa to na zwykłe indeksowanie w wyszukiwarkach — Googlebot i Bingbot działają normalnie — ale oznacza, że wyszukiwarki oparte na AI w ogóle nie zobaczą treści, dopóki ten przełącznik nie zostanie świadomie wyłączony. Warto to sprawdzić niezależnie od platformy, na której coś jest wdrożone: plik, który widzi przeglądarka, nie zawsze jest tym samym plikiem, co w repozytorium.
 
-## Rezultat
+## Wynik
 
 <figure style="margin: 2.5rem auto; max-width: 700px; text-align: center;">
 <Image src={LighthouseScore} width={900} format="webp" quality={80} alt="Raport Google PageSpeed Insights dla wersji mobilnej pavelsmolin.com z wynikiem 100/100/100/100 w Performance, Accessibility, Best Practices i SEO" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block; border: 1px solid #dfe3e8;" />
