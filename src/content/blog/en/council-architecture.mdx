@@ -19,7 +19,9 @@ import Consensus from '../../../assets/blog/council/04-consensus.png';
 
 Ask one AI model a hard question and you get an opinion. Ask three independent models the same question (without letting them see each other's answers) and reconcile the results, and you get something closer to a second-opinion panel. That's [Council](https://trycouncil.app): you type in a decision, three models each analyze it in isolation, and a synthesizer reconciles their takes into one recommendation, a consensus score, and an explicit breakdown of where the experts agree and where they split.
 
-I built Council as a real product, not a demo. It's a Next.js 16 web app and a React Native mobile app, currently sitting in iOS and Android store review, with every account, session, and subscription reconciled through one Next.js + Supabase backend. This is the architecture behind it: the parts that were genuinely interesting to build, and the ones that turned out to be quietly hard.
+I built Council as a real product, not a demo. It's a Next.js 16 web app and a React Native mobile app, [live on the App Store](https://apps.apple.com/pl/app/council-ai-advisors/id6784797158) with Android in store review, with every account, session, and subscription reconciled through one Next.js + Supabase backend. This is the architecture behind it: the parts that were genuinely interesting to build, and the ones that turned out to be quietly hard.
+
+**Update (2026-07-06):** Council is approved and live on the App Store.
 
 <figure style="margin: 2.5rem auto; max-width: 300px; text-align: center;">
 <Image src={Hook} width={600} format="webp" quality={80} alt="Council's ask screen: type in a decision and tap Convene the council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
@@ -229,8 +231,8 @@ It would be easy to overclaim here, so to be precise: the web app and the mobile
 
 ## Shipping cross-platform, solo
 
-The web app deploys to Vercel. The mobile app builds through Expo's EAS Build pipeline for both the iOS and Android binaries; as of this post, both are sitting in store review. CI runs lint, typecheck, and the test suite for the web app, plus a typecheck pass for the mobile app, on every push, so a change to the shared API contract can't silently break the client that isn't in front of you while you're working.
+The web app deploys to Vercel. The mobile app builds through Expo's EAS Build pipeline for both the iOS and Android binaries; the iOS app is approved and live on the App Store, with Android still in store review. CI runs lint, typecheck, and the test suite for the web app, plus a typecheck pass for the mobile app, on every push, so a change to the shared API contract can't silently break the client that isn't in front of you while you're working.
 
 ## Try it
 
-Council is live at <a href="https://trycouncil.app" target="_blank" rel="noopener noreferrer">trycouncil.app</a>; the iOS and Android apps are pending store review and should follow shortly. If you're building something that needs this same shape (a web app, a mobile app, one backend, real subscriptions, shipped end to end), that's the kind of project I take on. [Get in touch](/contact) if you want help taking a product from zero to production, full-cycle, across web and mobile.
+Council is live at <a href="https://trycouncil.app" target="_blank" rel="noopener noreferrer">trycouncil.app</a> and on the <a href="https://apps.apple.com/pl/app/council-ai-advisors/id6784797158" target="_blank" rel="noopener noreferrer">App Store</a>; the Android app is pending store review and should follow shortly. If you're building something that needs this same shape (a web app, a mobile app, one backend, real subscriptions, shipped end to end), that's the kind of project I take on. [Get in touch](/contact) if you want help taking a product from zero to production, full-cycle, across web and mobile.
