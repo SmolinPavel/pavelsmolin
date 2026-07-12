@@ -33,7 +33,7 @@ export const en: Dictionary = {
     servicesEyebrow: 'How I help', servicesTitle: 'Senior judgment, paired with hands-on execution.', servicesIntro: 'I work at the point where product decisions, architecture, and delivery meet.',
     featuredEyebrow: 'Field notes', featuredTitle: 'Ideas for building better software.',
     technologiesEyebrow: 'Technology', technologiesTitle: 'A modern stack, chosen with intent.', technologiesIntro: 'Tools are decisions, not identity. I use proven technology that fits the product, team, and stage.',
-    technologies: ['TypeScript', 'React', 'Next.js', 'Astro', 'Node.js', 'PostgreSQL', 'AI / LLMs', 'Web3', 'Cloud architecture'],
+    technologies: ['TypeScript', 'React', 'React Native', 'Next.js', 'Astro', 'Node.js', 'PostgreSQL', 'AI / LLMs', 'Web3', 'Cloud architecture'],
     experienceEyebrow: 'Experience', experienceTitle: 'Built in the messy middle between strategy and shipping.', experienceBody: 'I have led and delivered work across early-stage products, scaling platforms, and complex technical domains.',
     experienceItems: [
       { period: 'Now', role: 'Independent consultant', description: 'Helping teams de-risk architecture, accelerate delivery, and turn technical complexity into product leverage.' },
