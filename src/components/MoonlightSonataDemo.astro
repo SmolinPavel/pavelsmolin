@@ -1,0 +1,176 @@
+---
+---
+
+<div class="not-prose my-10 flex flex-col items-center gap-3 rounded-[1.5rem] border border-line bg-surface p-8 text-center">
+  <p class="eyebrow text-muted">Live demo — real oscillators, no audio file</p>
+  <div class="flex items-center gap-3">
+    <button id="play-sonata" type="button" class="button">
+      <span id="play-sonata-icon" aria-hidden="true">▶</span>
+      <span id="play-sonata-label">Play Moonlight Sonata</span>
+    </button>
+    <button id="stop-sonata" type="button" class="button button-secondary" hidden>
+      <span aria-hidden="true">⏹</span> Stop
+    </button>
+  </div>
+  <p id="play-sonata-status" class="text-sm text-muted" aria-live="polite">
+    Click to hear it. Runs entirely in your browser.
+  </p>
+</div>
+
+<script>
+  import { playMelody } from 'browser-dj-js';
+
+  const playButton = document.getElementById('play-sonata') as HTMLButtonElement | null;
+  const playIcon = document.getElementById('play-sonata-icon');
+  const playLabel = document.getElementById('play-sonata-label');
+  const stopButton = document.getElementById('stop-sonata') as HTMLButtonElement | null;
+  const status = document.getElementById('play-sonata-status');
+  const idleText = 'Click to hear it. Runs entirely in your browser.';
+
+  const melody = [
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+  ];
+
+  const melody2 = [
+    { note: 'A3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+    { note: 'A3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+    { note: 'A3', duration: 0.5 },
+    { note: 'D4', duration: 0.5 },
+    { note: 'F#4', duration: 0.5 },
+    { note: 'A3', duration: 0.5 },
+    { note: 'D4', duration: 0.5 },
+    { note: 'F#4', duration: 0.5 },
+  ];
+
+  const melody3 = [
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'F#4', duration: 0.5 },
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'E4', duration: 0.5 },
+    { note: 'G#3', duration: 0.5 },
+    { note: 'C#4', duration: 0.5 },
+    { note: 'D#4', duration: 0.5 },
+    { note: 'F#3', duration: 0.5 },
+    { note: 'C4', duration: 0.5 },
+    { note: 'D#4', duration: 0.5 },
+  ];
+
+  const bass = [
+    { note: 'C#3', duration: 6 },
+    { note: 'B2', duration: 4.5 },
+    { note: 'B2', duration: 1.5 },
+    { note: 'A2', duration: 3 },
+    { note: 'F#3', duration: 3 },
+    { note: 'G#2', duration: 3 },
+    { note: 'G#2', duration: 3 },
+  ];
+
+  const fullMelody = [...melody, ...melody, ...melody2, ...melody3];
+
+  type PlaybackState = 'idle' | 'playing' | 'paused';
+
+  let state: PlaybackState = 'idle';
+  let melodyContext: AudioContext | null = null;
+  let bassContext: AudioContext | null = null;
+  let playToken = 0;
+
+  function setIdleUI() {
+    state = 'idle';
+    if (playIcon) playIcon.textContent = '▶';
+    if (playLabel) playLabel.textContent = 'Play Moonlight Sonata';
+    if (status) status.textContent = idleText;
+    if (stopButton) stopButton.hidden = true;
+  }
+
+  function setPlayingUI() {
+    state = 'playing';
+    if (playIcon) playIcon.textContent = '⏸';
+    if (playLabel) playLabel.textContent = 'Pause';
+    if (status) status.textContent = 'Playing…';
+    if (stopButton) stopButton.hidden = false;
+  }
+
+  function setPausedUI() {
+    state = 'paused';
+    if (playIcon) playIcon.textContent = '▶';
+    if (playLabel) playLabel.textContent = 'Resume';
+    if (status) status.textContent = 'Paused.';
+  }
+
+  async function closeContexts() {
+    const contexts = [melodyContext, bassContext];
+    melodyContext = null;
+    bassContext = null;
+    await Promise.all(
+      contexts.map((ctx) => (ctx && ctx.state !== 'closed' ? ctx.close().catch(() => {}) : Promise.resolve())),
+    );
+  }
+
+  async function startPlayback() {
+    const token = ++playToken;
+
+    const AudioContextCtor =
+      window.AudioContext ?? (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+    const newMelodyContext = new AudioContextCtor();
+    const newBassContext = new AudioContextCtor();
+    melodyContext = newMelodyContext;
+    bassContext = newBassContext;
+
+    // Some browsers keep a freshly created AudioContext suspended even
+    // inside a user-gesture handler — resume explicitly so both voices
+    // actually produce sound instead of silently dropping the bass line.
+    await Promise.all([newMelodyContext.resume(), newBassContext.resume()]);
+    if (token !== playToken) return;
+
+    setPlayingUI();
+
+    try {
+      await Promise.all([playMelody(newBassContext, bass), playMelody(newMelodyContext, fullMelody)]);
+    } catch {
+      // Playback was interrupted by Stop closing the contexts — nothing to do.
+    }
+
+    if (token === playToken) {
+      await closeContexts();
+      setIdleUI();
+    }
+  }
+
+  playButton?.addEventListener('click', () => {
+    if (state === 'idle') {
+      void startPlayback();
+    } else if (state === 'playing') {
+      melodyContext?.suspend();
+      bassContext?.suspend();
+      setPausedUI();
+    } else if (state === 'paused') {
+      void melodyContext?.resume();
+      void bassContext?.resume();
+      setPlayingUI();
+    }
+  });
+
+  stopButton?.addEventListener('click', async () => {
+    if (state === 'idle') return;
+    playToken++;
+    await closeContexts();
+    setIdleUI();
+  });
+</script>
