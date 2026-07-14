@@ -87,21 +87,37 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
     const root = document.documentElement;
 
     const getCookieTheme = () => {
-      const cookie = document.cookie
-        .split('; ')
-        .find((item) => item.startsWith(`${storageKey}=`))
-        ?.split('=')[1];
-      return cookie === dark || cookie === light ? cookie : null;
+      try {
+        const cookie = document.cookie
+          .split('; ')
+          .find((item) => item.startsWith(`${storageKey}=`))
+          ?.split('=')[1];
+        return cookie === dark || cookie === light ? cookie : null;
+      } catch {
+        return null;
+      }
     };
 
-    const getPreferredTheme = () => {
+    const getSavedTheme = () => {
       try {
         const storedTheme = window.localStorage?.getItem(storageKey);
         if (storedTheme === dark || storedTheme === light) return storedTheme;
       } catch {
         // Fall through to cookies in restricted browsing contexts.
       }
-      return getCookieTheme() ?? light;
+      return getCookieTheme();
+    };
+
+    const getSystemTheme = () => {
+      try {
+        return window.matchMedia?.('(prefers-color-scheme: dark)').matches ? dark : light;
+      } catch {
+        return light;
+      }
+    };
+
+    const getPreferredTheme = () => {
+      return getSavedTheme() ?? getSystemTheme();
     };
 
     const savePreferredTheme = (theme) => {
@@ -158,6 +174,11 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
       bindToggles();
     }
     document.addEventListener('astro:page-load', bindToggles);
+
+    const systemTheme = window.matchMedia?.('(prefers-color-scheme: dark)');
+    systemTheme?.addEventListener?.('change', () => {
+      if (!getSavedTheme()) applyTheme(getSystemTheme());
+    });
   })();
 </script>
 <meta name="generator" content={Astro.generator} />

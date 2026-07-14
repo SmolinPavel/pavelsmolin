@@ -87,7 +87,7 @@
 
 @layer components {
   .site-header {
-    overflow: clip;
+    overflow: visible;
     isolation: isolate;
     border-bottom: 1px solid color-mix(in srgb, var(--color-line) 64%, transparent);
     background:
@@ -101,6 +101,9 @@
   .site-header > * {
     position: relative;
     z-index: 1;
+  }
+  .site-header details[open] {
+    z-index: 2;
   }
   .site-header::before,
   .site-header::after {
