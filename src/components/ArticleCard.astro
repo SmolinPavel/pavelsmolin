@@ -9,7 +9,7 @@ const { post, locale, featured = false } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<article class:list={['group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-white p-6 transition duration-300 hover:-translate-y-1 hover:shadow-card sm:p-8', featured && 'md:min-h-[25rem]']}>
+<article class:list={['group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-card sm:p-8', featured && 'md:min-h-[25rem]']}>
   <div class="flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-[0.1em] text-muted">
     <span>{post.data.category}</span>
     <span>{getReadingTime(post.body)} {t.common.minutesRead}</span>
@@ -21,6 +21,6 @@ const t = useTranslations(locale);
   <p class="mt-4 line-clamp-3 text-[0.98rem] leading-7 text-muted">{post.data.description}</p>
   <div class="mt-auto flex items-end justify-between gap-4 pt-10">
     <time datetime={post.data.pubDate.toISOString()} class="text-sm text-muted">{formatPostDate(post.data.pubDate, locale)}</time>
-    <span class="grid size-11 place-items-center rounded-full bg-surface text-lg transition group-hover:bg-ink group-hover:text-white" aria-hidden="true">↗</span>
+    <span class="grid size-11 place-items-center rounded-full bg-surface text-lg transition group-hover:bg-contrast group-hover:text-white" aria-hidden="true">↗</span>
   </div>
 </article>

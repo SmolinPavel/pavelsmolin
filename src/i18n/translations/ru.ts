@@ -3,7 +3,7 @@ import type { Dictionary } from '../types';
 export const ru: Dictionary = {
   localeName: 'Русский',
   nav: { home: 'Главная', services: 'Услуги', about: 'Обо мне', blog: 'Блог', contact: 'Контакты', menu: 'Меню', language: 'Язык' },
-  common: { readMore: 'Читать статью', viewAllArticles: 'Все статьи', minutesRead: 'мин чтения', published: 'Опубликовано', updated: 'Обновлено', backToBlog: 'Назад в блог', startConversation: 'Обсудить проект', emailMe: 'Написать мне', rights: 'Все права защищены.' },
+  common: { readMore: 'Читать статью', viewAllArticles: 'Все статьи', minutesRead: 'мин чтения', published: 'Опубликовано', updated: 'Обновлено', backToBlog: 'Назад в блог', startConversation: 'Обсудить проект', emailMe: 'Написать мне', rights: 'Все права защищены.', switchToDark: 'Переключить на тёмную тему', switchToLight: 'Переключить на светлую тему' },
   seo: {
     homeTitle: 'Павел Смолин — Senior Software Engineer и консультант', homeDescription: 'Помогаю амбициозным командам создавать надёжные веб-платформы, AI-продукты и блокчейн-приложения.',
     servicesTitle: 'Разработка ПО и технологический консалтинг', servicesDescription: 'Продуктовая разработка, техническое лидерство и архитектурный консалтинг для web, AI и blockchain.',

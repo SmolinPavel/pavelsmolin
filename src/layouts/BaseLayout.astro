@@ -26,13 +26,13 @@ const { locale, title, description, canonicalPath = Astro.url.pathname, alternat
 ---
 
 <!doctype html>
-<html lang={locale}>
+<html lang={locale} data-theme="light">
   <head>
     <SEO {title} {description} {locale} {canonicalPath} {alternates} {image} {imageFit} {type} {noindex} {publishedTime} {modifiedTime} {tags} {structuredData} />
     <Analytics />
   </head>
   <body>
-    <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-ink px-4 py-2 text-sm font-bold text-white focus:translate-y-0">Skip to content</a>
+    <a href="#main-content" class="fixed left-4 top-4 z-[100] -translate-y-24 rounded-full bg-contrast px-4 py-2 text-sm font-bold text-white focus:translate-y-0">Skip to content</a>
     <Header {locale} {alternates} />
     <main id="main-content"><slot /></main>
     <Footer {locale} />

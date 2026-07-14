@@ -4,7 +4,7 @@ export const en: Dictionary = {
   localeName: 'English',
   nav: { home: 'Home', services: 'Services', about: 'About', blog: 'Blog', contact: 'Contact', menu: 'Menu', language: 'Language' },
   common: {
-    readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to blog', startConversation: 'Start a conversation', emailMe: 'Email me', rights: 'All rights reserved.',
+    readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to blog', startConversation: 'Start a conversation', emailMe: 'Email me', rights: 'All rights reserved.', switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
   },
   seo: {
     homeTitle: 'Pavel Smolin — Senior Software Engineer & Consultant',

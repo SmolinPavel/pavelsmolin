@@ -3,7 +3,7 @@ import type { Dictionary } from '../types';
 export const pl: Dictionary = {
   localeName: 'Polski',
   nav: { home: 'Start', services: 'Usługi', about: 'O mnie', blog: 'Blog', contact: 'Kontakt', menu: 'Menu', language: 'Język' },
-  common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do bloga', startConversation: 'Porozmawiajmy', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.' },
+  common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do bloga', startConversation: 'Porozmawiajmy', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.', switchToDark: 'Przełącz na tryb ciemny', switchToLight: 'Przełącz na tryb jasny' },
   seo: {
     homeTitle: 'Pavel Smolin — Senior Software Engineer i konsultant', homeDescription: 'Pomagam ambitnym zespołom tworzyć niezawodne platformy webowe, produkty AI i aplikacje blockchain.',
     servicesTitle: 'Inżynieria oprogramowania i doradztwo technologiczne', servicesDescription: 'Product engineering, przywództwo techniczne i konsulting architektoniczny dla web, AI i blockchain.',

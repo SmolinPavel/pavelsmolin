@@ -4,6 +4,7 @@ import { getLocalizedPath, stripLocale, type AlternateLinks, type Locale } from 
 import { useTranslations } from '../i18n/translations';
 import Container from './Container.astro';
 import LanguageSwitcher from './LanguageSwitcher.astro';
+import ThemeToggle from './ThemeToggle.astro';
 
 interface Props { locale: Locale; alternates: AlternateLinks }
 const { locale, alternates } = Astro.props;
@@ -21,7 +22,7 @@ const isActive = (path: string) => {
 };
 ---
 
-<header class="relative z-40 border-b border-line/80 bg-white/90 backdrop-blur-xl">
+<header class="relative z-40 border-b border-line/80 bg-canvas/90 backdrop-blur-xl">
   <Container class="flex min-h-[76px] items-center justify-between gap-5">
     <a href={getLocalizedPath(locale)} class="group flex items-center gap-3 no-underline" aria-label={`${SITE_NAME} — ${t.nav.home}`}>
       <img src="/logo/logo-mark.svg" width="36" height="36" alt="" class="size-9 transition-transform group-hover:rotate-6" />
@@ -38,6 +39,7 @@ const isActive = (path: string) => {
 
     <div class="hidden items-center gap-4 sm:flex">
       <LanguageSwitcher {locale} {alternates} />
+      <ThemeToggle {locale} />
       <a class="button min-h-10 px-4 text-sm" href={getLocalizedPath(locale, '/contact/')}>{t.common.startConversation}<span aria-hidden="true">↗</span></a>
     </div>
 
@@ -45,11 +47,14 @@ const isActive = (path: string) => {
       <summary class="grid size-11 cursor-pointer list-none place-items-center rounded-full border border-line" aria-label={t.nav.menu}>
         <span class="flex flex-col gap-1.5" aria-hidden="true"><span class="h-px w-5 bg-ink"></span><span class="h-px w-5 bg-ink"></span></span>
       </summary>
-      <div class="absolute right-0 top-14 w-[min(19rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-white p-3 shadow-soft">
+      <div class="absolute right-0 top-14 w-[min(19rem,calc(100vw-2.5rem))] rounded-2xl border border-line bg-card p-3 shadow-soft">
         <nav class="flex flex-col" aria-label={t.nav.menu}>
           {items.map((item) => <a href={getLocalizedPath(locale, item.path)} class="rounded-xl px-4 py-3 text-base font-bold no-underline hover:bg-surface">{item.label}</a>)}
         </nav>
-        <div class="mt-2 border-t border-line px-2 pt-3"><LanguageSwitcher {locale} {alternates} /></div>
+        <div class="mt-2 flex items-center justify-between gap-3 border-t border-line px-2 pt-3">
+          <LanguageSwitcher {locale} {alternates} />
+          <ThemeToggle {locale} />
+        </div>
       </div>
     </details>
   </Container>

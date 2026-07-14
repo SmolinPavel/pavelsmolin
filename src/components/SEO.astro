@@ -78,6 +78,88 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
+<meta name="theme-color" content="#ffffff" data-theme-color />
+<script is:inline>
+  (() => {
+    const storageKey = 'preferred-theme';
+    const light = 'light';
+    const dark = 'dark';
+    const root = document.documentElement;
+
+    const getCookieTheme = () => {
+      const cookie = document.cookie
+        .split('; ')
+        .find((item) => item.startsWith(`${storageKey}=`))
+        ?.split('=')[1];
+      return cookie === dark || cookie === light ? cookie : null;
+    };
+
+    const getPreferredTheme = () => {
+      try {
+        const storedTheme = window.localStorage?.getItem(storageKey);
+        if (storedTheme === dark || storedTheme === light) return storedTheme;
+      } catch {
+        // Fall through to cookies in restricted browsing contexts.
+      }
+      return getCookieTheme() ?? light;
+    };
+
+    const savePreferredTheme = (theme) => {
+      let saved = false;
+      try {
+        if (window.localStorage) {
+          window.localStorage.setItem(storageKey, theme);
+          saved = true;
+        }
+      } catch {
+        saved = false;
+      }
+
+      if (!saved) {
+        document.cookie = `${storageKey}=${theme}; path=/; max-age=31536000; SameSite=Lax`;
+      }
+    };
+
+    const applyTheme = (theme) => {
+      const nextTheme = theme === dark ? dark : light;
+      root.dataset.theme = nextTheme;
+
+      const themeColor = document.querySelector('meta[name="theme-color"][data-theme-color]');
+      if (themeColor) themeColor.setAttribute('content', nextTheme === dark ? '#12161d' : '#ffffff');
+
+      document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+        const label = nextTheme === dark ? toggle.getAttribute('data-light-label') : toggle.getAttribute('data-dark-label');
+        toggle.setAttribute('aria-pressed', String(nextTheme === dark));
+        if (label) {
+          toggle.setAttribute('aria-label', label);
+          toggle.setAttribute('title', label);
+        }
+      });
+    };
+
+    const bindToggles = () => {
+      document.querySelectorAll('[data-theme-toggle]').forEach((toggle) => {
+        if (toggle.getAttribute('data-theme-ready') === 'true') return;
+        toggle.setAttribute('data-theme-ready', 'true');
+        toggle.addEventListener('click', () => {
+          const nextTheme = root.dataset.theme === dark ? light : dark;
+          savePreferredTheme(nextTheme);
+          applyTheme(nextTheme);
+        });
+      });
+      applyTheme(root.dataset.theme === dark ? dark : light);
+    };
+
+    applyTheme(getPreferredTheme());
+
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', bindToggles);
+    } else {
+      bindToggles();
+    }
+    document.addEventListener('astro:page-load', bindToggles);
+  })();
+</script>
 <meta name="generator" content={Astro.generator} />
 <meta name="robots" content={noindex ? 'noindex,nofollow' : 'index,follow,max-image-preview:large'} />
 <Font cssVariable="--font-atkinson" preload />
@@ -92,7 +174,6 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
 <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
 <link rel="manifest" href="/site.webmanifest" />
-<meta name="theme-color" content="#16161a" />
 <link rel="sitemap" href="/sitemap-index.xml" />
 <link rel="alternate" type="application/rss+xml" title={`${SITE_NAME} RSS`} href={getLocalizedPath(locale, '/rss.xml')} />
 

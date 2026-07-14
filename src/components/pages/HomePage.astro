@@ -38,7 +38,7 @@ const heroTitleClass: Record<Locale, string> = {
         </div>
 
         <div class="flex min-w-0 flex-col gap-4">
-          <figure class="relative min-h-[32rem] overflow-hidden rounded-[1.75rem] bg-ink shadow-soft sm:min-h-[36rem] lg:min-h-[34rem]">
+          <figure class="relative min-h-[32rem] overflow-hidden rounded-[1.75rem] bg-contrast shadow-soft sm:min-h-[36rem] lg:min-h-[34rem]">
             <Image
               src={PavelSf}
               alt={t.home.portraitAlt}
@@ -51,12 +51,12 @@ const heroTitleClass: Record<Locale, string> = {
               fetchpriority="high"
               class="absolute inset-0 h-full w-full object-cover object-center"
             />
-            <div class="absolute inset-0 bg-gradient-to-t from-ink/20 via-transparent to-ink/10" aria-hidden="true"></div>
-            <figcaption class="absolute left-5 top-5 rounded-full border border-white/25 bg-ink/35 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md sm:left-6 sm:top-6">
+            <div class="absolute inset-0 bg-gradient-to-t from-contrast/20 via-transparent to-contrast/10" aria-hidden="true"></div>
+            <figcaption class="absolute left-5 top-5 rounded-full border border-white/25 bg-contrast/35 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md sm:left-6 sm:top-6">
               {t.home.portraitLocation}
             </figcaption>
           </figure>
-          <aside class="rounded-[1.35rem] bg-ink p-5 text-white shadow-card sm:p-6">
+          <aside class="rounded-[1.35rem] bg-contrast p-5 text-white shadow-card sm:p-6">
             <div class="flex items-center justify-between gap-4">
               <span class="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white/50">{t.home.signalLabel}</span>
               <span class="flex items-center gap-2 text-xs font-bold"><span class="size-2 rounded-full bg-lime shadow-[0_0_0_5px_rgba(200,241,53,0.12)]"></span>{t.home.signalStatus}</span>
@@ -81,7 +81,7 @@ const heroTitleClass: Record<Locale, string> = {
       </div>
       <div class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2">
         {t.services.items.slice(0, 4).map((service) => (
-          <article class="group bg-white p-7 sm:p-10">
+          <article class="group bg-card p-7 sm:p-10">
             <div class="flex items-start justify-between gap-5"><span class="text-xs font-bold tracking-[0.15em] text-muted">{service.number}</span><span class="grid size-10 place-items-center rounded-full bg-surface transition group-hover:bg-lime" aria-hidden="true">↗</span></div>
             <h3 class="mt-16 text-3xl font-bold tracking-[-0.02em]">{service.title}</h3>
             <p class="mt-4 max-w-lg leading-7 text-muted">{service.description}</p>
@@ -102,7 +102,7 @@ const heroTitleClass: Record<Locale, string> = {
     <Container>
       <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
         <div class="lg:sticky lg:top-28"><p class="eyebrow">{t.home.technologiesEyebrow}</p><h2 class="section-title mt-6">{t.home.technologiesTitle}</h2><p class="mt-7 max-w-xl text-lg leading-8 text-muted">{t.home.technologiesIntro}</p></div>
-        <div class="flex flex-wrap gap-3 lg:pt-12">{t.home.technologies.map((technology, index) => <span class:list={['rounded-full border px-5 py-3 text-sm font-bold', index % 4 === 0 ? 'border-ink bg-ink text-white' : index % 4 === 1 ? 'border-lime bg-lime-soft' : 'border-line bg-white']}>{technology}</span>)}</div>
+        <div class="flex flex-wrap gap-3 lg:pt-12">{t.home.technologies.map((technology, index) => <span class:list={['rounded-full border px-5 py-3 text-sm font-bold', index % 4 === 0 ? 'border-contrast bg-contrast text-white' : index % 4 === 1 ? 'border-lime bg-lime-soft text-ink' : 'border-line bg-card']}>{technology}</span>)}</div>
       </div>
     </Container>
   </section>
@@ -116,9 +116,9 @@ const heroTitleClass: Record<Locale, string> = {
     </Container>
   </section>
 
-  <section class="bg-lime py-20 sm:py-28">
+  <section class="bg-lime py-20 text-contrast sm:py-28">
     <Container class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-      <div><h2 class="max-w-4xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[1.05] tracking-[-0.02em]">{t.home.ctaTitle}</h2><p class="mt-6 max-w-2xl text-lg leading-8 text-ink/65">{t.home.ctaBody}</p></div>
+      <div><h2 class="max-w-4xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[1.05] tracking-[-0.02em]">{t.home.ctaTitle}</h2><p class="mt-6 max-w-2xl text-lg leading-8 text-contrast/65">{t.home.ctaBody}</p></div>
       <a href={getLocalizedPath(locale, '/contact/')} class="button shrink-0">{t.common.startConversation}<span aria-hidden="true">↗</span></a>
     </Container>
   </section>

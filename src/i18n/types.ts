@@ -26,6 +26,8 @@ export interface Dictionary {
     startConversation: string;
     emailMe: string;
     rights: string;
+    switchToDark: string;
+    switchToLight: string;
   };
   seo: Record<'homeTitle' | 'homeDescription' | 'servicesTitle' | 'servicesDescription' | 'aboutTitle' | 'aboutDescription' | 'blogTitle' | 'blogDescription' | 'contactTitle' | 'contactDescription' | 'notFoundTitle' | 'notFoundDescription', string>;
   home: {
