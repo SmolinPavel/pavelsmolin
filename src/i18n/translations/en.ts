@@ -29,7 +29,7 @@ export const en: Dictionary = {
     proofLabel: 'Selected expertise', proofItems: ['Product engineering', 'Technical strategy', 'Hands-on delivery'],
     signalLabel: 'Currently', signalStatus: 'Open', signalTitle: 'Available for select consulting engagements', signalBody: 'Product builds, architecture reviews, and technical leadership for teams that value speed without shortcuts.',
     portraitAlt: 'Pavel Smolin overlooking the Golden Gate Bridge in San Francisco', portraitLocation: 'San Francisco · 2026',
-    stats: [{ value: '10+', label: 'years building software' }, { value: '0→1', label: 'products and platforms' }, { value: '3', label: 'languages supported' }],
+    stats: [{ value: '10+', label: 'years building software' }, { value: '0→50', label: 'products and platforms' }, { value: '3', label: 'languages supported' }],
     servicesEyebrow: 'How I help', servicesTitle: 'Senior judgment, paired with hands-on execution.', servicesIntro: 'I work at the point where product decisions, architecture, and delivery meet.',
     featuredEyebrow: 'Field notes', featuredTitle: 'Ideas for building better software.',
     technologiesEyebrow: 'Technology', technologiesTitle: 'A modern stack, chosen with intent.', technologiesIntro: 'Tools are decisions, not identity. I use proven technology that fits the product, team, and stage.',

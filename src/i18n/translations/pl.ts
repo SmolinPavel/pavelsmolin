@@ -18,7 +18,7 @@ export const pl: Dictionary = {
     primaryCta: 'Omówmy projekt', secondaryCta: 'Zobacz moje doświadczenie', proofLabel: 'Wybrane kompetencje', proofItems: ['Product engineering', 'Strategia techniczna', 'Praktyczna realizacja'],
     signalLabel: 'Aktualnie', signalStatus: 'Dostępny', signalTitle: 'Dostępny dla wybranych projektów', signalBody: 'Budowa produktów, przeglądy architektury i przywództwo techniczne dla zespołów, które cenią tempo bez skrótów.',
     portraitAlt: 'Pavel Smolin na tle mostu Golden Gate w San Francisco', portraitLocation: 'San Francisco · 2026',
-    stats: [{ value: '10+', label: 'lat w inżynierii' }, { value: '0→1', label: 'produkty i platformy' }, { value: '3', label: 'wersje językowe' }],
+    stats: [{ value: '10+', label: 'lat w inżynierii' }, { value: '0→50', label: 'produkty i platformy' }, { value: '3', label: 'wersje językowe' }],
     servicesEyebrow: 'Jak pomagam', servicesTitle: 'Dojrzałe decyzje i praktyczne wykonanie.', servicesIntro: 'Pracuję tam, gdzie spotykają się decyzje produktowe, architektura i dowożenie.',
     featuredEyebrow: 'Notatki', featuredTitle: 'Pomysły na tworzenie lepszego oprogramowania.',
     technologiesEyebrow: 'Technologia', technologiesTitle: 'Nowoczesny stack wybrany świadomie.', technologiesIntro: 'Narzędzia są decyzją, nie tożsamością. Wybieram sprawdzone technologie odpowiednie dla produktu, zespołu i etapu.',
