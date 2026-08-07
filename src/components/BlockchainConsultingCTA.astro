@@ -1,0 +1,66 @@
+---
+import { getLocalizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale?: Locale }
+const { locale = 'en' } = Astro.props;
+const copy = {
+  en: {
+    eyebrow: 'Blockchain consulting',
+    title: 'Building an on-chain product where mistakes are expensive?',
+    body: 'I help teams make complex blockchain products safer and easier to use—from wallet and protocol integrations to data systems, architecture reviews, and security-minded UX.',
+    primaryCta: 'Discuss your blockchain project',
+    secondaryCta: 'Explore consulting services',
+  },
+  ru: {
+    eyebrow: 'Консалтинг по блокчейну',
+    title: 'Создаёте on-chain-продукт, где ошибки обходятся дорого?',
+    body: 'Я помогаю командам делать сложные блокчейн-продукты безопаснее и понятнее — от интеграций с кошельками и протоколами до систем данных, архитектурных ревью и UX с приоритетом безопасности.',
+    primaryCta: 'Обсудить блокчейн-проект',
+    secondaryCta: 'Посмотреть услуги',
+  },
+  pl: {
+    eyebrow: 'Doradztwo blockchain',
+    title: 'Budujesz produkt on-chain, w którym błędy są kosztowne?',
+    body: 'Pomagam zespołom tworzyć bezpieczniejsze i prostsze w użyciu produkty blockchain — od integracji portfeli i protokołów po systemy danych, przeglądy architektury i UX projektowany z myślą o bezpieczeństwie.',
+    primaryCta: 'Porozmawiajmy o projekcie blockchain',
+    secondaryCta: 'Zobacz usługi doradcze',
+  },
+}[locale];
+const titleId = `blockchain-consulting-title-${locale}`;
+---
+
+<aside
+  aria-labelledby={titleId}
+  class="not-prose relative my-16 overflow-hidden rounded-[1.75rem] bg-contrast p-7 text-white shadow-soft sm:p-10"
+>
+  <div class="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-violet/30 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-16 size-56 rounded-full bg-lime/15 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative">
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-lime">
+      <span class="h-px w-7 bg-current" aria-hidden="true"></span>
+      {copy.eyebrow}
+    </p>
+    <h2 id={titleId} class="mt-7 max-w-2xl text-[clamp(2rem,5vw,3.25rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+      {copy.title}
+    </h2>
+    <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+      {copy.body}
+    </p>
+
+    <div class="mt-8 flex flex-col gap-3 sm:flex-row sm:items-center">
+      <a
+        href={getLocalizedPath(locale, '/contact/')}
+        class="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-lime bg-lime px-6 py-3 text-sm font-bold leading-none text-contrast no-underline transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(200,241,53,0.18)]"
+      >
+        {copy.primaryCta} <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={getLocalizedPath(locale, '/services/')}
+        class="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-white/25 bg-white/5 px-6 py-3 text-sm font-bold leading-none text-white no-underline transition hover:-translate-y-0.5 hover:bg-white/10"
+      >
+        {copy.secondaryCta} <span aria-hidden="true">→</span>
+      </a>
+    </div>
+  </div>
+</aside>
