@@ -41,7 +41,7 @@ const structuredData = buildBreadcrumbList([
   </section>
   <section class="bg-surface py-20 sm:py-28">
     <Container>
-      {posts.length ? <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{posts.map((post, index) => <ArticleCard {post} {locale} featured={index === 0} />)}</div> : <p class="rounded-2xl border border-line bg-card p-8 text-muted">{t.blog.empty}</p>}
+      {posts.length ? <div class="grid gap-5 md:grid-cols-2 lg:grid-cols-3">{posts.map((post, index) => <ArticleCard {post} {locale} featured={index === 0} showImage />)}</div> : <p class="rounded-2xl border border-line bg-card p-8 text-muted">{t.blog.empty}</p>}
     </Container>
   </section>
 </BaseLayout>

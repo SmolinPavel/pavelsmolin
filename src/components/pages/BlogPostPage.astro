@@ -1,4 +1,5 @@
 ---
+import { Image } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
@@ -42,7 +43,7 @@ const structuredData = [blogPostingSchema, breadcrumb];
   {canonicalPath}
   {alternates}
   image={post.data.heroImage}
-  imageFit={post.data.heroImage ? 'contain' : undefined}
+  imageFit={post.data.socialImageFit ?? (post.data.heroImage ? 'contain' : undefined)}
   type="article"
   publishedTime={post.data.pubDate}
   modifiedTime={post.data.updatedDate}
@@ -63,6 +64,21 @@ const structuredData = [blogPostingSchema, breadcrumb];
         <div class="mt-10 flex flex-wrap gap-2">{post.data.tags.map((tag) => <span class="rounded-full border border-line px-3 py-1 text-xs font-bold text-muted">{tag}</span>)}</div>
       </Container>
     </header>
+    {post.data.heroImage && (
+      <section class="pt-12 sm:pt-16">
+        <Container class="max-w-[1120px]">
+          <Image
+            src={post.data.heroImage}
+            alt={post.data.heroImageAlt ?? post.data.title}
+            width={1200}
+            format="webp"
+            quality={84}
+            loading="eager"
+            class="block h-auto w-full rounded-[1.5rem] border border-line shadow-soft"
+          />
+        </Container>
+      </section>
+    )}
     <Container class="max-w-[820px] py-16 sm:py-24">
       <div class="prose"><Content /></div>
       <footer class="mt-20 border-t border-line pt-8"><p class="text-sm text-muted">{post.data.author} · {formatPostDate(post.data.updatedDate ?? post.data.pubDate, locale)}</p></footer>

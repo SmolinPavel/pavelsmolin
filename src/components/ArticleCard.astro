@@ -1,26 +1,45 @@
 ---
+import { Image } from 'astro:assets';
 import type { BlogPost } from '../lib/blog';
 import { formatPostDate, getPostPath, getReadingTime } from '../lib/blog';
 import type { Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
 
-interface Props { post: BlogPost; locale: Locale; featured?: boolean }
-const { post, locale, featured = false } = Astro.props;
+interface Props { post: BlogPost; locale: Locale; featured?: boolean; showImage?: boolean }
+const { post, locale, featured = false, showImage = false } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<article class:list={['group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-card p-6 transition duration-300 hover:-translate-y-1 hover:shadow-card sm:p-8', featured && 'md:min-h-[25rem]']}>
-  <div class="flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-[0.1em] text-muted">
-    <span>{post.data.category}</span>
-    <span>{getReadingTime(post.body)} {t.common.minutesRead}</span>
-  </div>
-  <div class="my-8 h-px w-full bg-line transition-colors group-hover:bg-violet/30"></div>
-  <h3 class:list={['font-bold leading-[1.05] tracking-[-0.02em]', featured ? 'text-3xl sm:text-4xl' : 'text-2xl']}>
-    <a href={getPostPath(post)} class="after:absolute after:inset-0 no-underline">{post.data.title}</a>
-  </h3>
-  <p class="mt-4 line-clamp-3 text-[0.98rem] leading-7 text-muted">{post.data.description}</p>
-  <div class="mt-auto flex items-end justify-between gap-4 pt-10">
-    <time datetime={post.data.pubDate.toISOString()} class="text-sm text-muted">{formatPostDate(post.data.pubDate, locale)}</time>
-    <span class="grid size-11 place-items-center rounded-full bg-surface text-lg transition group-hover:bg-contrast group-hover:text-white" aria-hidden="true">↗</span>
+<article class:list={['group relative flex h-full flex-col overflow-hidden rounded-[1.5rem] border border-line bg-card transition duration-300 hover:-translate-y-1 hover:shadow-card', featured && 'md:min-h-[25rem]']}>
+  {showImage && post.data.heroImage && (
+    <div class="overflow-hidden border-b border-line bg-surface">
+      <Image
+        src={post.data.heroImage}
+        alt=""
+        width={720}
+        height={405}
+        fit="cover"
+        position={post.data.cardImagePosition ?? 'center'}
+        format="webp"
+        quality={78}
+        loading="lazy"
+        class="block aspect-video w-full object-cover"
+      />
+    </div>
+  )}
+  <div class="flex flex-1 flex-col p-6 sm:p-8">
+    <div class="flex items-center justify-between gap-4 text-xs font-bold uppercase tracking-[0.1em] text-muted">
+      <span>{post.data.category}</span>
+      <span>{getReadingTime(post.body)} {t.common.minutesRead}</span>
+    </div>
+    <div class="my-8 h-px w-full bg-line transition-colors group-hover:bg-violet/30"></div>
+    <h3 class:list={['font-bold leading-[1.05] tracking-[-0.02em]', featured ? 'text-3xl sm:text-4xl' : 'text-2xl']}>
+      <a href={getPostPath(post)} class="after:absolute after:inset-0 no-underline">{post.data.title}</a>
+    </h3>
+    <p class="mt-4 line-clamp-3 text-[0.98rem] leading-7 text-muted">{post.data.description}</p>
+    <div class="mt-auto flex items-end justify-between gap-4 pt-10">
+      <time datetime={post.data.pubDate.toISOString()} class="text-sm text-muted">{formatPostDate(post.data.pubDate, locale)}</time>
+      <span class="grid size-11 place-items-center rounded-full bg-surface text-lg transition group-hover:bg-contrast group-hover:text-white" aria-hidden="true">↗</span>
+    </div>
   </div>
 </article>

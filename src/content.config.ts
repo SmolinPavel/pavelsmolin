@@ -18,6 +18,9 @@ const blog = defineCollection({
       featured: z.boolean().default(false),
       draft: z.boolean().default(false),
       heroImage: image().optional(),
+      heroImageAlt: z.string().optional(),
+      socialImageFit: z.enum(['cover', 'contain']).optional(),
+      cardImagePosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).optional(),
     }),
 });
 
