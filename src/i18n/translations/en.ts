@@ -49,7 +49,16 @@ export const en: Dictionary = {
       { number: '01', title: 'Product engineering', description: 'End-to-end delivery for modern web products, from first architecture decisions to production launch.', outcomes: ['React and Next.js applications', 'TypeScript APIs and platforms', 'Design systems and performance'] },
       { number: '02', title: 'AI application development', description: 'Practical AI features built around real workflows, reliable evaluation, and maintainable product architecture.', outcomes: ['LLM product architecture', 'Retrieval and agent workflows', 'Evaluation and observability'] },
       { number: '03', title: 'Architecture & advisory', description: 'Senior-level technical direction when the cost of a wrong decision is high.', outcomes: ['Architecture reviews', 'Technical due diligence', 'Delivery and team strategy'] },
-      { number: '04', title: 'Blockchain & Web3', description: 'User-facing applications and integration layers for complex on-chain systems.', outcomes: ['Wallet and protocol integrations', 'Data and indexing systems', 'Security-minded UX'] },
+      {
+        number: '04',
+        title: 'Blockchain & Web3',
+        description: 'User-facing applications and integration layers for complex on-chain systems.',
+        outcomes: ['Wallet and protocol integrations', 'Data and indexing systems', 'Security-minded UX'],
+        relatedPost: {
+          eyebrow: 'Related article',
+          title: 'Address Poisoning: Why Scammers Keep Sending Me $0.00',
+        },
+      },
     ],
     processTitle: 'A compact, transparent process',
     process: [{ title: 'Frame', description: 'Clarify the outcome, constraints, and riskiest assumptions.' }, { title: 'Shape', description: 'Turn ambiguity into a pragmatic architecture and delivery plan.' }, { title: 'Ship', description: 'Build in small, visible increments with quality controls from day one.' }],

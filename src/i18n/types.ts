@@ -3,6 +3,10 @@ export interface ServiceCopy {
   title: string;
   description: string;
   outcomes: string[];
+  relatedPost?: {
+    eyebrow: string;
+    title: string;
+  };
 }
 
 export interface Dictionary {
