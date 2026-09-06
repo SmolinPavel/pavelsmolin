@@ -1,0 +1,102 @@
+---
+import type { Locale } from '../i18n/config';
+
+interface Props { locale?: Locale; anchorId?: string }
+const { locale = 'en', anchorId = 'join-the-test' } = Astro.props;
+
+const GROUP_URL = 'https://groups.google.com/g/testimgoogleplay';
+const OPT_IN_URL = 'https://play.google.com/apps/testing/com.isingwithaz.council';
+const STORE_URL = 'https://play.google.com/store/apps/details?id=com.isingwithaz.council';
+
+const copy = {
+  en: {
+    eyebrow: 'Council on Android',
+    title: 'Want to be one of the twelve?',
+    body: 'Do every step with the Google account that is signed into the Play Store on your phone, and open the links in Chrome rather than inside a messenger.',
+    steps: [
+      { text: 'Join the tester group', link: GROUP_URL, linkLabel: 'testimgoogleplay' },
+      { text: 'Tap “Become a tester”', link: OPT_IN_URL, linkLabel: 'the opt-in page' },
+      { text: 'Wait 15–30 minutes, then install from the Play Store', link: STORE_URL, linkLabel: 'the Council listing', note: '“Item not found” only means it has not propagated yet. Try again later.' },
+      { text: 'Sign in with Google, and keep the app installed for two weeks.' },
+    ],
+    cta: 'Become a tester',
+  },
+  ru: {
+    eyebrow: 'Council на Android',
+    title: 'Хотите стать одним из двенадцати?',
+    body: 'Всё делайте под тем Google-аккаунтом, что стоит в Play Store на телефоне, и лучше в Chrome, а не внутри Telegram.',
+    steps: [
+      { text: 'Вступить в группу', link: GROUP_URL, linkLabel: 'testimgoogleplay' },
+      { text: 'Нажать «Стать тестировщиком»', link: OPT_IN_URL, linkLabel: 'на странице теста' },
+      { text: 'Подождать 15–30 минут, установить', link: STORE_URL, linkLabel: 'из Google Play', note: '«Item not found» — значит, ещё не дошло. Попробуйте позже.' },
+      { text: 'Войти через Google и не удалять приложение 2 недели.' },
+    ],
+    cta: 'Стать тестировщиком',
+  },
+  pl: {
+    eyebrow: 'Council na Androida',
+    title: 'Chcesz być jednym z dwunastu?',
+    body: 'Wszystkie kroki wykonaj na tym koncie Google, które jest zalogowane w Sklepie Play na telefonie, i otwieraj linki w Chrome, a nie w komunikatorze.',
+    steps: [
+      { text: 'Dołącz do grupy testerów', link: GROUP_URL, linkLabel: 'testimgoogleplay' },
+      { text: 'Kliknij „Zostań testerem”', link: OPT_IN_URL, linkLabel: 'na stronie testu' },
+      { text: 'Odczekaj 15–30 minut, potem zainstaluj', link: STORE_URL, linkLabel: 'ze Sklepu Play', note: '„Item not found” znaczy tylko, że zmiana jeszcze nie dotarła. Spróbuj później.' },
+      { text: 'Zaloguj się przez Google i nie odinstalowuj aplikacji przez dwa tygodnie.' },
+    ],
+    cta: 'Zostań testerem',
+  },
+}[locale];
+
+const titleId = `join-android-test-title-${locale}`;
+---
+
+<aside
+  id={anchorId}
+  aria-labelledby={titleId}
+  class="not-prose relative my-16 scroll-mt-28 overflow-hidden rounded-[1.75rem] bg-contrast p-7 text-white shadow-soft sm:p-10"
+>
+  <div class="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-lime/20 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-16 size-56 rounded-full bg-violet/25 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative">
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-lime">
+      <span class="h-px w-7 bg-current" aria-hidden="true"></span>
+      {copy.eyebrow}
+    </p>
+    <h2 id={titleId} class="mt-7 max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+      {copy.title}
+    </h2>
+    <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+      {copy.body}
+    </p>
+
+    <ol class="mt-8 max-w-2xl list-none space-y-4 p-0">
+      {copy.steps.map((step, index) => (
+        <li class="flex gap-4">
+          <span
+            class="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-full border border-lime/40 text-sm font-bold text-lime"
+            aria-hidden="true"
+          >{index + 1}</span>
+          <span class="text-base leading-7 text-white/85">
+            {step.text}{step.link && (<>{' '}<a
+              href={step.link}
+              rel="noopener"
+              class="font-bold text-lime underline decoration-lime/40 decoration-2 underline-offset-4 transition hover:decoration-lime"
+            >{step.linkLabel}</a></>)}
+            {step.note && <span class="mt-1 block text-sm leading-6 text-white/50">{step.note}</span>}
+          </span>
+        </li>
+      ))}
+    </ol>
+
+    <div class="mt-8">
+      <a
+        href={OPT_IN_URL}
+        rel="noopener"
+        class="inline-flex min-h-13 items-center justify-center gap-2 rounded-full border border-lime bg-lime px-6 py-3 text-sm font-bold leading-none text-contrast no-underline transition hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(200,241,53,0.18)]"
+      >
+        {copy.cta} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</aside>
