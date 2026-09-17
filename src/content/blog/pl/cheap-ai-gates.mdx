@@ -148,8 +148,8 @@ Każdy pozytyw dostał 0.92 lub więcej, każdy negatyw 0.70 lub mniej, więc pr
 0.5 ma 0.2 zapasu z obu stron — mogę go przesuwać daleko, zanim któraś z klas
 go przekroczy.
 
-Ale produktem nie jest próg. Produktem jest skrypt pomiarowy. Przepuszcza oba
-bramkarze przez zestawy i wywala build przy recall poniżej 1.0, precision
+Ale produktem nie jest próg. Produktem jest skrypt pomiarowy. Przepuszcza obu
+bramkarzy przez zestawy i wywala build przy recall poniżej 1.0, precision
 poniżej 0.9, jakimkolwiek przepuszczonym śmieciu, jakimkolwiek odrzuconym
 krótkim prawdziwym pytaniu albo medianie powyżej 600 ms. Bieżący przebieg:
 precision **0.94**, recall **1.00**, mediana **296 ms**.
@@ -171,7 +171,7 @@ stronę” daje oczekiwanie 1.0, które zaokrągla się do „kosztownie odwróc
 poziomu, który model uznał za *najmniej* prawdopodobny z trzech.
 
 Dlatego polityka to jedna linia kodu: bierzemy kubełek o najwyższym
-prawdopodobieństwie, a przy dokładnej remisie zostawiamy poziom niższy.
+prawdopodobieństwie, a przy dokładnym remisie zostawiamy poziom niższy.
 
 ```ts
 // argmax po rozkładzie, nie zaokrąglone oczekiwanie
@@ -229,7 +229,7 @@ a nie liczba pytań. Jeśli każde wysłane pytanie i tak idzie do Jev, to kolej
 sądy o tym samym stanie kosztują prawie nic i liczą się równolegle — nie
 widzą odpowiedzi siebie nawzajem, więc nie ma za co płacić kolejnością.
 
-Bramkarz Council urósł z dwóch pytań do pięciu: dwa bramkarze, plus jak
+Bramkarz Council urósł z dwóch pytań do pięciu: dwa pytania bramkarza, plus jak
 odwracalna jest decyzja, plus na czym się opiera — na guście czy na faktach,
 plus — gdy pytanie nazywa warianty — który z nich wybrałby Jev. Mediana
 wzrosła z 283 ms do **313 ms**, p90 **710 ms**, maksimum **851 ms**.
