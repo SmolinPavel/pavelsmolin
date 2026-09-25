@@ -1,6 +1,7 @@
 ---
-import { Image } from 'astro:assets';
+import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
+import { SITE_NAME, SITE_URL } from '../../consts';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
@@ -17,14 +18,18 @@ const alternates = getPostAlternates(post, allPosts);
 const canonicalPath = getPostPath(post);
 const { Content } = await render(post);
 const readingTime = getReadingTime(post.body);
+const schemaImage = post.data.heroImage
+  ? new URL((await getImage({ src: post.data.heroImage, width: 1200, format: 'webp', quality: 84 })).src, Astro.site ?? SITE_URL).toString()
+  : undefined;
 const blogPostingSchema = {
   '@type': 'BlogPosting',
   headline: post.data.title,
   description: post.data.description,
+  ...(schemaImage && { image: schemaImage }),
   datePublished: post.data.pubDate.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   inLanguage: locale,
-  author: { '@id': 'https://pavelsmolin.com/#person' },
+  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL },
   mainEntityOfPage: new URL(canonicalPath, Astro.site ?? 'https://pavelsmolin.com'),
   keywords: post.data.tags.join(', '),
 };
