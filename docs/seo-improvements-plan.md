@@ -1,8 +1,16 @@
 # SEO Improvements — Status & Next Steps
 
-_Last updated: 2026-07-05_
+_Last updated: 2026-09-25_
 
 A living reference for pavelsmolin.com's SEO/launch work. Update this file as items get done or new ones come up — it's meant to be picked back up in a future session without re-deriving context.
+
+## GSC snapshot — 2026-09-25 (last 3 months, web)
+
+- 11 clicks · 531 impressions · 2.1% CTR · avg position 16.3; 33 pages indexed
+- Top pages by impressions: `/` 147 (pos 8.7), `/blog/claude-code-mcps-council/` 122 (pos 19.2), `/about/` 72, `/contact/` 42 (0 clicks)
+- Queries: `pavel smolin` 27 impr at pos 3.0 but 0 clicks (likely searchers looking for the namesake writer, see `павел смолин писатель`); `address poisoning scam(s)` 19 impr at pos ~73; `claude code supabase mcp` / `how to add supabase mcp to claude code` at pos 34–53
+- Not indexed: 3 × noindex (the RSS feeds, intentional), 1 × redirect (expected), 1 × 404 `/cdn-cgi/l/email-protection` (fixed in PR #3 — click "Validate fix" in GSC)
+- Acted on: EN titles of the address-poisoning and Council-MCP posts rewritten to match those queries; `BlogPosting` gained `image` + named `author`; sitemap gained `<lastmod>` for posts. Re-check positions for those two queries around mid-October.
 
 ## Done — technical SEO foundation
 

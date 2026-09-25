@@ -4,6 +4,20 @@ import mdx from '@astrojs/mdx';
 import sitemap from '@astrojs/sitemap';
 import tailwindcss from '@tailwindcss/vite';
 import { defineConfig, fontProviders } from 'astro/config';
+import { readdirSync, readFileSync } from 'node:fs';
+
+// Sitemap <lastmod> for blog posts, from each post's updatedDate ?? pubDate.
+const postLastmod = new Map();
+for (const locale of ['en', 'ru', 'pl']) {
+  const dir = `./src/content/blog/${locale}`;
+  for (const file of readdirSync(dir).filter((f) => /\.mdx?$/.test(f))) {
+    const frontmatter = readFileSync(`${dir}/${file}`, 'utf8').match(/^---\n([\s\S]*?)\n---/)?.[1] ?? '';
+    const date = (/** @type {string} */ key) => frontmatter.match(new RegExp(`^${key}:\\s*['"]?([\\d-]+)`, 'm'))?.[1];
+    const lastmod = date('updatedDate') ?? date('pubDate');
+    const prefix = locale === 'en' ? '' : `/${locale}`;
+    if (lastmod) postLastmod.set(`https://pavelsmolin.com${prefix}/blog/${file.replace(/\.mdx?$/, '')}/`, new Date(lastmod).toISOString());
+  }
+}
 
 export default defineConfig({
   site: 'https://pavelsmolin.com',
@@ -17,6 +31,10 @@ export default defineConfig({
       i18n: {
         defaultLocale: 'en',
         locales: { en: 'en', ru: 'ru', pl: 'pl' },
+      },
+      serialize(item) {
+        const lastmod = postLastmod.get(item.url);
+        return lastmod ? { ...item, lastmod } : item;
       },
     }),
   ],
