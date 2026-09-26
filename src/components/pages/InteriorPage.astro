@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { SITE_EMAIL, SITE_NAME } from '../../consts';
+import { SITE_EMAIL, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME } from '../../consts';
 import { Image } from 'astro:assets';
 import PavelNyc from '../../assets/images/pavel-nyc.jpg';
 import PavelLa from '../../assets/images/pavel-la.jpg';
@@ -71,27 +71,30 @@ const portrait = kind === 'services' || kind === 'contact' ? heroPortrait[kind] 
       </section>
       <section class="py-20 sm:py-28">
         <Container>
-          <div class="grid gap-5 md:grid-cols-2">
+          <div class="grid gap-5 lg:grid-cols-3">
             {t.services.items.map((item) => (
-              <article class="rounded-[1.5rem] border border-line bg-card p-7 sm:p-9">
+              <article class="flex flex-col rounded-[1.5rem] border border-line bg-card p-7 sm:p-9">
                 <span class="text-xs font-bold tracking-[0.15em] text-muted">{item.number}</span>
-                <h2 class="mt-10 text-3xl font-bold tracking-[-0.02em]">{item.title}</h2>
-                <p class="mt-4 leading-7 text-muted">{item.description}</p>
+                <h2 class="mt-10 text-[1.75rem] font-bold leading-tight tracking-[-0.02em]">{item.title}</h2>
+                <p class="mt-4 text-sm font-bold text-violet">{item.audience}</p>
+                <p class="mt-3 leading-7 text-muted">{item.description}</p>
                 <ul class="mt-7 space-y-3 border-t border-line pt-6">
-                  {item.outcomes.map((outcome) => <li class="flex gap-3 text-sm"><span class="text-violet">◆</span>{outcome}</li>)}
+                  {item.outcomes.map((outcome) => <li class="flex gap-3 text-sm"><span class="text-violet" aria-hidden="true">◆</span>{outcome}</li>)}
                 </ul>
-                {item.relatedPost && (
-                  <a href={getLocalizedPath(locale, '/blog/address-poisoning-scam/')} class="mt-7 flex items-start justify-between gap-4 rounded-xl bg-surface p-4 no-underline transition-colors hover:bg-line/50">
-                    <span>
-                      <span class="block text-xs font-bold uppercase tracking-[0.1em] text-violet">{item.relatedPost.eyebrow}</span>
-                      <span class="mt-1 block text-sm font-bold leading-6 text-ink">{item.relatedPost.title}</span>
-                    </span>
-                    <span class="shrink-0 text-violet" aria-hidden="true">↗</span>
-                  </a>
-                )}
               </article>
             ))}
           </div>
+          <aside class="mt-5 grid gap-6 rounded-[1.5rem] border border-line p-7 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
+            <div>
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">{t.services.web3.eyebrow}</p>
+              <h2 class="mt-3 text-xl font-bold tracking-[-0.015em]">{t.services.web3.title}</h2>
+              <p class="mt-2 max-w-2xl leading-7 text-muted">{t.services.web3.description}</p>
+            </div>
+            <a href={getLocalizedPath(locale, '/blog/address-poisoning-scam/')} class="flex items-start justify-between gap-4 rounded-xl bg-surface p-4 no-underline transition-colors hover:bg-line/50 md:max-w-xs">
+              <span class="text-sm font-bold leading-6 text-ink">{t.services.web3.relatedPostTitle}</span>
+              <span class="shrink-0 text-violet" aria-hidden="true">↗</span>
+            </a>
+          </aside>
         </Container>
       </section>
       <section class="border-t border-line bg-surface py-20 sm:py-28"><Container><h2 class="section-title">{t.services.processTitle}</h2><ol class="mt-14 grid gap-px overflow-hidden rounded-[1.5rem] border border-line bg-line md:grid-cols-3">{t.services.process.map((item, index) => <li class="bg-card p-7 sm:p-9"><span class="text-sm font-bold text-violet">0{index + 1}</span><h3 class="mt-12 text-2xl font-bold tracking-[-0.015em]">{item.title}</h3><p class="mt-3 leading-7 text-muted">{item.description}</p></li>)}</ol></Container></section>
@@ -103,6 +106,12 @@ const portrait = kind === 'services' || kind === 'contact' ? heroPortrait[kind] 
           </Container>
         </section>
       )}
+      <section class="bg-lime py-20 text-contrast sm:py-28">
+        <Container class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+          <div><h2 class="max-w-4xl text-[clamp(2.25rem,5vw,4.25rem)] font-bold leading-[1.05] tracking-[-0.02em]">{t.services.ctaTitle}</h2><p class="mt-6 max-w-2xl text-lg leading-8 text-contrast/65">{t.services.ctaBody}</p></div>
+          <a href={getLocalizedPath(locale, '/contact/')} class="button shrink-0">{t.common.startConversation}<span aria-hidden="true">↗</span></a>
+        </Container>
+      </section>
     </>
   )}
 
@@ -111,6 +120,6 @@ const portrait = kind === 'services' || kind === 'contact' ? heroPortrait[kind] 
   )}
 
   {kind === 'contact' && (
-    <section class="py-20 sm:py-28"><Container><div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]"><!--email_off--><a href={`mailto:${SITE_EMAIL}`} class="group flex min-h-[22rem] flex-col gap-9 rounded-[1.75rem] bg-lime p-7 text-contrast no-underline sm:p-10"><span class="text-sm font-bold uppercase tracking-[0.12em]">{t.common.emailMe}</span><div class="flex flex-wrap items-center gap-4"><span class="break-all text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] lg:whitespace-nowrap">{SITE_EMAIL}</span><span class="grid size-12 shrink-0 place-items-center rounded-full bg-contrast text-lg text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span></div></a><!--/email_off--><aside class="rounded-[1.75rem] border border-line bg-card p-7 sm:p-10"><h2 class="text-2xl font-bold tracking-[-0.015em]">{t.contact.detailsTitle}</h2><ul class="mt-7 space-y-5">{t.contact.details.map((detail, index) => <li class="flex gap-4 border-t border-line pt-5"><span class="text-xs font-bold text-violet">0{index + 1}</span><span>{detail}</span></li>)}</ul><p class="mt-10 rounded-xl bg-surface p-4 text-sm leading-6 text-muted">{t.contact.availability}</p></aside></div></Container></section>
+    <section class="py-20 sm:py-28"><Container><div class="grid gap-12 lg:grid-cols-[1.15fr_0.85fr]"><!--email_off--><a href={`mailto:${SITE_EMAIL}`} class="group flex min-h-[22rem] flex-col gap-9 rounded-[1.75rem] bg-lime p-7 text-contrast no-underline sm:p-10"><span class="text-sm font-bold uppercase tracking-[0.12em]">{t.common.emailMe}</span><div class="flex flex-wrap items-center gap-4"><span class="break-all text-[clamp(2rem,3.4vw,2.9rem)] font-bold leading-[1.1] tracking-[-0.02em] lg:whitespace-nowrap">{SITE_EMAIL}</span><span class="grid size-12 shrink-0 place-items-center rounded-full bg-contrast text-lg text-white transition-transform group-hover:translate-x-1 group-hover:-translate-y-1" aria-hidden="true">↗</span></div></a><!--/email_off--><aside class="rounded-[1.75rem] border border-line bg-card p-7 sm:p-10"><h2 class="text-2xl font-bold tracking-[-0.015em]">{t.contact.detailsTitle}</h2><ul class="mt-7 space-y-5">{t.contact.details.map((detail, index) => <li class="flex gap-4 border-t border-line pt-5"><span class="text-xs font-bold text-violet">0{index + 1}</span><span>{detail}</span></li>)}</ul><p class="mt-10 rounded-xl bg-surface p-4 text-sm leading-6 text-muted">{t.contact.availability}</p><p class="mt-6 flex flex-wrap items-center gap-x-5 gap-y-2 text-sm"><span class="text-muted">{t.contact.elsewhere}</span><a href={SITE_LINKEDIN_URL} rel="me noreferrer" class="font-bold">LinkedIn ↗</a><a href={SITE_GITHUB_URL} rel="me noreferrer" class="font-bold">GitHub ↗</a></p></aside></div></Container></section>
   )}
 </BaseLayout>

@@ -11,9 +11,10 @@ const { locale, alternates } = Astro.props;
 const t = useTranslations(locale);
 const currentPath = stripLocale(Astro.url.pathname).replace(/\/$/, '') || '/';
 const items = [
+  { label: t.nav.work, path: '/#work' },
+  { label: t.nav.blog, path: '/blog/' },
   { label: t.nav.services, path: '/services/' },
   { label: t.nav.about, path: '/about/' },
-  { label: t.nav.blog, path: '/blog/' },
   { label: t.nav.contact, path: '/contact/' },
 ];
 const isActive = (path: string) => {

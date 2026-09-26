@@ -1,18 +1,29 @@
 export interface ServiceCopy {
   number: string;
   title: string;
+  audience: string;
   description: string;
   outcomes: string[];
-  relatedPost?: {
-    eyebrow: string;
-    title: string;
-  };
+}
+
+export interface CaseStudyCopy {
+  label: string;
+  title: string;
+  problem: string;
+  owned: string;
+  architecture: string;
+  outcome: string;
+  metrics: { value: string; label: string }[];
+  /** Site path of the long-form write-up; localized at render time. */
+  path: string;
+  links?: { label: string; href: string }[];
 }
 
 export interface Dictionary {
   localeName: string;
   nav: {
     home: string;
+    work: string;
     services: string;
     about: string;
     blog: string;
@@ -50,15 +61,21 @@ export interface Dictionary {
     portraitAlt: string;
     portraitLocation: string;
     stats: { value: string; label: string }[];
-    servicesEyebrow: string;
-    servicesTitle: string;
-    servicesIntro: string;
+    capabilitiesEyebrow: string;
+    capabilitiesTitle: string;
+    capabilitiesIntro: string;
+    capabilities: { title: string; description: string }[];
+    caseStudiesEyebrow: string;
+    caseStudiesTitle: string;
+    caseStudiesIntro: string;
+    caseStudyLabels: { problem: string; owned: string; architecture: string; outcome: string; readMore: string };
+    caseStudies: CaseStudyCopy[];
     featuredEyebrow: string;
     featuredTitle: string;
     technologiesEyebrow: string;
     technologiesTitle: string;
     technologiesIntro: string;
-    technologies: string[];
+    technologyGroups: { label: string; items: string[] }[];
     experienceEyebrow: string;
     experienceTitle: string;
     experienceBody: string;
@@ -73,8 +90,11 @@ export interface Dictionary {
     portraitAlt: string;
     portraitLocation: string;
     items: ServiceCopy[];
+    web3: { eyebrow: string; title: string; description: string; relatedPostTitle: string };
     processTitle: string;
     process: { title: string; description: string }[];
+    ctaTitle: string;
+    ctaBody: string;
     recentWork: {
       eyebrow: string;
       title: string;
@@ -100,6 +120,7 @@ export interface Dictionary {
     detailsTitle: string;
     details: string[];
     availability: string;
+    elsewhere: string;
     portraitAlt: string;
     portraitLocation: string;
   };
