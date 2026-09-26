@@ -33,7 +33,7 @@ const heroTitleClass: Record<Locale, string> = {
           <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{t.home.intro}</p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
             <a href={getLocalizedPath(locale, '/contact/')} class="button">{t.home.primaryCta}<span aria-hidden="true">↗</span></a>
-            <a href="#experience" class="button button-secondary">{t.home.secondaryCta}<span aria-hidden="true">↓</span></a>
+            <a href="#work" class="button button-secondary">{t.home.secondaryCta}<span aria-hidden="true">↓</span></a>
           </div>
         </div>
 
@@ -76,34 +76,61 @@ const heroTitleClass: Record<Locale, string> = {
   <section class="py-24 sm:py-32">
     <Container>
       <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
-        <div><p class="eyebrow">{t.home.servicesEyebrow}</p><p class="mt-6 max-w-md text-lg leading-8 text-muted">{t.home.servicesIntro}</p></div>
-        <h2 class="section-title">{t.home.servicesTitle}</h2>
+        <div><p class="eyebrow">{t.home.capabilitiesEyebrow}</p><p class="mt-6 max-w-md text-lg leading-8 text-muted">{t.home.capabilitiesIntro}</p></div>
+        <h2 class="section-title">{t.home.capabilitiesTitle}</h2>
       </div>
-      <div class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-2">
-        {t.services.items.slice(0, 4).map((service) => (
-          <article class="group bg-card p-7 sm:p-10">
-            <div class="flex items-start justify-between gap-5"><span class="text-xs font-bold tracking-[0.15em] text-muted">{service.number}</span><span class="grid size-10 place-items-center rounded-full bg-surface transition group-hover:bg-lime" aria-hidden="true">↗</span></div>
-            <h3 class="mt-16 text-3xl font-bold tracking-[-0.02em]">{service.title}</h3>
-            <p class="mt-4 max-w-lg leading-7 text-muted">{service.description}</p>
+      <div class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-3">
+        {t.home.capabilities.map((capability, index) => (
+          <article class="bg-card p-7 sm:p-10">
+            <span class="text-xs font-bold tracking-[0.15em] text-muted">0{index + 1}</span>
+            <h3 class="mt-10 text-2xl font-bold tracking-[-0.02em] sm:mt-14 sm:text-3xl">{capability.title}</h3>
+            <p class="mt-4 leading-7 text-muted">{capability.description}</p>
           </article>
         ))}
       </div>
     </Container>
   </section>
 
-  <section class="border-y border-line bg-surface py-24 sm:py-32">
+  <section id="work" class="scroll-mt-24 border-y border-line bg-surface py-24 sm:py-32">
     <Container>
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div><p class="eyebrow">{t.home.featuredEyebrow}</p><h2 class="section-title mt-6">{t.home.featuredTitle}</h2></div><a href={getLocalizedPath(locale, '/blog/')} class="button button-secondary shrink-0">{t.common.viewAllArticles} <span aria-hidden="true">↗</span></a></div>
-      <div class="mt-14 grid gap-5 lg:grid-cols-3">{posts.map((post, index) => <ArticleCard {post} {locale} featured={index === 0} showImage />)}</div>
+      <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
+        <div><p class="eyebrow">{t.home.caseStudiesEyebrow}</p><p class="mt-6 max-w-md text-lg leading-8 text-muted">{t.home.caseStudiesIntro}</p></div>
+        <h2 class="section-title">{t.home.caseStudiesTitle}</h2>
+      </div>
+      <div class="mt-14 grid gap-5 lg:grid-cols-2">
+        {t.home.caseStudies.map((study, index) => {
+          const lead = index === 0;
+          const fields = [
+            [t.home.caseStudyLabels.problem, study.problem],
+            [t.home.caseStudyLabels.owned, study.owned],
+            [t.home.caseStudyLabels.architecture, study.architecture],
+            [t.home.caseStudyLabels.outcome, study.outcome],
+          ];
+          return (
+            <article class:list={['flex flex-col rounded-[1.75rem] border border-line bg-card p-6 sm:p-10', lead && 'lg:col-span-2']}>
+              <p class="text-xs font-bold uppercase tracking-[0.12em] text-violet">{study.label}</p>
+              <h3 class:list={['mt-5 font-bold leading-[1.1] tracking-[-0.02em]', lead ? 'max-w-4xl text-[clamp(1.75rem,3.6vw,2.75rem)]' : 'text-[clamp(1.5rem,2.6vw,2rem)]']}>{study.title}</h3>
+              <ul class:list={['mt-8 grid grid-cols-2 gap-x-5 border-t border-line', study.metrics.length === 3 && 'sm:grid-cols-3']}>
+                {study.metrics.map((metric) => <li class="border-b border-line py-4"><strong class="block text-xl tracking-[-0.02em] sm:text-2xl">{metric.value}</strong><span class="mt-1 block text-sm text-muted">{metric.label}</span></li>)}
+              </ul>
+              <dl class:list={['mt-8 grid gap-x-10 gap-y-6', lead && 'md:grid-cols-2 xl:grid-cols-4']}>
+                {fields.map(([label, value]) => <div><dt class="text-xs font-bold uppercase tracking-[0.12em] text-muted">{label}</dt><dd class="mt-2 leading-7">{value}</dd></div>)}
+              </dl>
+              <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-9">
+                <a href={getLocalizedPath(locale, study.path)} class="button button-secondary">{t.home.caseStudyLabels.readMore}<span aria-hidden="true">↗</span></a>
+                {study.links?.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-sm font-bold">{link.label} <span aria-hidden="true">↗</span></a>)}
+              </div>
+            </article>
+          );
+        })}
+      </div>
     </Container>
   </section>
 
   <section class="py-24 sm:py-32">
     <Container>
-      <div class="grid gap-12 lg:grid-cols-2 lg:items-start">
-        <div class="lg:sticky lg:top-28"><p class="eyebrow">{t.home.technologiesEyebrow}</p><h2 class="section-title mt-6">{t.home.technologiesTitle}</h2><p class="mt-7 max-w-xl text-lg leading-8 text-muted">{t.home.technologiesIntro}</p></div>
-        <div class="flex flex-wrap gap-3 lg:pt-12">{t.home.technologies.map((technology, index) => <span class:list={['rounded-full border px-5 py-3 text-sm font-bold', index % 4 === 0 ? 'border-contrast bg-contrast text-white' : index % 4 === 1 ? 'border-lime bg-lime-soft text-ink' : 'border-line bg-card']}>{technology}</span>)}</div>
-      </div>
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div><p class="eyebrow">{t.home.featuredEyebrow}</p><h2 class="section-title mt-6">{t.home.featuredTitle}</h2></div><a href={getLocalizedPath(locale, '/blog/')} class="button button-secondary shrink-0">{t.common.viewAllArticles} <span aria-hidden="true">↗</span></a></div>
+      <div class="mt-14 grid gap-5 lg:grid-cols-3">{posts.map((post, index) => <ArticleCard {post} {locale} featured={index === 0} showImage />)}</div>
     </Container>
   </section>
 
@@ -112,6 +139,17 @@ const heroTitleClass: Record<Locale, string> = {
       <div class="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
         <div><p class="eyebrow">{t.home.experienceEyebrow}</p><h2 class="section-title mt-6">{t.home.experienceTitle}</h2><p class="mt-7 max-w-xl text-lg leading-8 text-muted">{t.home.experienceBody}</p></div>
         <ol class="border-t border-line">{t.home.experienceItems.map((item) => <li class="grid gap-4 border-b border-line py-8 sm:grid-cols-[7rem_1fr] sm:py-10"><span class="text-xs font-bold uppercase tracking-[0.12em] text-muted">{item.period}</span><div><h3 class="text-2xl font-bold tracking-[-0.015em]">{item.role}</h3><p class="mt-3 leading-7 text-muted">{item.description}</p></div></li>)}</ol>
+      </div>
+    </Container>
+  </section>
+
+  <section class="border-t border-line py-16 sm:py-20">
+    <Container>
+      <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
+        <div><p class="eyebrow">{t.home.technologiesEyebrow}</p><h2 class="mt-5 text-2xl font-bold tracking-[-0.015em]">{t.home.technologiesTitle}</h2><p class="mt-3 max-w-md leading-7 text-muted">{t.home.technologiesIntro}</p></div>
+        <dl class="grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 xl:grid-cols-5">
+          {t.home.technologyGroups.map((group) => <div><dt class="text-xs font-bold uppercase tracking-[0.12em] text-violet">{group.label}</dt><dd class="mt-3"><ul class="space-y-1.5 text-sm text-muted">{group.items.map((item) => <li>{item}</li>)}</ul></dd></div>)}
+        </dl>
       </div>
     </Container>
   </section>

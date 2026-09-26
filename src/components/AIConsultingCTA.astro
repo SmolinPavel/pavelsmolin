@@ -1,0 +1,32 @@
+---
+import { getLocalizedPath, type Locale } from '../i18n/config';
+
+interface Props { locale?: Locale }
+const { locale = 'en' } = Astro.props;
+const copy = {
+  en: {
+    title: 'Building a production AI system?',
+    body: 'I help teams improve LLM architecture, reliability, latency, and cost, from a focused review to hands-on engineering.',
+    cta: 'Discuss a project',
+  },
+  ru: {
+    title: 'Строите AI-систему для продакшена?',
+    body: 'Помогаю командам улучшать архитектуру LLM-систем, надёжность, задержку и стоимость — от точечного аудита до практической разработки.',
+    cta: 'Обсудить проект',
+  },
+  pl: {
+    title: 'Budujesz produkcyjny system AI?',
+    body: 'Pomagam zespołom poprawiać architekturę systemów LLM, niezawodność, opóźnienia i koszty — od skoncentrowanego przeglądu po praktyczną realizację.',
+    cta: 'Omówmy projekt',
+  },
+}[locale];
+const titleId = `ai-consulting-title-${locale}`;
+---
+
+<aside aria-labelledby={titleId} class="not-prose my-16 border-y border-line py-9 sm:py-10">
+  <h2 id={titleId} class="text-2xl font-bold leading-tight tracking-[-0.015em] text-ink sm:text-[1.75rem]">{copy.title}</h2>
+  <p class="mt-3 max-w-2xl leading-7 text-muted">{copy.body}</p>
+  <a href={getLocalizedPath(locale, '/contact/')} class="mt-6 inline-flex items-center gap-2 text-sm font-bold text-violet">
+    {copy.cta} <span aria-hidden="true">→</span>
+  </a>
+</aside>

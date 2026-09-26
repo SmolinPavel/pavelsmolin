@@ -13,6 +13,8 @@ heroImageAlt: 'A TypeSafe AI pre-flight card over the question “Should I take 
 socialImageFit: cover
 ---
 
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
+
 [Council](/blog/council-architecture/) asks three frontier models the same
 question, in parallel, then synthesises one verdict out of their answers. A
 run takes fifteen to twenty-five seconds and costs four paid API calls. That
@@ -290,3 +292,5 @@ Council is live at <a href="https://trycouncil.app" target="_blank" rel="noopene
 If you have an AI pipeline that pays full price for inputs that don't deserve
 it, and you want a second pair of eyes on where a cheap gate would go,
 [get in touch](/contact/).
+
+<AIConsultingCTA />

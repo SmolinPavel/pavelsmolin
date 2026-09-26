@@ -18,13 +18,14 @@ const year = new Date().getFullYear();
           <img src="/logo/logo-mark-dark.svg" width="36" height="36" alt="" class="size-9" />
           <span class="font-mono text-[18px] font-medium tracking-[-0.02em]">pavel<span class="text-[#a9c72f]">·</span>smolin</span>
         </a>
-        <p class="mt-5 max-w-md text-sm leading-7 text-white/60">{t.home.intro}</p>
+        <p class="mt-5 max-w-md text-sm leading-7 text-white/60">{t.seo.homeDescription}</p>
       </div>
       <div class="grid grid-cols-2 gap-8 text-sm">
         <nav class="flex flex-col gap-3" aria-label={t.nav.menu}>
+          <a href={getLocalizedPath(locale, '/#work')}>{t.nav.work}</a>
+          <a href={getLocalizedPath(locale, '/blog/')}>{t.nav.blog}</a>
           <a href={getLocalizedPath(locale, '/services/')}>{t.nav.services}</a>
           <a href={getLocalizedPath(locale, '/about/')}>{t.nav.about}</a>
-          <a href={getLocalizedPath(locale, '/blog/')}>{t.nav.blog}</a>
           <a href={getLocalizedPath(locale, '/contact/')}>{t.nav.contact}</a>
         </nav>
         <div class="flex flex-col gap-3">
