@@ -47,7 +47,9 @@ const profiles = { linkedin: SITE_LINKEDIN_URL, github: SITE_GITHUB_URL };
         });
         return;
       }
-      if (/^\/(?:(?:ru|pl)\/)?contact\/?$/.test(new URL(href, location.href).pathname)) {
+      if (href.startsWith('#')) return;
+      const url = new URL(href, location.href);
+      if (url.origin === location.origin && /^\/(?:(?:ru|pl)\/)?contact\/?$/.test(url.pathname)) {
         gtag('event', 'cta_click', { link_text: text, transport_type: 'beacon' });
       }
     });
