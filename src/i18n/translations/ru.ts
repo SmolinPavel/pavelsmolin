@@ -18,7 +18,7 @@ export const ru: Dictionary = {
     primaryCta: 'Работать вместе', secondaryCta: 'Посмотреть проекты', proofLabel: 'Основные компетенции', proofItems: ['AI-системы', 'Продуктовая разработка', 'Архитектура'],
     signalLabel: 'Сейчас', signalStatus: 'Открыт', signalTitle: 'Открыт к Staff-ролям и отдельным проектам', signalBody: 'AI-системы, продуктовая разработка и практическое техническое лидерство для небольших сильных команд.',
     portraitAlt: 'Павел Смолин на фоне моста Золотые Ворота в Сан-Франциско', portraitLocation: 'Сан-Франциско · 2026',
-    stats: [{ value: '10+', label: 'лет production-разработки' }, { value: 'Web + iOS', label: 'Council — AI-продукт, созданный в одиночку' }, { value: '82%', label: 'AI-запусков больше не ждут планировщик' }],
+    stats: [{ value: '10+', label: 'лет production-разработки' }, { value: 'Web + mobile', label: 'Council — AI-продукт, созданный в одиночку' }, { value: '82%', label: 'AI-запусков больше не ждут планировщик' }],
     capabilitiesEyebrow: 'Чем занимаюсь', capabilitiesTitle: 'Сложные продукты — от идеи до продакшена.', capabilitiesIntro: 'Больше всего пользы я приношу там, где сходятся продуктовые решения, архитектура и практическая реализация.',
     capabilities: [
       { title: 'AI-системы', description: 'Проектирую и запускаю LLM-системы для продакшена: оркестрация нескольких моделей, структурированные ответы, стриминг, оценка качества, надёжность, оптимизация стоимости и агентные сценарии.' },
@@ -29,15 +29,15 @@ export const ru: Dictionary = {
     caseStudyLabels: { problem: 'Задача', owned: 'Моя зона', architecture: 'Архитектура', outcome: 'Результат', readMore: 'Читать кейс' },
     caseStudies: [
       {
-        label: 'AI-продукт · Web + iOS',
+        label: 'AI-продукт · Web, iOS, Android',
         title: 'Council: AI-продукт на нескольких моделях, созданный и выпущенный в одиночку',
         problem: 'Одна модель — одно мнение. Council задаёт один и тот же вопрос нескольким независимым моделям и сводит их ответы в одну рекомендацию с явной оценкой согласия.',
         owned: 'Всё: продукт, архитектура, бэкенд на Next.js и Supabase, веб-приложение, мобильное приложение на Expo, подписки и релизы.',
         architecture: 'Параллельные запросы к разным LLM-провайдерам со стримингом через Server-Sent Events. Каждый ответ провайдера проходит валидацию в типизированную структуру, а сбой одной модели ухудшает результат, но не ломает его. Stripe и RevenueCat сведены в одну таблицу подписок.',
-        outcome: 'Работает в вебе и в App Store; оба клиента обслуживает один бэкенд.',
+        outcome: 'Работает в вебе, в App Store и в Google Play; оба клиента обслуживает один бэкенд.',
         metrics: [{ value: '3', label: 'модели на сессию' }, { value: '2 → 1', label: 'платёжных провайдера, один источник истины' }, { value: '1', label: 'бэкенд для веба и мобайла' }],
         path: '/blog/council-architecture/',
-        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }],
+        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
       },
       {
         label: 'Надёжность AI · Задержка',
@@ -86,7 +86,7 @@ export const ru: Dictionary = {
     ctaTitle: 'Строите что-то технически сложное?', ctaBody: 'Расскажите, что вы создаёте и где застряли. Я честно отвечу, могу ли помочь и как.',
     recentWork: {
       eyebrow: 'Пример',
-      title: 'Council — AI-продукт на нескольких моделях, запущенный в вебе и на iOS',
+      title: 'Council — AI-продукт на нескольких моделях, запущенный в вебе, на iOS и Android',
       stats: [
         { value: '2', label: 'приложения, один общий бэкенд' },
         { value: '3', label: 'AI-модели, синтезируемые за сессию' },
