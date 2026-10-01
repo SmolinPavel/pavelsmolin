@@ -18,7 +18,7 @@ export const pl: Dictionary = {
     primaryCta: 'Współpracujmy', secondaryCta: 'Zobacz realizacje', proofLabel: 'Wybrane kompetencje', proofItems: ['Systemy AI', 'Product engineering', 'Architektura'],
     signalLabel: 'Aktualnie', signalStatus: 'Dostępny', signalTitle: 'Otwarty na role Staff i wybrane projekty', signalBody: 'Systemy AI, product engineering i praktyczne przywództwo techniczne dla małych, mocnych zespołów.',
     portraitAlt: 'Pavel Smolin na tle mostu Golden Gate w San Francisco', portraitLocation: 'San Francisco · 2026',
-    stats: [{ value: '10+', label: 'lat produkcyjnego oprogramowania' }, { value: 'Web + iOS', label: 'Council — produkt AI zbudowany w pojedynkę' }, { value: '82%', label: 'uruchomień AI nie czeka już na planner' }],
+    stats: [{ value: '10+', label: 'lat produkcyjnego oprogramowania' }, { value: 'Web + mobile', label: 'Council — produkt AI zbudowany w pojedynkę' }, { value: '82%', label: 'uruchomień AI nie czeka już na planner' }],
     capabilitiesEyebrow: 'Czym się zajmuję', capabilitiesTitle: 'Złożone produkty — od pomysłu do produkcji.', capabilitiesIntro: 'Najbardziej przydaję się tam, gdzie spotykają się decyzje produktowe, architektura i praktyczne wykonanie.',
     capabilities: [
       { title: 'Systemy AI', description: 'Projektuję i wdrażam produkcyjne systemy LLM: orkiestracja wielu modeli, ustrukturyzowane odpowiedzi, streaming, ewaluacja, niezawodność, optymalizacja kosztów i przepływy agentowe.' },
@@ -29,7 +29,7 @@ export const pl: Dictionary = {
     caseStudyLabels: { problem: 'Problem', owned: 'Mój zakres', architecture: 'Architektura', outcome: 'Rezultat', readMore: 'Przeczytaj studium przypadku' },
     caseStudies: [
       {
-        label: 'Produkt AI · Web + iOS',
+        label: 'Produkt AI · Web, iOS, Android',
         title: 'Council: produkt AI na wielu modelach, zbudowany i wydany w pojedynkę',
         problem: 'Jeden model to jedna opinia. Council zadaje to samo pytanie kilku niezależnym modelom i łączy ich odpowiedzi w jedną rekomendację z jawnym wskaźnikiem zgodności.',
         owned: 'Wszystko: produkt, architektura, backend na Next.js i Supabase, aplikacja webowa, aplikacja mobilna w Expo, subskrypcje i wydania.',
@@ -37,7 +37,7 @@ export const pl: Dictionary = {
         outcome: 'Działa w webie i w App Store; obu klientów obsługuje jeden backend.',
         metrics: [{ value: '3', label: 'modele na sesję' }, { value: '2 → 1', label: 'dostawców płatności, jedno źródło prawdy' }, { value: '1', label: 'backend dla webu i mobile' }],
         path: '/blog/council-architecture/',
-        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }],
+        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
       },
       {
         label: 'Niezawodność AI · Opóźnienia',
@@ -86,7 +86,7 @@ export const pl: Dictionary = {
     ctaTitle: 'Budujesz coś technicznie wymagającego?', ctaBody: 'Napisz, co budujesz i gdzie utknąłeś. Odpowiem szczerze, czy i jak mogę pomóc.',
     recentWork: {
       eyebrow: 'Przykład',
-      title: 'Council — produkt AI na wielu modelach, wydany w webie i na iOS',
+      title: 'Council — produkt AI na wielu modelach, wydany w webie, na iOS i Androida',
       stats: [
         { value: '2', label: 'aplikacje, jeden wspólny backend' },
         { value: '3', label: 'modele AI syntetyzowane na sesję' },

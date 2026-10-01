@@ -29,7 +29,7 @@ export const en: Dictionary = {
     proofLabel: 'Selected expertise', proofItems: ['AI systems', 'Product engineering', 'Software architecture'],
     signalLabel: 'Currently', signalStatus: 'Open', signalTitle: 'Open to Staff-level roles and select engagements', signalBody: 'AI systems, product engineering, and hands-on technical leadership for small, high-performing teams.',
     portraitAlt: 'Pavel Smolin overlooking the Golden Gate Bridge in San Francisco', portraitLocation: 'San Francisco · 2026',
-    stats: [{ value: '10+', label: 'years shipping production software' }, { value: 'Web + iOS', label: 'Council, an AI product built and shipped solo' }, { value: '82%', label: 'of AI runs no longer wait on a planner call' }],
+    stats: [{ value: '10+', label: 'years shipping production software' }, { value: 'Web + mobile', label: 'Council, an AI product built and shipped solo' }, { value: '82%', label: 'of AI runs no longer wait on a planner call' }],
     capabilitiesEyebrow: 'What I do', capabilitiesTitle: 'Complex products, from idea to production.', capabilitiesIntro: 'The problems I’m most useful on sit where product decisions, architecture, and hands-on delivery meet.',
     capabilities: [
       { title: 'AI Systems', description: 'Design and ship production LLM systems: multi-model orchestration, structured outputs, streaming, evaluation, reliability, cost optimization, and agentic workflows.' },
@@ -40,7 +40,7 @@ export const en: Dictionary = {
     caseStudyLabels: { problem: 'Problem', owned: 'What I owned', architecture: 'Architecture', outcome: 'Outcome', readMore: 'Read the case study' },
     caseStudies: [
       {
-        label: 'AI product · Web + iOS',
+        label: 'AI product · Web, iOS, Android',
         title: 'Council: a multi-model AI product, built and shipped solo',
         problem: 'One model gives you one opinion. Council asks several independent models the same question and reconciles their answers into a single recommendation with an explicit consensus score.',
         owned: 'All of it: product, architecture, the Next.js and Supabase backend, the web app, the Expo mobile app, subscriptions, and release.',
@@ -48,7 +48,7 @@ export const en: Dictionary = {
         outcome: 'Live on the web and on the App Store, with one backend serving both clients.',
         metrics: [{ value: '3', label: 'models per session' }, { value: '2 → 1', label: 'payment providers, one source of truth' }, { value: '1', label: 'backend behind web and mobile' }],
         path: '/blog/council-architecture/',
-        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }],
+        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
       },
       {
         label: 'AI reliability · Latency',
@@ -102,7 +102,7 @@ export const en: Dictionary = {
     ctaTitle: 'Building something technically demanding?', ctaBody: 'Tell me what you’re building and where it’s stuck. I’ll reply with a candid view of whether and how I can help.',
     recentWork: {
       eyebrow: 'Proof',
-      title: 'Council: a multi-model AI product, shipped on web and iOS',
+      title: 'Council: a multi-model AI product, shipped on web, iOS and Android',
       stats: [
         { value: '2', label: 'apps, one reconciled backend' },
         { value: '3', label: 'AI models synthesized per session' },
