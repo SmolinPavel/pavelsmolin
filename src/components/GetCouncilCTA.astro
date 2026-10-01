@@ -1,0 +1,76 @@
+---
+import type { Locale } from '../i18n/config';
+
+interface Props { locale?: Locale }
+const { locale = 'en' } = Astro.props;
+
+const APP_STORE_URL = 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158';
+const GOOGLE_PLAY_URL = 'https://play.google.com/store/apps/details?id=com.isingwithaz.council';
+
+const copy = {
+  en: {
+    eyebrow: 'Council on mobile',
+    title: 'Try Council on your phone',
+    body: 'Ask three AI models the same question and get one recommendation with an explicit consensus score. Available on iOS and Android.',
+    appStore: 'Download on the App Store',
+    googlePlay: 'Get it on Google Play',
+  },
+  ru: {
+    eyebrow: 'Council на телефоне',
+    title: 'Попробуйте Council на телефоне',
+    body: 'Задайте один вопрос трём ИИ-моделям и получите одну рекомендацию с явной оценкой согласия. Доступно на iOS и Android.',
+    appStore: 'Загрузить в App Store',
+    googlePlay: 'Скачать в Google Play',
+  },
+  pl: {
+    eyebrow: 'Council na telefonie',
+    title: 'Wypróbuj Council na telefonie',
+    body: 'Zadaj to samo pytanie trzem modelom AI i otrzymaj jedną rekomendację z jawną oceną zgodności. Dostępne na iOS i Androida.',
+    appStore: 'Pobierz z App Store',
+    googlePlay: 'Pobierz z Google Play',
+  },
+}[locale];
+
+const titleId = `get-council-title-${locale}`;
+const buttonClass = 'inline-flex min-h-13 items-center justify-center gap-2 rounded-full px-6 py-3 text-sm font-bold leading-none no-underline transition hover:-translate-y-0.5';
+---
+
+<aside
+  aria-labelledby={titleId}
+  class="not-prose relative my-16 overflow-hidden rounded-[1.75rem] bg-contrast p-7 text-white shadow-soft sm:p-10"
+>
+  <div class="pointer-events-none absolute -right-16 -top-20 size-64 rounded-full bg-lime/20 blur-3xl" aria-hidden="true"></div>
+  <div class="pointer-events-none absolute -bottom-24 left-16 size-56 rounded-full bg-violet/25 blur-3xl" aria-hidden="true"></div>
+
+  <div class="relative">
+    <p class="flex items-center gap-3 text-xs font-bold uppercase tracking-[0.14em] text-lime">
+      <span class="h-px w-7 bg-current" aria-hidden="true"></span>
+      {copy.eyebrow}
+    </p>
+    <h2 id={titleId} class="mt-7 max-w-2xl text-[clamp(1.75rem,4vw,2.75rem)] font-bold leading-[1.08] tracking-[-0.02em] text-white">
+      {copy.title}
+    </h2>
+    <p class="mt-6 max-w-2xl text-base leading-7 text-white/70 sm:text-lg sm:leading-8">
+      {copy.body}
+    </p>
+
+    <div class="mt-8 flex flex-wrap gap-3">
+      <a
+        href={APP_STORE_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${buttonClass} border border-lime bg-lime text-contrast hover:shadow-[0_10px_28px_rgba(200,241,53,0.18)]`}
+      >
+        {copy.appStore} <span aria-hidden="true">↗</span>
+      </a>
+      <a
+        href={GOOGLE_PLAY_URL}
+        target="_blank"
+        rel="noopener noreferrer"
+        class={`${buttonClass} border border-lime/60 text-lime hover:border-lime`}
+      >
+        {copy.googlePlay} <span aria-hidden="true">↗</span>
+      </a>
+    </div>
+  </div>
+</aside>
