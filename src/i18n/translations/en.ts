@@ -45,7 +45,7 @@ export const en: Dictionary = {
         problem: 'One model gives you one opinion. Council asks several independent models the same question and reconciles their answers into a single recommendation with an explicit consensus score.',
         owned: 'All of it: product, architecture, the Next.js and Supabase backend, the web app, the Expo mobile app, subscriptions, and release.',
         architecture: 'Parallel fan-out across LLM providers, streamed to the client as Server-Sent Events. Every provider response is validated into a typed shape, and a failing model degrades the run instead of failing it. Stripe and RevenueCat are reconciled into one subscription table.',
-        outcome: 'Live on the web and on the App Store, with one backend serving both clients.',
+        outcome: 'Live on the web, on the App Store and on Google Play, with one backend serving both clients.',
         metrics: [{ value: '3', label: 'models per session' }, { value: '2 → 1', label: 'payment providers, one source of truth' }, { value: '1', label: 'backend behind web and mobile' }],
         path: '/blog/council-architecture/',
         links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],

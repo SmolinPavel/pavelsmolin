@@ -34,7 +34,7 @@ export const ru: Dictionary = {
         problem: 'Одна модель — одно мнение. Council задаёт один и тот же вопрос нескольким независимым моделям и сводит их ответы в одну рекомендацию с явной оценкой согласия.',
         owned: 'Всё: продукт, архитектура, бэкенд на Next.js и Supabase, веб-приложение, мобильное приложение на Expo, подписки и релизы.',
         architecture: 'Параллельные запросы к разным LLM-провайдерам со стримингом через Server-Sent Events. Каждый ответ провайдера проходит валидацию в типизированную структуру, а сбой одной модели ухудшает результат, но не ломает его. Stripe и RevenueCat сведены в одну таблицу подписок.',
-        outcome: 'Работает в вебе и в App Store; оба клиента обслуживает один бэкенд.',
+        outcome: 'Работает в вебе, в App Store и в Google Play; оба клиента обслуживает один бэкенд.',
         metrics: [{ value: '3', label: 'модели на сессию' }, { value: '2 → 1', label: 'платёжных провайдера, один источник истины' }, { value: '1', label: 'бэкенд для веба и мобайла' }],
         path: '/blog/council-architecture/',
         links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],

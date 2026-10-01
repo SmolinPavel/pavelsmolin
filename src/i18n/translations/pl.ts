@@ -34,7 +34,7 @@ export const pl: Dictionary = {
         problem: 'Jeden model to jedna opinia. Council zadaje to samo pytanie kilku niezależnym modelom i łączy ich odpowiedzi w jedną rekomendację z jawnym wskaźnikiem zgodności.',
         owned: 'Wszystko: produkt, architektura, backend na Next.js i Supabase, aplikacja webowa, aplikacja mobilna w Expo, subskrypcje i wydania.',
         architecture: 'Równoległe zapytania do wielu dostawców LLM, strumieniowane do klienta przez Server-Sent Events. Każda odpowiedź dostawcy jest walidowana do typowanej struktury, a awaria jednego modelu pogarsza wynik, zamiast go przerywać. Stripe i RevenueCat są uzgadniane w jednej tabeli subskrypcji.',
-        outcome: 'Działa w webie i w App Store; obu klientów obsługuje jeden backend.',
+        outcome: 'Działa w webie, w App Store i w Google Play; obu klientów obsługuje jeden backend.',
         metrics: [{ value: '3', label: 'modele na sesję' }, { value: '2 → 1', label: 'dostawców płatności, jedno źródło prawdy' }, { value: '1', label: 'backend dla webu i mobile' }],
         path: '/blog/council-architecture/',
         links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
