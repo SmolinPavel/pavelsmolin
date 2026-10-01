@@ -1,9 +1,12 @@
 ---
+import { SITE_GITHUB_URL, SITE_LINKEDIN_URL } from '../consts';
+
 const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
+const profiles = { linkedin: SITE_LINKEDIN_URL, github: SITE_GITHUB_URL };
 ---
 
 {measurementId && (
-  <script is:inline define:vars={{ measurementId }}>
+  <script is:inline define:vars={{ measurementId, profiles }}>
     window.dataLayer = window.dataLayer || [];
     function gtag() { dataLayer.push(arguments); }
     gtag('js', new Date());
@@ -23,5 +26,32 @@ const measurementId = import.meta.env.PUBLIC_GA_MEASUREMENT_ID;
       window.addEventListener(type, loadGtag, { once: true, passive: true })
     );
     window.addEventListener('load', () => setTimeout(loadGtag, 3500));
+
+    // Lead signals: direct contact (email, LinkedIn, GitHub) and CTA clicks into the contact page.
+    // `contact_click` is the one to mark as a key event in GA.
+    document.addEventListener('click', (event) => {
+      const link = event.target instanceof Element && event.target.closest('a[href]');
+      if (!link) return;
+      const href = link.getAttribute('href') ?? '';
+      const text = link.textContent.trim().replace(/\s+/g, ' ').slice(0, 100);
+      const bare = (url) => url.replace(/\/+$/, '');
+      const method = href.startsWith('mailto:')
+        ? 'email'
+        : Object.keys(profiles).find((key) => bare(href) === bare(profiles[key]));
+      if (method) {
+        // No link_text for email: the visible text is the address itself, and GA forbids PII.
+        gtag('event', 'contact_click', {
+          method,
+          ...(method !== 'email' && { link_text: text }),
+          transport_type: 'beacon',
+        });
+        return;
+      }
+      if (href.startsWith('#')) return;
+      const url = new URL(href, location.href);
+      if (url.origin === location.origin && /^\/(?:(?:ru|pl)\/)?contact\/?$/.test(url.pathname)) {
+        gtag('event', 'cta_click', { link_text: text, transport_type: 'beacon' });
+      }
+    });
   </script>
 )}
