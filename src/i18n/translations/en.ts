@@ -48,7 +48,7 @@ export const en: Dictionary = {
         outcome: 'Live on the web, on the App Store and on Google Play, with one backend serving both clients.',
         metrics: [{ value: '3', label: 'models per session' }, { value: '2 → 1', label: 'payment providers, one source of truth' }, { value: '1', label: 'backend behind web and mobile' }],
         path: '/blog/council-architecture/',
-        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
+        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
       },
       {
         label: 'AI reliability · Latency',

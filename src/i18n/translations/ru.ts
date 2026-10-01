@@ -37,7 +37,7 @@ export const ru: Dictionary = {
         outcome: 'Работает в вебе, в App Store и в Google Play; оба клиента обслуживает один бэкенд.',
         metrics: [{ value: '3', label: 'модели на сессию' }, { value: '2 → 1', label: 'платёжных провайдера, один источник истины' }, { value: '1', label: 'бэкенд для веба и мобайла' }],
         path: '/blog/council-architecture/',
-        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
+        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
       },
       {
         label: 'Надёжность AI · Задержка',

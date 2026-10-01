@@ -37,7 +37,7 @@ export const pl: Dictionary = {
         outcome: 'Działa w webie, w App Store i w Google Play; obu klientów obsługuje jeden backend.',
         metrics: [{ value: '3', label: 'modele na sesję' }, { value: '2 → 1', label: 'dostawców płatności, jedno źródło prawdy' }, { value: '1', label: 'backend dla webu i mobile' }],
         path: '/blog/council-architecture/',
-        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/pl/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
+        links: [{ label: 'trycouncil.app', href: 'https://trycouncil.app' }, { label: 'App Store', href: 'https://apps.apple.com/app/council-ai-advisors/id6784797158' }, { label: 'Google Play', href: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council' }],
       },
       {
         label: 'Niezawodność AI · Opóźnienia',
