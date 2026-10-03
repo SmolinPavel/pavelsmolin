@@ -5,8 +5,9 @@ import { SITE_NAME, SITE_URL } from '../../consts';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPostDate, getPostAlternates, getPostPath, getReadingTime, type BlogPost } from '../../lib/blog';
+import { formatPostDate, getPostAlternates, getPostPath, getReadingTime, getRelatedPosts, type BlogPost } from '../../lib/blog';
 import { buildBreadcrumbList } from '../../lib/breadcrumbs';
+import ArticleCard from '../ArticleCard.astro';
 import Container from '../Container.astro';
 
 interface Props { post: BlogPost }
@@ -15,6 +16,7 @@ const locale = post.data.language as Locale;
 const t = useTranslations(locale);
 const allPosts = await getCollection('blog');
 const alternates = getPostAlternates(post, allPosts);
+const relatedPosts = getRelatedPosts(post, allPosts);
 const canonicalPath = getPostPath(post);
 const { Content } = await render(post);
 const readingTime = getReadingTime(post.body);
@@ -89,4 +91,12 @@ const structuredData = [blogPostingSchema, breadcrumb];
       <footer class="mt-20 border-t border-line pt-8"><p class="text-sm text-muted">{post.data.author} · {formatPostDate(post.data.updatedDate ?? post.data.pubDate, locale)}</p></footer>
     </Container>
   </article>
+  {relatedPosts.length > 0 && (
+    <section class="border-t border-line py-16 sm:py-24">
+      <Container>
+        <h2 class="section-title">{t.common.relatedPosts}</h2>
+        <div class="mt-14 grid gap-5 lg:grid-cols-3">{relatedPosts.map((related) => <ArticleCard post={related} {locale} />)}</div>
+      </Container>
+    </section>
+  )}
 </BaseLayout>

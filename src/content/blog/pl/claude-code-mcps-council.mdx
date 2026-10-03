@@ -1,9 +1,10 @@
 ---
-title: 'Supabase, Vercel i RevenueCat wewnątrz Claude Code: setup MCP, na którym powstał Council'
+title: 'Jak dodać serwery MCP Supabase, Vercel i RevenueCat do Claude Code'
 description: 'Jak podłączyłem Supabase, Vercel i RevenueCat do Claude Code przez MCP podczas budowy Council — dokładny setup każdej usługi i trzy przepustki gościnne.'
 language: 'pl'
 translationKey: 'claude-code-mcps-council'
 pubDate: 2026-07-18
+updatedDate: 2026-10-03
 author: 'Pavel Smolin'
 category: 'Poradnik'
 tags: ['Claude Code', 'MCP', 'Supabase', 'Vercel', 'RevenueCat']
@@ -18,7 +19,7 @@ Kiedy opisywałem, [jak zbudowany jest Council](/pl/blog/council-architecture/),
 
 MCP (Model Context Protocol) to rzecz, która złożyła te dashboardy prosto do mojego terminala. To otwarty standard pozwalający usługom wystawiać swoje API asystentowi AI, a Claude Code obsługuje go natywnie. Gdy Supabase, Vercel i RevenueCat zostały podłączone, „sprawdź schemat", „zajrzyj do logów deployu" i „utwórz produkty na iOS" przestały być przełączaniem kart i stały się zdaniami. Ten wpis to setup wszystkich trzech, dokładnie taki, jakiego używa Council.
 
-## Supabase: baza danych jako rozmówca
+## Jak dodać serwer MCP Supabase do Claude Code
 
 Supabase udostępnia hostowany serwer MCP, więc nie ma czego instalować. Wpis ląduje w `.mcp.json` projektu (plik jest w repozytorium, więc każda sesja dostaje go automatycznie):
 
@@ -33,6 +34,12 @@ Supabase udostępnia hostowany serwer MCP, więc nie ma czego instalować. Wpis 
 }
 ```
 
+Albo niech Claude Code sam doda ten sam wpis:
+
+```sh
+claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<your-project-ref>"
+```
+
 Pierwsze użycie uruchamia logowanie OAuth w przeglądarce — i to cały setup. Dwa szczegóły znaczą więcej, niż się wydaje:
 
 - **Ogranicz zakres przez `project_ref`.** Bez niego MCP widzi każdy projekt w twojej organizacji Supabase. Z nim Claude może dotykać wyłącznie bazy tego projektu. Jeśli pracujesz nad kilkoma produktami w sąsiednich folderach (ja tak), to różnica między „asystentem z dostępem do jednej bazy" a „asystentem z dostępem do wszystkich".
@@ -40,7 +47,7 @@ Pierwsze użycie uruchamia logowanie OAuth w przeglądarce — i to cały setup.
 
 Jak to wygląda w praktyce: budując funkcję sesji, mogłem zapytać „jak teraz wygląda tabela sessions i czy jest indeks na `anon_id`?" — i dostać odpowiedź z żywej bazy, a nie z potencjalnie nieaktualnego pliku migracji. Sprawdzanie schematu, szybkie zapytania odczytujące, grzebanie w logach po nieudanym webhooku, security advisors wyłapujące brakujące polityki RLS — wszystko bez wychodzenia z rozmowy, w której powstaje kod. Claude Code porównujący plik migracji z faktycznie wdrożonym schematem i łapiący rozjazd to rzecz, która kiedyś wymagała ode mnie wystarczającej podejrzliwości, żeby w ogóle to sprawdzić.
 
-## Vercel: deploye i zmienne środowiskowe bez dodatkowej karty
+## Jak dodać serwer MCP Vercel do Claude Code
 
 Vercel również utrzymuje hostowany endpoint MCP. Rejestruje się go jedną komendą:
 
@@ -52,7 +59,7 @@ Podobnie jak Supabase, uwierzytelnia się przez OAuth przy pierwszym użyciu. Ve
 
 Produkcyjny deploy Council to skrypt w repozytorium (`npm run deploy:web`), ale to wszystko *wokół* deployu jest miejscem, gdzie integracja się spłaca: sprawdzenie, czemu padł preview build, i przeczytanie jego logów; porównanie zmiennych środowiskowych między lokalnym `.env.local` a tym, co faktycznie stoi na produkcji; upewnienie się, że deployment podchwycił nową zmienną, zanim spędzi się dwadzieścia minut na debugowaniu „czemu ten klucz jest undefined". Rozjazd środowisk między lokalną maszyną a produkcją to jedna z tych klas błędów, które są trywialne, gdy się spojrzy, i doprowadzają do szału, gdy się nie spojrzy — a teraz spojrzenie kosztuje jedno zdanie.
 
-## RevenueCat: cały katalog zakupów w formie rozmowy
+## Jak dodać serwer MCP RevenueCat do Claude Code
 
 To zaskoczyło mnie najbardziej. RevenueCat ma zarówno hostowany serwer MCP, jak i oficjalny plugin do Claude Code (plugin to przyjemniejsza droga — zawiera skille do typowych zadań, jak integracja paywalla czy testy w sandboksie). Hostowany serwer uwierzytelnia się sekretnym kluczem API v2 ograniczonym do projektu:
 

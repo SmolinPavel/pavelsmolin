@@ -4,7 +4,7 @@ export const en: Dictionary = {
   localeName: 'English',
   nav: { home: 'Home', work: 'Work', services: 'Services', about: 'About', blog: 'Writing', contact: 'Contact', menu: 'Menu', language: 'Language' },
   common: {
-    readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to writing', startConversation: 'Discuss a project', emailMe: 'Email me', rights: 'All rights reserved.', switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
+    readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to writing', relatedPosts: 'Related articles', startConversation: 'Discuss a project', emailMe: 'Email me', rights: 'All rights reserved.', switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
   },
   seo: {
     homeTitle: 'Pavel Smolin — Staff Product Engineer | AI Systems',

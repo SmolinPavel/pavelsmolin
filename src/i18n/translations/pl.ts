@@ -3,7 +3,7 @@ import type { Dictionary } from '../types';
 export const pl: Dictionary = {
   localeName: 'Polski',
   nav: { home: 'Start', work: 'Realizacje', services: 'Usługi', about: 'O mnie', blog: 'Artykuły', contact: 'Kontakt', menu: 'Menu', language: 'Język' },
-  common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do artykułów', startConversation: 'Omówmy projekt', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.', switchToDark: 'Przełącz na tryb ciemny', switchToLight: 'Przełącz na tryb jasny' },
+  common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do artykułów', relatedPosts: 'Powiązane artykuły', startConversation: 'Omówmy projekt', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.', switchToDark: 'Przełącz na tryb ciemny', switchToLight: 'Przełącz na tryb jasny' },
   seo: {
     homeTitle: 'Pavel Smolin — Staff Product Engineer | Systemy AI', homeDescription: 'Product engineer na poziomie Staff: produkcyjne systemy AI, TypeScript, React, Node.js, architektura, web i aplikacje mobilne.',
     servicesTitle: 'Architektura AI, product engineering AI i Fractional Staff Engineer', servicesDescription: 'Przeglądy architektury i niezawodności systemów LLM, praktyczna budowa produktów AI i przywództwo techniczne na poziomie Staff.',
