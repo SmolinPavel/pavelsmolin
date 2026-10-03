@@ -1,13 +1,13 @@
 ---
 name: new-post
-description: Use when writing, adding or substantially revising a blog post on pavelsmolin.com — "write a post about X", "new article", "draft a post from these notes", "update the X post". Runs the post in its own git worktree so several posts can be written in parallel, produces the en/ru/pl versions, verifies locally, opens a PR and addresses the CI + AI review before handing over.
+description: Use when writing, adding or substantially revising a blog post on pavelsmolin.com — "write a post about X", "new article", "draft a post from these notes", "update the X post". Runs the post in its own git worktree so several posts can be written in parallel, produces the en/ru/pl versions, verifies locally, opens a PR and addresses the CI + Codex review before handing over.
 ---
 
 # New post
 
 One post = one worktree = one branch = one PR. Never commit posts to `main`
 directly and never merge a post branch locally — the PR is where CI and the
-AI review run, and Pavel merges.
+Codex review run, and Pavel merges.
 
 Argument: the topic, notes, or source material. If the angle or audience is
 unclear, ask once before writing; otherwise go.
@@ -75,15 +75,12 @@ URLs, and the publish date.
 
 ## 5. Close the review loop — this is the part that earns trust
 
-Wait for both checks (`gh pr checks <n> --watch`):
-
-- **CI** red → fix, push, repeat.
-- **AI review** (sticky comment "🤖 AI review", updated on every push):
-  for each finding, verify it against the files. Fix the valid ones in a
-  commit that references the finding (`fix: ... (AI review #2)`). For ones
-  you reject, say why. Then reply once on the PR with a short
-  fixed / rejected-because list. Don't blindly apply suggestions — the
-  reviewer is a cheap model and sees only the diff.
+- **CI** (`gh pr checks <n> --watch`) red → fix, push, repeat.
+- **Codex review** → run the `address-review` skill
+  (`.claude/skills/address-review/`). It waits for Codex, verifies each
+  finding against the files, fixes the valid ones, replies in every thread
+  and asks for the re-review. When a finding is about copy in one locale,
+  check the same sentence in the other two.
 
 Hand over when CI is green and every finding is answered. Report the PR URL.
 Don't merge. After Pavel merges, the `merged` skill cleans up the worktree.
