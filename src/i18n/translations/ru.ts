@@ -3,7 +3,7 @@ import type { Dictionary } from '../types';
 export const ru: Dictionary = {
   localeName: 'Русский',
   nav: { home: 'Главная', work: 'Проекты', services: 'Услуги', about: 'Обо мне', blog: 'Статьи', contact: 'Контакты', menu: 'Меню', language: 'Язык' },
-  common: { readMore: 'Читать статью', viewAllArticles: 'Все статьи', minutesRead: 'мин чтения', published: 'Опубликовано', updated: 'Обновлено', backToBlog: 'Назад к статьям', startConversation: 'Обсудить проект', emailMe: 'Написать мне', rights: 'Все права защищены.', switchToDark: 'Переключить на тёмную тему', switchToLight: 'Переключить на светлую тему' },
+  common: { readMore: 'Читать статью', viewAllArticles: 'Все статьи', minutesRead: 'мин чтения', published: 'Опубликовано', updated: 'Обновлено', backToBlog: 'Назад к статьям', relatedPosts: 'Похожие статьи', startConversation: 'Обсудить проект', emailMe: 'Написать мне', rights: 'Все права защищены.', switchToDark: 'Переключить на тёмную тему', switchToLight: 'Переключить на светлую тему' },
   seo: {
     homeTitle: 'Павел Смолин — Staff Product Engineer | AI-системы', homeDescription: 'Продуктовый инженер уровня Staff: production AI-системы, TypeScript, React, Node.js, архитектура, веб и мобильные приложения.',
     servicesTitle: 'Архитектура AI-систем, AI-разработка и Staff Engineer на частичную занятость', servicesDescription: 'Аудит архитектуры и надёжности LLM-систем, практическая разработка AI-продуктов и техническое лидерство уровня Staff.',

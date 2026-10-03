@@ -4,6 +4,7 @@ description: 'How I wired Supabase, Vercel, and RevenueCat into Claude Code via 
 language: 'en'
 translationKey: 'claude-code-mcps-council'
 pubDate: 2026-07-18
+updatedDate: 2026-10-03
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['Claude Code', 'MCP', 'Supabase', 'Vercel', 'RevenueCat']
@@ -18,7 +19,7 @@ When I wrote up [how Council is built](/blog/council-architecture/), I focused o
 
 MCP (Model Context Protocol) is what folded those dashboards into my terminal. It's an open standard that lets tools expose their APIs to an AI assistant, and Claude Code speaks it natively. Once Supabase, Vercel, and RevenueCat were connected, "check the schema", "look at the deploy logs", and "create the iOS products" stopped being tab-switches and became sentences. This post is the setup for all three, exactly as Council uses them.
 
-## Supabase: the database as a conversation partner
+## How to add the Supabase MCP server to Claude Code
 
 Supabase ships a hosted MCP server, so there's nothing to install. It goes into the project's `.mcp.json` (checked into the repo, so every session gets it):
 
@@ -33,6 +34,12 @@ Supabase ships a hosted MCP server, so there's nothing to install. It goes into 
 }
 ```
 
+Or let Claude Code write that same entry for you:
+
+```sh
+claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<your-project-ref>"
+```
+
 First use triggers an OAuth login in the browser, and that's the whole setup. Two details matter more than they look:
 
 - **Scope it with `project_ref`.** Without it, the MCP can see every project in your Supabase org. With it, Claude can only touch this project's database. If you work on several products from neighboring folders (I do), this is the difference between "assistant with access to one database" and "assistant with access to all of them."
@@ -40,7 +47,7 @@ First use triggers an OAuth login in the browser, and that's the whole setup. Tw
 
 What it's actually like in practice: while building the sessions feature, I could ask "what does the sessions table look like right now, and is there an index on `anon_id`?" and get an answer sourced from the live database, not from a possibly-stale migration file. Schema checks, quick read queries, log spelunking after a failed webhook, the security advisors that flag missing RLS policies — all of it without leaving the conversation where the code is being written. Claude Code cross-referencing a migration file against the actual deployed schema and catching a drift is the kind of thing that used to require me being suspicious enough to check.
 
-## Vercel: deploys and env vars without the tab
+## How to add the Vercel MCP server to Claude Code
 
 Vercel also runs a hosted MCP endpoint. One command registers it:
 
@@ -52,7 +59,7 @@ Like Supabase, it authenticates via OAuth on first use. Vercel additionally ship
 
 Council's production deploy is a repo script (`npm run deploy:web`), but everything around the deploy is where the integration earns its keep: checking why a preview build failed and reading its logs, diffing environment variables between local `.env.local` and what production actually has, confirming a deployment picked up a new env var before debugging "why is this key undefined" for twenty minutes. Environment drift between local and production is one of those bug classes that's trivial when you look and maddening when you don't — and now looking costs one sentence.
 
-## RevenueCat: the whole IAP catalog, conversationally
+## How to add the RevenueCat MCP server to Claude Code
 
 This one surprised me the most. RevenueCat has both a hosted MCP server and an official Claude Code plugin (the plugin is the nicer route — it bundles skills for common jobs like paywall integration and sandbox testing). The hosted server authenticates with a project-scoped v2 secret API key:
 

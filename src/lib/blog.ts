@@ -24,6 +24,15 @@ export const getPostAlternates = (post: BlogPost, posts: BlogPost[]): AlternateL
       .map((candidate) => [candidate.data.language, getPostPath(candidate)]),
   ) as AlternateLinks;
 
+// Same-locale posts sharing the most tags; the stable sort keeps newest first among ties.
+export const getRelatedPosts = (post: BlogPost, posts: BlogPost[], limit = 3): BlogPost[] => {
+  const shared = (candidate: BlogPost) => candidate.data.tags.filter((tag) => post.data.tags.includes(tag)).length;
+  return getPublishedPosts(posts, post.data.language)
+    .filter((candidate) => candidate.id !== post.id)
+    .sort((a, b) => shared(b) - shared(a))
+    .slice(0, limit);
+};
+
 export const getReadingTime = (body = ''): number => {
   const plainText = body
     .replace(/```[\s\S]*?```/g, ' ')

@@ -1,8 +1,17 @@
 # SEO Improvements — Status & Next Steps
 
-_Last updated: 2026-09-25_
+_Last updated: 2026-10-03_
 
 A living reference for pavelsmolin.com's SEO/launch work. Update this file as items get done or new ones come up — it's meant to be picked back up in a future session without re-deriving context.
+
+## GA4 + GSC snapshot — 2026-10-03 (5 Jul – 2 Oct)
+
+- GA4: 97 users · 232 sessions · 955 views · 0 key events. Sessions by channel: Direct 145, Referral 47 (mostly `trycouncil.app`), Organic Search 20, AI Assistant 6. Views per user is 9.85 (13.7 on `/blog/`), so own visits likely inflate these — no internal-traffic filter confirmed yet.
+- GSC: 14 clicks · 647 impressions · 2.2% CTR · avg position 14.8 (data through 29 Sep, so the 25 Sep title rewrites are not measurable yet)
+- Localized posts outrank English: MCP post pos 18.4 (EN, 133 impr) vs 6.1 (RU) / 4.7 (PL); Google Play post pos 7.6 (PL, 54 impr, 2 clicks) / 7.2 (RU), EN version outside the top 30 pages
+- `claude revenuecat mcp` / `revenuecat claude` at pos 2–3 from a section of the MCP post; Supabase MCP queries still at pos 34–53
+- `address poisoning scam` still pos ~73 in EN, 0 clicks on 31 impressions — stop chasing the EN head term; PL version sits at pos 9.6
+- Acted on: RU/PL titles of the MCP post made query-shaped (EN was done 25 Sep); its three setup H2s renamed to "How to add the X MCP server to Claude Code" in all locales, plus a one-line `claude mcp add` for Supabase; Google Play post retitled around "12 testers for 14 days" in all locales; related-articles block added to every post page (6 of 10 EN posts had no links to other posts). Re-check these positions in early November.
 
 ## GSC snapshot — 2026-09-25 (last 3 months, web)
 

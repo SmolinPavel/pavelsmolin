@@ -38,6 +38,7 @@ export interface Dictionary {
     published: string;
     updated: string;
     backToBlog: string;
+    relatedPosts: string;
     startConversation: string;
     emailMe: string;
     rights: string;
