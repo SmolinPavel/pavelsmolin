@@ -1,3 +1,5 @@
+import type { REFERRAL_URLS } from '../consts';
+
 export interface ServiceCopy {
   number: string;
   title: string;
@@ -112,6 +114,7 @@ export interface Dictionary {
     paragraphs: string[];
     principlesTitle: string;
     principles: { title: string; description: string }[];
+    referrals: { title: string; note: string; items: { id: keyof typeof REFERRAL_URLS; name: string; description: string; cta: string }[] };
   };
   blog: { eyebrow: string; title: string; intro: string; empty: string; portraitAlt: string; portraitLocation: string };
   contact: {

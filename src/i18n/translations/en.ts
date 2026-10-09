@@ -120,6 +120,7 @@ export const en: Dictionary = {
     ],
     principlesTitle: 'How I work',
     principles: [{ title: 'Clarity before velocity', description: 'Speed compounds when the team shares a precise model of the problem.' }, { title: 'Measure, then decide', description: 'Production data settles arguments that opinions can’t. I look before I build.' }, { title: 'Ownership over ceremony', description: 'Make decisions visible, communicate early, and stay accountable for the outcome.' }],
+    referrals: { title: 'Tools I recommend', note: 'These are referral links: if you sign up, we both get something.', items: [{ id: 'wise', name: 'Wise', description: 'I use Wise for international payments. Sign up through my link and you get a free Wise card or a fee-free first transfer; the exact offer depends on your country.', cta: 'Open a Wise account' }] },
   },
   blog: { eyebrow: 'Writing', title: 'Notes from production systems.', intro: 'What I learn shipping AI systems and full-stack products: architecture, reliability, latency, and the data behind the decisions.', empty: 'No articles in this language yet.', portraitAlt: 'Pavel Smolin in New York City', portraitLocation: 'New York City · 2026' },
   contact: {

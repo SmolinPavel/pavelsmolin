@@ -6,3 +6,4 @@ export const SITE_DESCRIPTION =
   'Staff-level product engineer specializing in production AI systems, TypeScript, React, Node.js, architecture, web, and mobile.';
 export const SITE_LINKEDIN_URL = 'https://www.linkedin.com/in/p-smolin/';
 export const SITE_GITHUB_URL = 'https://github.com/SmolinPavel';
+export const REFERRAL_URLS = { wise: 'https://wise.com/invite/dic/pavels1194' } as const;
