@@ -67,7 +67,7 @@ export const ru: Dictionary = {
       { label: 'Продукт', items: ['TypeScript', 'React', 'Next.js', 'React Native', 'Expo'] },
       { label: 'Бэкенд', items: ['Node.js', 'NestJS', 'Fastify', 'GraphQL', 'Supabase', 'PostgreSQL'] },
       { label: 'Инфраструктура', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
-      { label: 'Web3', items: ['NEAR', 'Ethereum', 'Интеграции кошельков'] },
+      { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Интеграции кошельков'] },
     ],
     experienceEyebrow: 'Опыт', experienceTitle: 'От стратегии до работающего продукта.', experienceBody: 'Десять лет в продуктах ранних стадий, растущих платформах и технически сложных областях: AI, финтех и Web3.',
     experienceItems: [{ period: 'Сейчас', role: 'Продуктовый инженер уровня Staff и консультант', description: 'Создаю и поддерживаю production AI-системы целиком и помогаю командам с архитектурой LLM, надёжностью, задержкой и стоимостью.' }, { period: 'Недавно', role: 'Техническое лидерство', description: 'Архитектура и реализация TypeScript-платформ, финтех- и Web3-продуктов — в роли инженера, который берёт на себя самое сложное.' }, { period: 'Основа', role: 'Senior Software Engineer', description: 'Веб- и мобильные продукты целиком: интерфейсы, API, модели данных и инфраструктура.' }],
