@@ -67,7 +67,7 @@ export const pl: Dictionary = {
       { label: 'Produkt', items: ['TypeScript', 'React', 'Next.js', 'React Native', 'Expo'] },
       { label: 'Backend', items: ['Node.js', 'NestJS', 'Fastify', 'GraphQL', 'Supabase', 'PostgreSQL'] },
       { label: 'Infrastruktura', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
-      { label: 'Web3', items: ['NEAR', 'Ethereum', 'Integracje portfeli'] },
+      { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Integracje portfeli'] },
     ],
     experienceEyebrow: 'Doświadczenie', experienceTitle: 'Od strategii do działającego produktu.', experienceBody: 'Dziesięć lat przy produktach early-stage, skalowanych platformach i wymagających domenach technicznych: AI, fintech i Web3.',
     experienceItems: [{ period: 'Teraz', role: 'Product engineer na poziomie Staff i konsultant', description: 'Buduję i utrzymuję produkcyjne systemy AI od początku do końca oraz pomagam zespołom z architekturą LLM, niezawodnością, opóźnieniami i kosztami.' }, { period: 'Ostatnio', role: 'Przywództwo techniczne', description: 'Architektura i realizacja platform TypeScript, produktów fintech i Web3 — jako inżynier, który bierze na siebie najtrudniejsze części.' }, { period: 'Fundament', role: 'Senior Software Engineer', description: 'Produkty webowe i mobilne end-to-end: interfejsy, API, modele danych i infrastruktura.' }],

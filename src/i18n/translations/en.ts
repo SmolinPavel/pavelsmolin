@@ -78,7 +78,7 @@ export const en: Dictionary = {
       { label: 'Product', items: ['TypeScript', 'React', 'Next.js', 'React Native', 'Expo'] },
       { label: 'Backend', items: ['Node.js', 'NestJS', 'Fastify', 'GraphQL', 'Supabase', 'PostgreSQL'] },
       { label: 'Infrastructure', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
-      { label: 'Web3', items: ['NEAR', 'Ethereum', 'Wallet integrations'] },
+      { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Wallet integrations'] },
     ],
     experienceEyebrow: 'Experience', experienceTitle: 'Built in the messy middle between strategy and shipping.', experienceBody: 'Ten years across early-stage products, scaling platforms, and technically demanding domains: AI, fintech, and Web3.',
     experienceItems: [
