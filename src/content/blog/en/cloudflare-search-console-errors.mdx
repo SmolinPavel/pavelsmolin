@@ -1,9 +1,10 @@
 ---
-title: 'Search Console 404 on /cdn-cgi/l/email-protection (and a 525 on www)'
+title: 'How to Fix the Search Console 404 on /cdn-cgi/l/email-protection (Cloudflare Email Obfuscation)'
 description: 'Two Search Console errors my code never produced: Cloudflare email obfuscation minting a 404 URL, and a www record still aimed at a Namecheap parking page.'
 language: 'en'
 translationKey: 'cloudflare-search-console-errors'
 pubDate: 2026-09-25
+updatedDate: 2026-10-28
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['Cloudflare', 'SEO', 'Search Console', 'DNS', 'Astro']
@@ -12,6 +13,8 @@ heroImage: ../../../assets/blog/cloudflare-search-console-errors/hero.png
 heroImageAlt: 'The headline Errors your build can’t see beside a Search Console-style card, Why pages aren’t indexed: a struck-through 404 on /cdn-cgi/l/email-protection fixed with email_off markers and a struck-through 525 on www.pavelsmolin.com fixed with a 301 on http.host, footer build clean, edge 2 errors, fixed 2 of 2'
 socialImageFit: cover
 ---
+
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
 This site is static. [Astro builds it](/blog/perfect-seo-score/), Cloudflare
 Pages serves it, and CI checks every pull request. The build has never produced
@@ -182,3 +185,5 @@ The general lesson is small but it keeps coming back: a clean build proves the
 repo is fine, and says nothing about the layer in front of it. If your site
 sits behind Cloudflare and Search Console is showing you errors you can't find
 in your code, [get in touch](/contact/). It's usually one of these two.
+
+<AIConsultingCTA variant="product" />

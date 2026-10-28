@@ -238,6 +238,8 @@ It would be easy to overclaim here, so to be precise: the web app and the mobile
 
 The web app deploys to Vercel. The mobile app builds through Expo's EAS Build pipeline for both the iOS and Android binaries; both are approved and live, on the App Store and on Google Play. CI runs lint, typecheck, and the test suite for the web app, plus a typecheck pass for the mobile app, on every push, so a change to the shared API contract can't silently break the client that isn't in front of you while you're working.
 
+Two follow-ups dig into the data this system produces: [a 300 ms gate in front of the pipeline](/blog/cheap-ai-gates/) and [what 222 sessions say about model confidence](/blog/model-confidence-house-style/).
+
 ## Try it
 
 Council is live at <a href="https://trycouncil.app" target="_blank" rel="noopener noreferrer">trycouncil.app</a>, on the <a href="https://apps.apple.com/app/council-ai-advisors/id6784797158" target="_blank" rel="noopener noreferrer">App Store</a> and on <a href="https://play.google.com/store/apps/details?id=com.isingwithaz.council" target="_blank" rel="noopener noreferrer">Google Play</a>. If you're building something that needs this same shape (a web app, a mobile app, one backend, real subscriptions, shipped end to end), that's the kind of project I take on. [Get in touch](/contact/) if you want help taking a product from zero to production, full-cycle, across web and mobile.

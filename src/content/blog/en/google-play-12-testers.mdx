@@ -57,7 +57,7 @@ Net: roughly the same calendar time as just running the closed test, plus a real
 
 Verification cleared on 2 September. That evening I created the app and ran the first Android production build. Council's mobile app is Expo, so this is one command.
 
-It queued for forty minutes on the free EAS tier, compiled for twenty-two, and then hung in Gradle's configure phase. First Android build, so nothing was cached: RevenueCat, PostHog, Google Sign-In and Hermes all compiling from scratch on a shared worker behind everyone else's paid builds. I cancelled it and built locally instead, which took about twenty-five minutes and has been how every Council Android build has happened since.
+It queued for forty minutes on the free EAS tier, compiled for twenty-two, and then hung in Gradle's configure phase. First Android build, so nothing was cached: RevenueCat, PostHog, Google Sign-In and Hermes all compiling from scratch on a shared worker behind everyone else's paid builds. I cancelled it and built locally instead, which took about twenty-five minutes and has been how every Council Android build has happened since. RevenueCat, the subscription layer in that list, now has [its own short setup post](/blog/revenuecat-mcp-claude-code/).
 
 Then Play Console wanted the rest of it, and the rest of it is a long tail of forms rather than one big obstacle: nine app-content declarations (privacy policy, ads, content rating, target audience, data safety, advertising ID, government apps, financial features, health), the store listing, a 1024×500 feature graphic, and screenshots regenerated for Play's aspect ratios because the iOS frames don't fit. Eleven of eleven setup tasks, all in one evening.
 

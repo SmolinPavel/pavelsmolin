@@ -5,6 +5,7 @@ export const en: Dictionary = {
   nav: { home: 'Home', work: 'Work', services: 'Services', about: 'About', blog: 'Writing', contact: 'Contact', menu: 'Menu', language: 'Language' },
   common: {
     readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to writing', relatedPosts: 'Related articles', startConversation: 'Discuss a project', emailMe: 'Email me', rights: 'All rights reserved.', switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
+    appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Open the web app', viewServices: 'See consulting services',
   },
   seo: {
     homeTitle: 'Pavel Smolin — Staff Product Engineer | AI Systems',
@@ -26,8 +27,7 @@ export const en: Dictionary = {
     titleAccent: 'AI systems.',
     intro: 'I’m a Staff-level product engineer with 10+ years of experience building and shipping production software across AI, fintech, web, mobile, and Web3. I work across architecture, TypeScript and Node.js backends, React and Next.js, React Native, LLM systems, integrations, and production reliability.',
     primaryCta: 'Work with me', secondaryCta: 'View my work',
-    proofLabel: 'Selected expertise', proofItems: ['AI systems', 'Product engineering', 'Software architecture'],
-    signalLabel: 'Currently', signalStatus: 'Open', signalTitle: 'Open to Staff-level roles and select engagements', signalBody: 'AI systems, product engineering, and hands-on technical leadership for small, high-performing teams.',
+    proofCard: { eyebrow: 'Shipped and live', status: 'Live', title: 'Council: one AI product on web, iOS and Android', body: 'Three models answer the same question and their answers are reconciled into one recommendation. Built and shipped solo, with one backend behind both clients.' },
     portraitAlt: 'Pavel Smolin overlooking the Golden Gate Bridge in San Francisco', portraitLocation: 'San Francisco · 2026',
     stats: [{ value: '10+', label: 'years shipping production software' }, { value: 'Web + mobile', label: 'Council, an AI product built and shipped solo' }, { value: '82%', label: 'of AI runs no longer wait on a planner call' }],
     capabilitiesEyebrow: 'What I do', capabilitiesTitle: 'Complex products, from idea to production.', capabilitiesIntro: 'The problems I’m most useful on sit where product decisions, architecture, and hands-on delivery meet.',
@@ -121,12 +121,14 @@ export const en: Dictionary = {
     principlesTitle: 'How I work',
     principles: [{ title: 'Clarity before velocity', description: 'Speed compounds when the team shares a precise model of the problem.' }, { title: 'Measure, then decide', description: 'Production data settles arguments that opinions can’t. I look before I build.' }, { title: 'Ownership over ceremony', description: 'Make decisions visible, communicate early, and stay accountable for the outcome.' }],
     referrals: { title: 'Tools I recommend', note: 'These are referral links: if you sign up through them, I get a reward.', items: [{ id: 'revenuecat', name: 'RevenueCat', description: 'Council’s in-app subscriptions run on RevenueCat. If you’re adding subscriptions to an app, it’s where I’d start.', cta: 'Try RevenueCat' }, { id: 'wise', name: 'Wise', description: 'I use Wise for international payments. Sign up through my link and you get a free Wise card or a fee-free first transfer; the exact offer depends on your country.', cta: 'Open a Wise account' }] },
+    work: { title: 'Work with me', body: 'I take on a limited number of remote consulting engagements: AI architecture and reliability reviews, hands-on AI product engineering, and fractional Staff-level technical leadership. I am also open to Staff-level product and AI engineering roles.', cta: 'Discuss a project', secondary: 'See services' },
   },
   blog: { eyebrow: 'Writing', title: 'Notes from production systems.', intro: 'What I learn shipping AI systems and full-stack products: architecture, reliability, latency, and the data behind the decisions.', empty: 'No articles in this language yet.', portraitAlt: 'Pavel Smolin in New York City', portraitLocation: 'New York City · 2026' },
   contact: {
     eyebrow: 'Contact', title: 'Have a difficult product or engineering problem?', intro: 'I work with teams building AI products, developer platforms, fintech, and other technically demanding software. Tell me what you’re building, where it’s stuck, and what a good outcome looks like. I’ll reply with a candid view of how I can help.',
     detailsTitle: 'A useful first message includes', details: ['Your product and current stage', 'The technical or delivery challenge', 'Timing, team context, and desired outcome'], availability: 'Open to Staff-level product and AI engineering roles, and to a limited number of remote consulting engagements.', elsewhere: 'Also on',
     portraitAlt: 'Pavel Smolin in Los Angeles', portraitLocation: 'Los Angeles · 2026',
+    form: { title: 'Or send it from here', name: 'Name', email: 'Email', message: 'What are you building, and where is it stuck?', submit: 'Send message', sending: 'Sending…', success: 'Thanks, your message is on its way. I reply within two working days.', error: 'Sending failed, so the message was opened in your email app instead. Send it from there.' },
   },
   notFound: { code: '404', title: 'This page took a wrong turn.', body: 'The link may be outdated, or the page may have moved.', action: 'Return home' },
 };

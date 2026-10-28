@@ -46,6 +46,10 @@ export interface Dictionary {
     rights: string;
     switchToDark: string;
     switchToLight: string;
+    appStore: string;
+    googlePlay: string;
+    openWeb: string;
+    viewServices: string;
   };
   seo: Record<'homeTitle' | 'homeDescription' | 'servicesTitle' | 'servicesDescription' | 'aboutTitle' | 'aboutDescription' | 'blogTitle' | 'blogDescription' | 'contactTitle' | 'contactDescription' | 'notFoundTitle' | 'notFoundDescription', string>;
   home: {
@@ -55,12 +59,8 @@ export interface Dictionary {
     intro: string;
     primaryCta: string;
     secondaryCta: string;
-    proofLabel: string;
-    proofItems: string[];
-    signalLabel: string;
-    signalStatus: string;
-    signalTitle: string;
-    signalBody: string;
+    /** Social-proof card beside the hero portrait: Council, live on web and both stores. */
+    proofCard: { eyebrow: string; status: string; title: string; body: string };
     portraitAlt: string;
     portraitLocation: string;
     stats: { value: string; label: string }[];
@@ -115,6 +115,7 @@ export interface Dictionary {
     principlesTitle: string;
     principles: { title: string; description: string }[];
     referrals: { title: string; note: string; items: { id: keyof typeof REFERRAL_URLS; name: string; description: string; cta: string }[] };
+    work: { title: string; body: string; cta: string; secondary: string };
   };
   blog: { eyebrow: string; title: string; intro: string; empty: string; portraitAlt: string; portraitLocation: string };
   contact: {
@@ -127,6 +128,7 @@ export interface Dictionary {
     elsewhere: string;
     portraitAlt: string;
     portraitLocation: string;
+    form: { title: string; name: string; email: string; message: string; submit: string; sending: string; success: string; error: string };
   };
   notFound: { code: string; title: string; body: string; action: string };
 }

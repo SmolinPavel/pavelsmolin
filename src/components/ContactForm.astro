@@ -1,0 +1,93 @@
+---
+import { SITE_EMAIL } from '../consts';
+import type { Locale } from '../i18n/config';
+import { useTranslations } from '../i18n/translations';
+
+interface Props { locale: Locale }
+const { locale } = Astro.props;
+const t = useTranslations(locale).contact.form;
+const field = 'mt-2 block w-full rounded-xl border border-line bg-card px-4 py-3 text-base text-ink placeholder:text-muted/70 focus:border-violet focus:outline-none';
+---
+
+<!--
+  Progressive enhancement: without JavaScript the form posts to the Pages Function,
+  which redirects back here with ?sent=1|0. With JavaScript it posts JSON, shows the
+  result inline, records a GA lead, and falls back to a prefilled mailto if the
+  function is unavailable (for example before RESEND_API_KEY is configured).
+-->
+<!--email_off-->
+<form
+  id="contact-form"
+  method="post"
+  action="/api/contact"
+  class="mt-12 rounded-[1.75rem] border border-line bg-card p-7 sm:p-10"
+  data-email={SITE_EMAIL}
+  data-locale={locale}
+  data-sending={t.sending}
+  data-success={t.success}
+  data-error={t.error}
+>
+  <h2 class="text-2xl font-bold tracking-[-0.015em]">{t.title}</h2>
+  <input type="hidden" name="locale" value={locale} />
+  <input type="hidden" name="started" value="" data-started />
+  <div class="hidden" aria-hidden="true">
+    <label>Website<input type="text" name="website" tabindex="-1" autocomplete="off" /></label>
+  </div>
+  <div class="mt-7 grid gap-5 sm:grid-cols-2">
+    <label class="block text-sm font-bold">{t.name}<input class={field} type="text" name="name" required maxlength="120" autocomplete="name" /></label>
+    <label class="block text-sm font-bold">{t.email}<input class={field} type="email" name="email" required maxlength="200" autocomplete="email" inputmode="email" /></label>
+  </div>
+  <label class="mt-5 block text-sm font-bold">{t.message}<textarea class={field} name="message" required minlength="20" maxlength="5000" rows="6"></textarea></label>
+  <div class="mt-7 flex flex-col gap-4 sm:flex-row sm:items-center">
+    <button type="submit" class="button">{t.submit}<span aria-hidden="true">↗</span></button>
+    <p class="text-sm leading-6 text-muted" role="status" aria-live="polite" data-status></p>
+  </div>
+</form>
+<!--/email_off-->
+
+<script>
+  const form = document.getElementById('contact-form') as HTMLFormElement | null;
+  if (form) {
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('button[type="submit"]')!;
+    const started = form.querySelector<HTMLInputElement>('[data-started]')!;
+    started.value = String(Date.now());
+
+    const show = (text: string, tone: 'ok' | 'error') => {
+      status.textContent = text;
+      status.classList.toggle('text-ink', tone === 'ok');
+      status.classList.toggle('text-red-600', tone === 'error');
+    };
+
+    const sent = new URLSearchParams(location.search).get('sent');
+    if (sent === '1') show(form.dataset.success!, 'ok');
+    if (sent === '0') show(form.dataset.error!, 'error');
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      if (!form.reportValidity()) return;
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      button.disabled = true;
+      show(form.dataset.sending!, 'ok');
+      try {
+        const response = await fetch(form.action, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        form.reset();
+        started.value = String(Date.now());
+        show(form.dataset.success!, 'ok');
+        (window as any).gtag?.('event', 'generate_lead', { method: 'form', transport_type: 'beacon' });
+      } catch {
+        const subject = encodeURIComponent(`Website contact from ${data.name}`);
+        const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
+        show(form.dataset.error!, 'error');
+        location.href = `mailto:${form.dataset.email}?subject=${subject}&body=${body}`;
+      } finally {
+        button.disabled = false;
+      }
+    });
+  }
+</script>

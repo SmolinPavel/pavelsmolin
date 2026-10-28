@@ -15,6 +15,8 @@ socialImageFit: cover
 cardImagePosition: top
 ---
 
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
+
 When I wrote up [how Council is built](/blog/council-architecture/), I focused on the architecture: one Next.js + Supabase backend, a web app, an Expo app, two payment providers reconciled into one subscription table. What I didn't cover is *how* it got built day to day — and the honest answer is that a surprising share of the work never happened in an editor at all. It happened in dashboards: the Supabase SQL editor, the Vercel deployments page, the RevenueCat product catalog.
 
 MCP (Model Context Protocol) is what folded those dashboards into my terminal. It's an open standard that lets tools expose their APIs to an AI assistant, and Claude Code speaks it natively. Once Supabase, Vercel, and RevenueCat were connected, "check the schema", "look at the deploy logs", and "create the iOS products" stopped being tab-switches and became sentences. This post is the setup for all three, exactly as Council uses them.
@@ -61,6 +63,8 @@ Council's production deploy is a repo script (`npm run deploy:web`), but everyth
 
 ## How to add the RevenueCat MCP server to Claude Code
 
+There is also a [dedicated, shorter walkthrough of the RevenueCat setup](/blog/revenuecat-mcp-claude-code/) with the current plugin commands.
+
 This one surprised me the most. RevenueCat has both a hosted MCP server and an official Claude Code plugin (the plugin is the nicer route — it bundles skills for common jobs like paywall integration and sandbox testing). The hosted server authenticates with a project-scoped v2 secret API key:
 
 ```sh
@@ -97,3 +101,5 @@ Everything that mutates state — SQL that writes, product creation, deployments
 I've tried a lot of AI coding tools, and Claude Code is the one that stopped feeling like a tool. Part of that is the model, but a bigger part is this exact integration story: it meets your stack where it lives. The MCP servers above, the permission system that makes them safe, skills that package your team's workflows, plugins from the vendors themselves — it composes like good infrastructure, not like a demo. Council is a two-app product with a real backend, real payments, and real app-store releases, built solo, and I don't think the solo part would have been true without it. It's the closest thing I've had to a colleague who has read every dashboard, remembers every schema, and never gets tired of being asked "wait, why is this env var missing?"
 
 Connect it to whatever your Supabase/Vercel/RevenueCat equivalents are, and give it a real task, not a toy one. That's when it clicks. And if you're building something like Council — web app, mobile app, one backend, real subscriptions — [get in touch](/contact/); shipping products like that end to end is what I do.
+
+<AIConsultingCTA />

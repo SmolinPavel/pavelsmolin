@@ -15,6 +15,7 @@ cardImagePosition: top
 ---
 
 import MoonlightSonataDemo from '../../../components/MoonlightSonataDemo.astro';
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
 В этом посте нет ни одного MP3. Ни библиотеки сэмплов, ни тега `<audio>`, ни записи настоящего пианино. Кнопка ниже проигрывает начало Лунной сонаты Бетховена синусоидами, сгенерированными на лету через <a href="https://developer.mozilla.org/en-US/docs/Web/API/Web_Audio_API" target="_blank" rel="noopener noreferrer">Web Audio API</a>, с помощью маленькой библиотеки, которую я написал — <a href="https://www.npmjs.com/package/browser-dj-js" target="_blank" rel="noopener noreferrer"><code>browser-dj-js</code></a>. Жмите:
 
@@ -128,3 +129,5 @@ const play = () => {
 Если вы играете на каком-то инструменте, это по-настоящему доступный проект на выходные. Вы уже умеете читать мелодию — `browser-dj-js` нужны только названия нот и длительности. Возьмите библиотеку из <a href="https://www.npmjs.com/package/browser-dj-js" target="_blank" rel="noopener noreferrer">npm</a> или загляните в <a href="https://github.com/SmolinPavel/dj-js" target="_blank" rel="noopener noreferrer">исходники</a>, чтобы увидеть, насколько компактна вся реализация — вся библиотека умещается в один файл. Полный пример на Vite + React из этого поста, собранный точно так же, как в видео, тоже лежит на GitHub: <a href="https://github.com/SmolinPavel/moonlight-sonata" target="_blank" rel="noopener noreferrer">SmolinPavel/moonlight-sonata</a>.
 
 Если вы делаете что-то связанное со звуком в браузере и хотите взгляд со стороны, [напишите мне](/ru/contact/).
+
+<AIConsultingCTA locale="ru" variant="product" />

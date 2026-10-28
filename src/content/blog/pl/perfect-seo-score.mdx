@@ -15,6 +15,7 @@ socialImageFit: contain
 
 import { Image } from 'astro:assets';
 import LighthouseScore from '../../../assets/blog/seo-scores/lighthouse-100.png';
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
 Doprowadzenie raportu Lighthouse do czterech zielonych 100 na prawdziwej stronie, a nie na okrojonym demo, wymagało konkretnej, krótkiej listy poprawek, a nie mglistego „zoptymalizujmy wszystko”. Oto dokładnie to, co zadziałało na tej stronie.
 
@@ -61,7 +62,7 @@ Skrypty analityczne to klasyczny przypadek: nie muszą uruchamiać się zanim od
 
 ## Uważaj na niespodzianki platformy
 
-Najbardziej zaskakujące odkrycie wcale nie dotyczyło kodu. Cloudflare Pages ma przełącznik „Managed robots.txt” (w sekcji AI Crawl Control), który po cichu dokłada reguły `Disallow` dla GPTBot, ClaudeBot, Google-Extended i kilku innych crawlerów AI na wierzch tego, co strona faktycznie serwuje jako `robots.txt`. Nie wpływa to na zwykłe indeksowanie w wyszukiwarkach — Googlebot i Bingbot działają normalnie — ale oznacza, że wyszukiwarki oparte na AI w ogóle nie zobaczą treści, dopóki ten przełącznik nie zostanie świadomie wyłączony. Warto to sprawdzić niezależnie od platformy, na której coś jest wdrożone: plik, który widzi przeglądarka, nie zawsze jest tym samym plikiem, co w repozytorium.
+Najbardziej zaskakujące odkrycie wcale nie dotyczyło kodu. Cloudflare Pages ma przełącznik „Managed robots.txt” (w sekcji AI Crawl Control), który po cichu dokłada reguły `Disallow` dla GPTBot, ClaudeBot, Google-Extended i kilku innych crawlerów AI na wierzch tego, co strona faktycznie serwuje jako `robots.txt`. Nie wpływa to na zwykłe indeksowanie w wyszukiwarkach — Googlebot i Bingbot działają normalnie — ale oznacza, że wyszukiwarki oparte na AI w ogóle nie zobaczą treści, dopóki ten przełącznik nie zostanie świadomie wyłączony. Warto to sprawdzić niezależnie od platformy, na której coś jest wdrożone: plik, który widzi przeglądarka, nie zawsze jest tym samym plikiem, co w repozytorium. Cloudflare potrafi też samodzielnie tworzyć błędy w Search Console: [dwa z nich, wraz z poprawkami, opisuję w osobnym artykule](/pl/blog/cloudflare-search-console-errors/).
 
 ## Wynik
 
@@ -73,3 +74,5 @@ Najbardziej zaskakujące odkrycie wcale nie dotyczyło kodu. Cloudflare Pages ma
 Każda z tych poprawek sprowadza się do czegoś konkretnego: prawdziwego pliku, prawdziwej liczby bajtów, prawdziwego ustawienia w prawdziwym panelu. Żadna z nich nie wymagała więcej niż kilku zmienionych linii naraz. To jest właściwy wniosek: idealne wyniki to nie tajemnica, to krótka, konkretna checklista, zastosowana w kolejności realnego wpływu.
 
 Jeśli konfigurujesz coś podobnego i chcesz drugiej pary oczu, [napisz do mnie](/pl/contact/).
+
+<AIConsultingCTA locale="pl" variant="product" />
