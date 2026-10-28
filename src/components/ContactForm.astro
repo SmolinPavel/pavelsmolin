@@ -79,7 +79,9 @@ const field = 'mt-2 block w-full rounded-xl border border-line bg-card px-4 py-3
         form.reset();
         started.value = String(Date.now());
         show(form.dataset.success!, 'ok');
-        (window as any).gtag?.('event', 'generate_lead', { method: 'form', transport_type: 'beacon' });
+        // Analytics.astro keeps gtag() in its own scope; the dataLayer is the shared queue.
+        const dataLayer = ((window as any).dataLayer ??= []);
+        (function (..._args: unknown[]) { dataLayer.push(arguments); })('event', 'generate_lead', { method: 'form', transport_type: 'beacon' });
       } catch {
         const subject = encodeURIComponent(`Website contact from ${data.name}`);
         const body = encodeURIComponent(`${data.message}\n\n— ${data.name} <${data.email}>`);
