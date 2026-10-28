@@ -1,9 +1,10 @@
 ---
-title: 'Search Console: 404 na /cdn-cgi/l/email-protection i 525 na www'
+title: 'Jak naprawić błąd 404 na /cdn-cgi/l/email-protection w Search Console (zaciemnianie e-maili w Cloudflare)'
 description: 'Dwa błędy w Search Console, których mój kod nie wygenerował: zaciemnianie e-maili w Cloudflare tworzy adres 404, a rekord www wciąż wskazuje parking Namecheap.'
 language: 'pl'
 translationKey: 'cloudflare-search-console-errors'
 pubDate: 2026-09-25
+updatedDate: 2026-10-28
 author: 'Pavel Smolin'
 category: 'Poradnik'
 tags: ['Cloudflare', 'SEO', 'Search Console', 'DNS', 'Astro']
@@ -12,6 +13,8 @@ heroImage: ../../../assets/blog/cloudflare-search-console-errors/hero.png
 heroImageAlt: 'Nagłówek „Errors your build can’t see” obok karty w stylu Search Console „Why pages aren’t indexed”: przekreślony 404 na /cdn-cgi/l/email-protection, naprawiony znacznikami email_off, i przekreślony 525 na www.pavelsmolin.com, naprawiony przekierowaniem 301 po http.host; na dole build clean, edge 2 errors, fixed 2 / 2'
 socialImageFit: cover
 ---
+
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
 Ta strona jest statyczna. [Buduje ją Astro](/pl/blog/perfect-seo-score/),
 serwuje Cloudflare Pages, a CI sprawdza każdy pull request. Build nigdy nie
@@ -188,3 +191,5 @@ Wniosek jest niewielki, ale ciągle wraca: czysty build dowodzi, że w porządku
 jest repozytorium, i nic nie mówi o warstwie przed nim. Jeśli twoja strona stoi
 za Cloudflare, a Search Console pokazuje błędy, których nie możesz znaleźć w
 kodzie — [napisz do mnie](/pl/contact/). Zwykle to jeden z tych dwóch.
+
+<AIConsultingCTA locale="pl" variant="product" />

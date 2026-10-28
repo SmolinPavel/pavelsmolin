@@ -6,6 +6,11 @@ export const SITE_DESCRIPTION =
   'Staff-level product engineer specializing in production AI systems, TypeScript, React, Node.js, architecture, web, and mobile.';
 export const SITE_LINKEDIN_URL = 'https://www.linkedin.com/in/p-smolin/';
 export const SITE_GITHUB_URL = 'https://github.com/SmolinPavel';
+export const COUNCIL_URLS = {
+  web: 'https://trycouncil.app',
+  appStore: 'https://apps.apple.com/app/council-ai-advisors/id6784797158',
+  googlePlay: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council',
+} as const;
 export const REFERRAL_URLS = {
   revenuecat: 'https://get.revenuecat.com/jdlpp8wdymgu',
   wise: 'https://wise.com/invite/dic/pavels1194',

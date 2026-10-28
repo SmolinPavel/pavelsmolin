@@ -238,6 +238,8 @@ Każda kontrola limitu i decyzja o paywallu w aplikacji odczytuje z tej jednej t
 
 Aplikacja webowa jest wdrażana na Vercel. Aplikacja mobilna jest budowana przez pipeline EAS Build od Expo, zarówno dla binarek iOS, jak i Android; obie zostały zatwierdzone i są już dostępne w App Store oraz w Google Play. CI przy każdym pushu uruchamia lint, typecheck i zestaw testów dla aplikacji webowej, a także przebieg typecheck dla aplikacji mobilnej: dzięki temu zmiana we wspólnym kontrakcie API nie może po cichu zepsuć klienta, którego akurat nie masz przed oczami.
 
+Dwa kolejne teksty analizują dane, które produkuje ten system: [bramka 300 ms przed pipeline’em](/pl/blog/cheap-ai-gates/) i [co 222 sesje mówią o pewności modeli](/pl/blog/model-confidence-house-style/).
+
 ## Wypróbuj
 
 Council działa już pod adresem <a href="https://trycouncil.app" target="_blank" rel="noopener noreferrer">trycouncil.app</a>, w <a href="https://apps.apple.com/app/council-ai-advisors/id6784797158" target="_blank" rel="noopener noreferrer">App Store</a> oraz w <a href="https://play.google.com/store/apps/details?id=com.isingwithaz.council" target="_blank" rel="noopener noreferrer">Google Play</a>. Jeśli budujesz coś o podobnym kształcie (aplikacja webowa, aplikacja mobilna, jeden backend, prawdziwe subskrypcje, wdrożone od początku do końca), to właśnie taki typ projektów podejmuję. [Skontaktuj się ze mną](/pl/contact/), jeśli potrzebujesz pomocy w doprowadzeniu produktu od zera do produkcji, pełnym cyklem, na webie i mobile.

@@ -5,6 +5,7 @@ import PavelSf from '../../assets/images/pavel-sf.jpg';
 import ArticleCard from '../ArticleCard.astro';
 import Container from '../Container.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COUNCIL_URLS } from '../../consts';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import { getPublishedPosts } from '../../lib/blog';
@@ -12,7 +13,8 @@ import { getPublishedPosts } from '../../lib/blog';
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
-const posts = getPublishedPosts(await getCollection('blog'), locale).filter((post) => post.data.featured).slice(0, 3);
+// The six newest posts, featured or not: every recent article gets a link from the most-crawled page.
+const posts = getPublishedPosts(await getCollection('blog'), locale).slice(0, 6);
 const heroTitleClass: Record<Locale, string> = {
   en: 'text-[clamp(3rem,7vw,5.75rem)] leading-[1.05] tracking-[-0.02em]',
   ru: 'text-[clamp(2.8rem,6.4vw,5.25rem)] leading-[1.08] tracking-[-0.02em]',
@@ -58,11 +60,20 @@ const heroTitleClass: Record<Locale, string> = {
           </figure>
           <aside class="rounded-[1.35rem] bg-contrast p-5 text-white shadow-card sm:p-6">
             <div class="flex items-center justify-between gap-4">
-              <span class="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white/50">{t.home.signalLabel}</span>
-              <span class="flex items-center gap-2 text-xs font-bold"><span class="size-2 rounded-full bg-lime shadow-[0_0_0_5px_rgba(200,241,53,0.12)]"></span>{t.home.signalStatus}</span>
+              <span class="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white/50">{t.home.proofCard.eyebrow}</span>
+              <span class="flex items-center gap-2 text-xs font-bold"><span class="size-2 rounded-full bg-lime shadow-[0_0_0_5px_rgba(200,241,53,0.12)]"></span>{t.home.proofCard.status}</span>
             </div>
-            <h2 class="mt-5 text-[1.35rem] font-bold leading-tight tracking-[-0.015em]">{t.home.signalTitle}</h2>
-            <p class="mt-3 text-sm leading-6 text-white/60">{t.home.signalBody}</p>
+            <h2 class="mt-5 text-[1.35rem] font-bold leading-tight tracking-[-0.015em]">{t.home.proofCard.title}</h2>
+            <p class="mt-3 text-sm leading-6 text-white/60">{t.home.proofCard.body}</p>
+            <ul class="mt-5 flex flex-wrap gap-2">
+              {[
+                { href: COUNCIL_URLS.web, label: 'trycouncil.app' },
+                { href: COUNCIL_URLS.appStore, label: t.common.appStore },
+                { href: COUNCIL_URLS.googlePlay, label: t.common.googlePlay },
+              ].map((link) => (
+                <li><a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 text-xs font-bold text-white no-underline transition-colors hover:border-lime hover:text-lime">{link.label} <span aria-hidden="true">↗</span></a></li>
+              ))}
+            </ul>
           </aside>
         </div>
       </div>

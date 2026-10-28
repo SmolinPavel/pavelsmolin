@@ -1,9 +1,10 @@
 ---
-title: 'Search Console: 404 на /cdn-cgi/l/email-protection и 525 на www'
+title: 'Как исправить 404 на /cdn-cgi/l/email-protection в Search Console (обфускация email в Cloudflare)'
 description: 'Две ошибки в Search Console, которых мой код не создавал: обфускация email в Cloudflare порождает 404, а запись www всё ещё ведёт на парковку Namecheap.'
 language: 'ru'
 translationKey: 'cloudflare-search-console-errors'
 pubDate: 2026-09-25
+updatedDate: 2026-10-28
 author: 'Pavel Smolin'
 category: 'Руководство'
 tags: ['Cloudflare', 'SEO', 'Search Console', 'DNS', 'Astro']
@@ -12,6 +13,8 @@ heroImage: ../../../assets/blog/cloudflare-search-console-errors/hero.png
 heroImageAlt: 'Заголовок «Errors your build can’t see» рядом с карточкой в стиле Search Console «Why pages aren’t indexed»: зачёркнутый 404 на /cdn-cgi/l/email-protection, исправленный маркерами email_off, и зачёркнутый 525 на www.pavelsmolin.com, исправленный редиректом 301 по http.host; внизу — build clean, edge 2 errors, fixed 2 / 2'
 socialImageFit: cover
 ---
+
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
 Этот сайт статический. Его [собирает Astro](/ru/blog/perfect-seo-score/),
 отдаёт Cloudflare Pages, а CI проверяет каждый pull request. Сборка ни разу не
@@ -187,3 +190,5 @@ done
 порядке репозиторий, и ничего не говорит о слое перед ним. Если ваш сайт стоит
 за Cloudflare, а Search Console показывает ошибки, которых вы не находите в
 коде, — [напишите мне](/ru/contact/). Обычно это одна из этих двух.
+
+<AIConsultingCTA locale="ru" variant="product" />

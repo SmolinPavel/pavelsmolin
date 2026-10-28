@@ -1,0 +1,33 @@
+import type { APIRoute } from 'astro';
+import { getCollection } from 'astro:content';
+import { SITE_DESCRIPTION, SITE_NAME, SITE_URL } from '../consts';
+import { locales, type Locale } from '../i18n/config';
+import { useTranslations } from '../i18n/translations';
+import { getPostPath, getPublishedPosts } from '../lib/blog';
+
+// https://llmstxt.org — a plain-text map of the site for AI assistants and answer engines.
+const languageName: Record<Locale, string> = { en: 'English', ru: 'Russian', pl: 'Polish' };
+
+export const GET: APIRoute = async () => {
+  const posts = await getCollection('blog');
+  const t = useTranslations('en');
+  const pages = [
+    ['Services', '/services/', t.seo.servicesDescription],
+    ['About', '/about/', t.seo.aboutDescription],
+    ['Writing', '/blog/', t.seo.blogDescription],
+    ['Contact', '/contact/', t.seo.contactDescription],
+  ];
+  const sections = locales.map((locale) => {
+    const prefix = locale === 'en' ? '' : `/${locale}`;
+    const items = getPublishedPosts(posts, locale).map((post) => `- [${post.data.title}](${SITE_URL}${getPostPath(post)}): ${post.data.description}`);
+    return `## Articles (${languageName[locale]})\n\nFeed: ${SITE_URL}${prefix}/rss.xml\n\n${items.join('\n')}`;
+  });
+  const body = [
+    `# ${SITE_NAME}`,
+    `> ${SITE_DESCRIPTION}`,
+    `Pavel Smolin is a Staff-level product engineer and consultant who builds production AI systems end to end (multi-model orchestration, structured outputs, streaming, evaluation, latency and cost) and ships web and mobile products with TypeScript, Next.js, React Native and Supabase. He built and runs Council, a multi-model AI product on web, iOS and Android. The site is published in English, Russian and Polish; the English pages are canonical.`,
+    `## Pages\n\n${pages.map(([name, path, description]) => `- [${name}](${SITE_URL}${path}): ${description}`).join('\n')}`,
+    ...sections,
+  ].join('\n\n');
+  return new Response(`${body}\n`, { headers: { 'Content-Type': 'text/plain; charset=utf-8' } });
+};

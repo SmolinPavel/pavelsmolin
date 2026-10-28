@@ -15,11 +15,15 @@ socialImageFit: cover
 cardImagePosition: top
 ---
 
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
+
 Kiedy opisywałem, [jak zbudowany jest Council](/pl/blog/council-architecture/), skupiłem się na architekturze: jeden backend na Next.js + Supabase, aplikacja webowa, aplikacja Expo, dwóch dostawców płatności sprowadzonych do jednej tabeli subskrypcji. Nie opowiedziałem jednak, *jak* to powstawało dzień po dniu — a szczera odpowiedź brzmi: zaskakująco duża część pracy w ogóle nie działa się w edytorze. Działa się w dashboardach: edytorze SQL Supabase, stronie deploymentów Vercela, katalogu produktów RevenueCat.
 
 MCP (Model Context Protocol) to rzecz, która złożyła te dashboardy prosto do mojego terminala. To otwarty standard pozwalający usługom wystawiać swoje API asystentowi AI, a Claude Code obsługuje go natywnie. Gdy Supabase, Vercel i RevenueCat zostały podłączone, „sprawdź schemat", „zajrzyj do logów deployu" i „utwórz produkty na iOS" przestały być przełączaniem kart i stały się zdaniami. Ten wpis to setup wszystkich trzech, dokładnie taki, jakiego używa Council.
 
 ## Jak dodać serwer MCP Supabase do Claude Code
+
+Jest też [osobny, krótszy opis konfiguracji Supabase](/pl/blog/supabase-mcp-claude-code/) z aktualnymi ścieżkami logowania przez OAuth i token dostępu.
 
 Supabase udostępnia hostowany serwer MCP, więc nie ma czego instalować. Wpis ląduje w `.mcp.json` projektu (plik jest w repozytorium, więc każda sesja dostaje go automatycznie):
 
@@ -61,6 +65,8 @@ Produkcyjny deploy Council to skrypt w repozytorium (`npm run deploy:web`), ale 
 
 ## Jak dodać serwer MCP RevenueCat do Claude Code
 
+Jest też [osobny, krótszy opis konfiguracji RevenueCat](/pl/blog/revenuecat-mcp-claude-code/) z aktualnymi komendami pluginu.
+
 To zaskoczyło mnie najbardziej. RevenueCat ma zarówno hostowany serwer MCP, jak i oficjalny plugin do Claude Code (plugin to przyjemniejsza droga — zawiera skille do typowych zadań, jak integracja paywalla czy testy w sandboksie). Hostowany serwer uwierzytelnia się sekretnym kluczem API v2 ograniczonym do projektu:
 
 ```sh
@@ -97,3 +103,5 @@ Wszystko, co zmienia stan — SQL zapisujący, tworzenie produktów, deploye —
 Wypróbowałem wiele narzędzi AI do programowania i Claude Code jest tym, które przestało być odczuwalne jako narzędzie. Po części to zasługa modelu, ale w większym stopniu — właśnie tej historii integracji: przychodzi tam, gdzie mieszka twój stack. Serwery MCP powyżej, system uprawnień, który czyni je bezpiecznymi, skille pakujące procesy w komendy, pluginy od samych vendorów — to wszystko składa się jak dobra infrastruktura, nie jak demo. Council to produkt z dwóch aplikacji, z prawdziwym backendem, prawdziwymi płatnościami i prawdziwymi wydaniami w sklepach, zbudowany w pojedynkę — i nie sądzę, żeby „w pojedynkę" było prawdą bez niego. To najbliższa rzecz, jaką miałem, do kolegi z zespołu, który przeczytał wszystkie dashboardy, pamięta każdy schemat i nigdy nie męczy go pytanie „czekaj, czemu tej zmiennej środowiskowej brakuje?".
 
 Podłącz go do swoich odpowiedników Supabase/Vercel/RevenueCat i daj mu prawdziwe zadanie, nie zabawkowe. Właśnie wtedy wszystko zaskakuje. A jeśli budujesz coś w rodzaju Council — aplikacja webowa, aplikacja mobilna, jeden backend, prawdziwe subskrypcje — [odezwij się](/pl/contact/): dowożenie takich produktów od zera do produkcji to to, czym się zajmuję.
+
+<AIConsultingCTA locale="pl" />

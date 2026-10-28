@@ -15,6 +15,7 @@ socialImageFit: contain
 
 import { Image } from 'astro:assets';
 import LighthouseScore from '../../../assets/blog/seo-scores/lighthouse-100.png';
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
 Getting a Lighthouse report to show four green 100s on a real page, not a stripped-down demo, took a specific, short list of fixes rather than a vague "optimize everything" effort. Here is exactly what moved the needle on this site.
 
@@ -61,7 +62,7 @@ Analytics scripts are the classic case: they do not need to run before a visitor
 
 ## Watch for platform surprises
 
-The most surprising find was not in the code at all. Cloudflare Pages has a "Managed robots.txt" toggle, under AI Crawl Control, that silently layers `Disallow` rules for GPTBot, ClaudeBot, Google-Extended, and a handful of other AI crawlers on top of whatever `robots.txt` the site actually serves. It does not touch regular search indexing (Googlebot and Bingbot are unaffected), but it does mean AI-powered answer engines cannot see the content at all unless that toggle is turned off deliberately. Worth checking regardless of which platform something is deployed on: the file a browser sees is not always the file in the repo.
+The most surprising find was not in the code at all. Cloudflare Pages has a "Managed robots.txt" toggle, under AI Crawl Control, that silently layers `Disallow` rules for GPTBot, ClaudeBot, Google-Extended, and a handful of other AI crawlers on top of whatever `robots.txt` the site actually serves. It does not touch regular search indexing (Googlebot and Bingbot are unaffected), but it does mean AI-powered answer engines cannot see the content at all unless that toggle is turned off deliberately. Worth checking regardless of which platform something is deployed on: the file a browser sees is not always the file in the repo. Cloudflare can also create Search Console errors on its own; [two of them, and the fixes, are in a separate post](/blog/cloudflare-search-console-errors/).
 
 ## The result
 
@@ -73,3 +74,5 @@ The most surprising find was not in the code at all. Cloudflare Pages has a "Man
 Every one of these fixes traces back to something concrete: a real file, a real byte count, a real setting in a real dashboard. None of it required more than a few lines changed at a time. That is the actual takeaway: perfect scores are not a mystery, they are a short, specific checklist, applied in order of actual impact.
 
 If you are setting up something similar and want a second pair of eyes on it, [get in touch](/contact/).
+
+<AIConsultingCTA variant="product" />
