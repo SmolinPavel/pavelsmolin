@@ -113,8 +113,8 @@ podłączony: `/mcp` pokaże dlaczego.
 
 W Council najbardziej opłaciła się grupa Debugging. `get_advisors` wskazuje
 tabele bez polityk row-level security, a przez `query_logs` znalazłem
-przyczynę webhooka RevenueCat, który padał na produkcji: błąd siedział w
-logu Postgresa, nie w logu aplikacji. Drugi zysk to kontrola dryfu schematu.
+przyczynę awarii webhooka RevenueCat na produkcji: błąd siedział w logu
+Postgresa, nie w logu aplikacji. Drugi zysk to kontrola dryfu schematu.
 Pytanie, czy wdrożony schemat nadal zgadza się z plikami migracji, wyłapuje
 pomyłki, które wcześniej znajdowałem dopiero wtedy, gdy już coś
 podejrzewałem.
