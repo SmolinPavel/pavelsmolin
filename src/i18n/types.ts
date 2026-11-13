@@ -57,6 +57,8 @@ export interface Dictionary {
     title: string;
     titleAccent: string;
     intro: string;
+    /** Hero badge: current availability for full-time roles; links to the contact page. */
+    availability: string;
     primaryCta: string;
     secondaryCta: string;
     /** Social-proof card beside the hero portrait: Council, live on web and both stores. */
