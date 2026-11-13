@@ -25,7 +25,7 @@ export const GET: APIRoute = async () => {
   const body = [
     `# ${SITE_NAME}`,
     `> ${SITE_DESCRIPTION}`,
-    `Pavel Smolin is a Staff-level product engineer and consultant who builds production AI systems end to end (multi-model orchestration, structured outputs, streaming, evaluation, latency and cost) and ships web and mobile products with TypeScript, Next.js, React Native and Supabase. He built and runs Council, a multi-model AI product on web, iOS and Android. The site is published in English, Russian and Polish; the English pages are canonical.`,
+    `Pavel Smolin is a Staff-level product engineer and consultant who builds production AI systems end to end (multi-model orchestration, structured outputs, streaming, evaluation, latency and cost) and ships web and mobile products with TypeScript, Next.js, React Native and Supabase. He built and runs Council, a multi-model AI product on web, iOS and Android. He is available now for full-time Staff-level product and AI engineering roles, and for a limited number of remote consulting engagements. The site is published in English, Russian and Polish; the English pages are canonical.`,
     `## Pages\n\n${pages.map(([name, path, description]) => `- [${name}](${SITE_URL}${path}): ${description}`).join('\n')}`,
     ...sections,
   ].join('\n\n');

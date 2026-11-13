@@ -28,6 +28,9 @@ const heroTitleClass: Record<Locale, string> = {
     <Container class="relative">
       <div class="grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-start">
         <div class="min-w-0">
+          <a href={getLocalizedPath(locale, '/contact/')} class="mb-6 flex w-fit items-center gap-2.5 rounded-full border border-line bg-card px-3.5 py-2 text-sm font-bold leading-5 no-underline transition-colors hover:border-ink">
+            <span class="size-2 shrink-0 rounded-full bg-lime shadow-[0_0_0_4px_rgba(200,241,53,0.25)]" aria-hidden="true"></span>{t.home.availability}
+          </a>
           <p class="eyebrow">{t.home.eyebrow}</p>
           <h1 class:list={['display-title mt-7 max-w-5xl font-bold', heroTitleClass[locale]]}>
             {t.home.title} <span class="relative inline-block"><span class="relative z-10">{t.home.titleAccent}</span><span class="absolute bottom-[0.05em] left-0 -z-0 h-[0.19em] w-full -rotate-1 bg-lime" aria-hidden="true"></span></span>
