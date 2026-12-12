@@ -5,16 +5,18 @@ import PavelSf from '../../assets/images/pavel-sf.jpg';
 import ArticleCard from '../ArticleCard.astro';
 import Container from '../Container.astro';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { COUNCIL_URLS } from '../../consts';
+import { COUNCIL_URLS, SITE_LINKEDIN_URL } from '../../consts';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
-import { getPublishedPosts } from '../../lib/blog';
+import { formatPostDate, getPostPath, getPublishedPosts } from '../../lib/blog';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 // The six newest posts, featured or not: every recent article gets a link from the most-crawled page.
 const posts = getPublishedPosts(await getCollection('blog'), locale).slice(0, 6);
+// Three cards with covers, the rest as a compact list: all six stay linked without ~4,000 px of phone scroll.
+const [cardPosts, listPosts] = [posts.slice(0, 3), posts.slice(3)];
 const heroTitleClass: Record<Locale, string> = {
   en: 'text-[clamp(3rem,7vw,5.75rem)] leading-[1.05] tracking-[-0.02em]',
   ru: 'text-[clamp(2.8rem,6.4vw,5.25rem)] leading-[1.08] tracking-[-0.02em]',
@@ -23,27 +25,30 @@ const heroTitleClass: Record<Locale, string> = {
 ---
 
 <BaseLayout locale={locale} title={t.seo.homeTitle} description={t.seo.homeDescription} canonicalPath={getLocalizedPath(locale)}>
-  <section class="relative overflow-hidden border-b border-line pt-6 sm:pt-8 lg:pt-10">
-    <div class="pointer-events-none absolute -right-28 top-16 size-[32rem] rounded-full bg-lime-soft blur-3xl"></div>
+  <section class="relative overflow-hidden border-b border-line pb-16 pt-6 sm:pb-24 sm:pt-8 lg:pt-10">
+    <div class="pointer-events-none absolute -right-28 top-16 hidden size-[32rem] rounded-full bg-lime-soft blur-3xl lg:block"></div>
     <Container class="relative">
       <div class="grid gap-14 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,0.65fr)] lg:items-start">
         <div class="min-w-0">
           <a href={getLocalizedPath(locale, '/contact/')} class="mb-6 flex w-fit items-center gap-2.5 rounded-full border border-line bg-card px-3.5 py-2 text-sm font-bold leading-5 no-underline transition-colors hover:border-ink">
             <span class="size-2 shrink-0 rounded-full bg-lime shadow-[0_0_0_4px_rgba(200,241,53,0.25)]" aria-hidden="true"></span>{t.home.availability}
           </a>
-          <p class="eyebrow">{t.home.eyebrow}</p>
-          <h1 class:list={['display-title mt-7 max-w-5xl font-bold', heroTitleClass[locale]]}>
+          <h1 class:list={['display-title mt-2 max-w-5xl font-bold', heroTitleClass[locale]]}>
             {t.home.title} <span class="relative inline-block"><span class="relative z-10">{t.home.titleAccent}</span><span class="absolute bottom-[0.05em] left-0 -z-0 h-[0.19em] w-full -rotate-1 bg-lime" aria-hidden="true"></span></span>
           </h1>
-          <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl sm:leading-9">{t.home.intro}</p>
+          <p class="mt-8 max-w-[62ch] text-lg leading-8 text-muted sm:text-xl sm:leading-9">{t.home.intro}</p>
           <div class="mt-9 flex flex-col gap-3 sm:flex-row">
-            <a href={getLocalizedPath(locale, '/contact/')} class="button">{t.home.primaryCta}<span aria-hidden="true">↗</span></a>
+            <a href={getLocalizedPath(locale, '/contact/')} class="button">{t.home.primaryCta}<span aria-hidden="true">→</span></a>
             <a href="#work" class="button button-secondary">{t.home.secondaryCta}<span aria-hidden="true">↓</span></a>
           </div>
+          <a href={SITE_LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="mt-5 inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">{t.home.linkedinCta} <span aria-hidden="true">↗</span><span class="sr-only">{t.common.opensInNewTab}</span></a>
+          <ul class="mt-12 grid border border-line sm:grid-cols-3 lg:mt-16">
+            {t.home.stats.map((stat) => <li class="border-b border-line p-6 last:border-b-0 sm:border-b-0 sm:border-r last:sm:border-r-0"><strong class="block text-3xl tracking-[-0.02em]">{stat.value}</strong><span class="mt-1 block text-sm text-muted">{stat.label}</span></li>)}
+          </ul>
         </div>
 
         <div class="flex min-w-0 flex-col gap-4">
-          <figure class="relative min-h-[32rem] overflow-hidden rounded-[1.75rem] bg-contrast shadow-soft sm:min-h-[36rem] lg:min-h-[34rem]">
+          <figure class="relative min-h-[22rem] overflow-hidden rounded-[1.75rem] bg-contrast shadow-soft sm:min-h-[36rem] lg:min-h-[34rem]">
             <Image
               src={PavelSf}
               alt={t.home.portraitAlt}
@@ -57,14 +62,14 @@ const heroTitleClass: Record<Locale, string> = {
               class="absolute inset-0 h-full w-full object-cover object-center"
             />
             <div class="absolute inset-0 bg-gradient-to-t from-contrast/20 via-transparent to-contrast/10" aria-hidden="true"></div>
-            <figcaption class="absolute left-5 top-5 rounded-full border border-white/25 bg-contrast/35 px-3 py-2 text-[0.68rem] font-bold uppercase tracking-[0.12em] text-white backdrop-blur-md sm:left-6 sm:top-6">
+            <figcaption class="absolute left-5 top-5 rounded-full border border-white/25 bg-contrast/35 px-3 py-2 text-xs font-bold uppercase tracking-[0.1em] text-white backdrop-blur-md sm:left-6 sm:top-6">
               {t.home.portraitLocation}
             </figcaption>
           </figure>
           <aside class="rounded-[1.35rem] bg-contrast p-5 text-white shadow-card sm:p-6">
             <div class="flex items-center justify-between gap-4">
-              <span class="text-[0.68rem] font-bold uppercase tracking-[0.14em] text-white/50">{t.home.proofCard.eyebrow}</span>
-              <span class="flex items-center gap-2 text-xs font-bold"><span class="size-2 rounded-full bg-lime shadow-[0_0_0_5px_rgba(200,241,53,0.12)]"></span>{t.home.proofCard.status}</span>
+              <span class="text-xs font-bold uppercase tracking-[0.12em] text-white/65">{t.home.proofCard.eyebrow}</span>
+              <span class="flex items-center gap-2 text-xs font-bold"><span class="size-2 rounded-full bg-lime shadow-[0_0_0_5px_rgba(200,241,53,0.12)]" aria-hidden="true"></span>{t.home.proofCard.status}</span>
             </div>
             <h2 class="mt-5 text-[1.35rem] font-bold leading-tight tracking-[-0.015em]">{t.home.proofCard.title}</h2>
             <p class="mt-3 text-sm leading-6 text-white/60">{t.home.proofCard.body}</p>
@@ -74,42 +79,21 @@ const heroTitleClass: Record<Locale, string> = {
                 { href: COUNCIL_URLS.appStore, label: t.common.appStore },
                 { href: COUNCIL_URLS.googlePlay, label: t.common.googlePlay },
               ].map((link) => (
-                <li><a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-9 items-center gap-1.5 rounded-full border border-white/20 px-3 text-xs font-bold text-white no-underline transition-colors hover:border-lime hover:text-lime">{link.label} <span aria-hidden="true">↗</span></a></li>
+                <li><a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-white/20 px-3.5 text-xs font-bold text-white no-underline transition-colors hover:border-lime hover:text-lime">{link.label} <span aria-hidden="true">↗</span><span class="sr-only">{t.common.opensInNewTab}</span></a></li>
               ))}
             </ul>
           </aside>
         </div>
       </div>
 
-      <div class="mt-16 grid border-x border-t border-line sm:mt-24 sm:grid-cols-3">
-        {t.home.stats.map((stat) => <div class="border-b border-line p-6 sm:border-b-0 sm:border-r sm:p-8 last:sm:border-r-0"><strong class="block text-3xl tracking-[-0.02em]">{stat.value}</strong><span class="mt-1 block text-sm text-muted">{stat.label}</span></div>)}
-      </div>
-    </Container>
-  </section>
-
-  <section class="py-24 sm:py-32">
-    <Container>
-      <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
-        <div><p class="eyebrow">{t.home.capabilitiesEyebrow}</p><p class="mt-6 max-w-md text-lg leading-8 text-muted">{t.home.capabilitiesIntro}</p></div>
-        <h2 class="section-title">{t.home.capabilitiesTitle}</h2>
-      </div>
-      <div class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-3">
-        {t.home.capabilities.map((capability, index) => (
-          <article class="bg-card p-7 sm:p-10">
-            <span class="text-xs font-bold tracking-[0.15em] text-muted">0{index + 1}</span>
-            <h3 class="mt-10 text-2xl font-bold tracking-[-0.02em] sm:mt-14 sm:text-3xl">{capability.title}</h3>
-            <p class="mt-4 leading-7 text-muted">{capability.description}</p>
-          </article>
-        ))}
-      </div>
     </Container>
   </section>
 
   <section id="work" class="scroll-mt-24 border-y border-line bg-surface py-24 sm:py-32">
     <Container>
-      <div class="grid gap-8 lg:grid-cols-[0.75fr_1.25fr] lg:items-end">
-        <div><p class="eyebrow">{t.home.caseStudiesEyebrow}</p><p class="mt-6 max-w-md text-lg leading-8 text-muted">{t.home.caseStudiesIntro}</p></div>
+      <div class="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-8">
         <h2 class="section-title">{t.home.caseStudiesTitle}</h2>
+        <p class="max-w-md text-lg leading-8 text-muted">{t.home.caseStudiesIntro}</p>
       </div>
       <div class="mt-14 grid gap-5 lg:grid-cols-2">
         {t.home.caseStudies.map((study, index) => {
@@ -131,8 +115,8 @@ const heroTitleClass: Record<Locale, string> = {
                 {fields.map(([label, value]) => <div><dt class="text-xs font-bold uppercase tracking-[0.12em] text-muted">{label}</dt><dd class="mt-2 leading-7">{value}</dd></div>)}
               </dl>
               <div class="mt-auto flex flex-wrap items-center gap-x-6 gap-y-3 pt-9">
-                <a href={getLocalizedPath(locale, study.path)} class="button button-secondary">{t.home.caseStudyLabels.readMore}<span aria-hidden="true">↗</span></a>
-                {study.links?.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer" class="text-sm font-bold">{link.label} <span aria-hidden="true">↗</span></a>)}
+                <a href={getLocalizedPath(locale, study.path)} class="button button-secondary">{t.home.caseStudyLabels.readMore}<span aria-hidden="true">→</span></a>
+                {study.links?.map((link) => <a href={link.href} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 text-sm font-bold">{link.label} <span aria-hidden="true">↗</span><span class="sr-only">{t.common.opensInNewTab}</span></a>)}
               </div>
             </article>
           );
@@ -143,15 +127,44 @@ const heroTitleClass: Record<Locale, string> = {
 
   <section class="py-24 sm:py-32">
     <Container>
-      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><div><p class="eyebrow">{t.home.featuredEyebrow}</p><h2 class="section-title mt-6">{t.home.featuredTitle}</h2></div><a href={getLocalizedPath(locale, '/blog/')} class="button button-secondary shrink-0">{t.common.viewAllArticles} <span aria-hidden="true">↗</span></a></div>
-      <div class="mt-14 grid gap-5 lg:grid-cols-3">{posts.map((post, index) => <ArticleCard {post} {locale} featured={index === 0} showImage />)}</div>
+      <div class="grid gap-6 lg:grid-cols-[1.25fr_0.75fr] lg:items-end lg:gap-8">
+        <h2 class="section-title">{t.home.capabilitiesTitle}</h2>
+        <p class="max-w-md text-lg leading-8 text-muted">{t.home.capabilitiesIntro}</p>
+      </div>
+      <div class="mt-14 grid gap-px overflow-hidden rounded-[1.75rem] border border-line bg-line md:grid-cols-3">
+        {t.home.capabilities.map((capability) => (
+          <article class="bg-card p-7 sm:p-10">
+            <h3 class="text-2xl font-bold tracking-[-0.02em] sm:text-3xl">{capability.title}</h3>
+            <p class="mt-4 leading-7 text-muted">{capability.description}</p>
+          </article>
+        ))}
+      </div>
+    </Container>
+  </section>
+
+  <section class="py-24 sm:py-32">
+    <Container>
+      <div class="flex flex-col gap-6 sm:flex-row sm:items-end sm:justify-between"><h2 class="section-title">{t.home.featuredTitle}</h2><a href={getLocalizedPath(locale, '/blog/')} class="button button-secondary shrink-0">{t.common.viewAllArticles} <span aria-hidden="true">→</span></a></div>
+      <div class="mt-14 grid gap-5 lg:grid-cols-3">{cardPosts.map((post) => <ArticleCard {post} {locale} showImage />)}</div>
+      {listPosts.length > 0 && (
+        <ul class="mt-10 border-t border-line">
+          {listPosts.map((post) => (
+            <li class="border-b border-line">
+              <a href={getPostPath(post)} class="group flex flex-col gap-1 py-5 no-underline sm:flex-row sm:items-baseline sm:justify-between sm:gap-8">
+                <span class="text-lg font-bold leading-snug tracking-[-0.01em] group-hover:underline">{post.data.title}</span>
+                <time datetime={post.data.pubDate.toISOString()} class="shrink-0 text-sm text-muted">{formatPostDate(post.data.pubDate, locale)}</time>
+              </a>
+            </li>
+          ))}
+        </ul>
+      )}
     </Container>
   </section>
 
   <section id="experience" class="border-t border-line py-24 sm:py-32 scroll-mt-24">
     <Container>
       <div class="grid gap-16 lg:grid-cols-[0.8fr_1.2fr]">
-        <div><p class="eyebrow">{t.home.experienceEyebrow}</p><h2 class="section-title mt-6">{t.home.experienceTitle}</h2><p class="mt-7 max-w-xl text-lg leading-8 text-muted">{t.home.experienceBody}</p></div>
+        <div><h2 class="section-title">{t.home.experienceTitle}</h2><p class="mt-7 max-w-xl text-lg leading-8 text-muted">{t.home.experienceBody}</p></div>
         <ol class="border-t border-line">{t.home.experienceItems.map((item) => <li class="grid gap-4 border-b border-line py-8 sm:grid-cols-[7rem_1fr] sm:py-10"><span class="text-xs font-bold uppercase tracking-[0.12em] text-muted">{item.period}</span><div><h3 class="text-2xl font-bold tracking-[-0.015em]">{item.role}</h3><p class="mt-3 leading-7 text-muted">{item.description}</p></div></li>)}</ol>
       </div>
     </Container>
@@ -160,7 +173,7 @@ const heroTitleClass: Record<Locale, string> = {
   <section class="border-t border-line py-16 sm:py-20">
     <Container>
       <div class="grid gap-10 lg:grid-cols-[0.8fr_1.2fr]">
-        <div><p class="eyebrow">{t.home.technologiesEyebrow}</p><h2 class="mt-5 text-2xl font-bold tracking-[-0.015em]">{t.home.technologiesTitle}</h2><p class="mt-3 max-w-md leading-7 text-muted">{t.home.technologiesIntro}</p></div>
+        <div><h2 class="text-2xl font-bold tracking-[-0.015em]">{t.home.technologiesTitle}</h2><p class="mt-3 max-w-md leading-7 text-muted">{t.home.technologiesIntro}</p></div>
         <dl class="grid grid-cols-2 gap-x-8 gap-y-7 sm:grid-cols-3 xl:grid-cols-5">
           {t.home.technologyGroups.map((group) => <div><dt class="text-xs font-bold uppercase tracking-[0.12em] text-violet">{group.label}</dt><dd class="mt-3"><ul class="space-y-1.5 text-sm text-muted">{group.items.map((item) => <li>{item}</li>)}</ul></dd></div>)}
         </dl>
@@ -169,9 +182,15 @@ const heroTitleClass: Record<Locale, string> = {
   </section>
 
   <section class="bg-lime py-20 text-contrast sm:py-28">
-    <Container class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
-      <div><h2 class="max-w-4xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[1.05] tracking-[-0.02em]">{t.home.ctaTitle}</h2><p class="mt-6 max-w-2xl text-lg leading-8 text-contrast/65">{t.home.ctaBody}</p></div>
-      <a href={getLocalizedPath(locale, '/contact/')} class="button shrink-0">{t.common.startConversation}<span aria-hidden="true">↗</span></a>
+    <Container>
+      <div class="grid gap-10 lg:grid-cols-[1fr_auto] lg:items-end">
+        <div><h2 class="max-w-4xl text-[clamp(2.5rem,5.5vw,4.75rem)] font-bold leading-[1.05] tracking-[-0.02em]">{t.home.ctaTitle}</h2><p class="mt-6 max-w-2xl text-lg leading-8 text-contrast/75">{t.home.ctaBody}</p></div>
+        <div class="flex shrink-0 flex-col items-start gap-4">
+          <a href={getLocalizedPath(locale, '/contact/')} class="button button-on-lime">{t.common.getInTouch}<span aria-hidden="true">→</span></a>
+          <a href={SITE_LINKEDIN_URL} target="_blank" rel="noopener noreferrer" class="inline-flex min-h-11 items-center gap-1.5 px-1 text-sm font-bold">{t.home.linkedinCta} <span aria-hidden="true">↗</span><span class="sr-only">{t.common.opensInNewTab}</span></a>
+        </div>
+      </div>
+      <p class="mt-12 border-t border-contrast/20 pt-6 text-base leading-7">{t.home.ctaConsultingLead} <a href={getLocalizedPath(locale, '/services/')} class="font-bold">{t.common.viewServices} <span aria-hidden="true">→</span></a></p>
     </Container>
   </section>
 </BaseLayout>

@@ -41,7 +41,7 @@ const isActive = (path: string) => {
     <div class="hidden items-center gap-4 sm:flex">
       <LanguageSwitcher {locale} {alternates} />
       <ThemeToggle {locale} />
-      <a class="button min-h-10 px-4 text-sm" href={getLocalizedPath(locale, '/contact/')}>{t.common.startConversation}<span aria-hidden="true">↗</span></a>
+      <a class="button min-h-10 px-4 text-sm" href={getLocalizedPath(locale, '/contact/')}>{t.common.getInTouch}<span aria-hidden="true">→</span></a>
     </div>
 
     <details class="group relative sm:hidden">

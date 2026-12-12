@@ -83,6 +83,8 @@
   img, svg { display: block; }
   ::selection { background: var(--color-lime); color: var(--theme-selection-text); }
   :focus-visible { outline: 3px solid var(--color-violet); outline-offset: 3px; }
+  h1, h2, h3 { text-wrap: balance; }
+  p, li, dd { text-wrap: pretty; }
 }
 
 @layer components {
@@ -202,6 +204,8 @@
     transition: transform 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
   }
   .button:hover { transform: translateY(-2px); box-shadow: var(--theme-button-shadow); }
+  /* On the lime band the themed button is near-white in dark mode and dissolves; keep it dark in both themes. */
+  .button-on-lime { border-color: var(--color-contrast); background: var(--color-contrast); color: #ffffff; }
   .button-secondary { border-color: var(--color-line); background: transparent; color: var(--color-ink); }
   .button-secondary:hover { background: var(--color-surface); }
   .section-title {

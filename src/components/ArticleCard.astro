@@ -39,7 +39,7 @@ const t = useTranslations(locale);
     <p class="mt-4 line-clamp-3 text-[0.98rem] leading-7 text-muted">{post.data.description}</p>
     <div class="mt-auto flex items-end justify-between gap-4 pt-10">
       <time datetime={post.data.pubDate.toISOString()} class="text-sm text-muted">{formatPostDate(post.data.pubDate, locale)}</time>
-      <span class="grid size-11 place-items-center rounded-full bg-surface text-lg transition group-hover:bg-contrast group-hover:text-white" aria-hidden="true">↗</span>
+      <span class="grid size-11 place-items-center rounded-full bg-surface text-lg transition group-hover:bg-contrast group-hover:text-white" aria-hidden="true">→</span>
     </div>
   </div>
 </article>

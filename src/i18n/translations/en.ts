@@ -5,7 +5,7 @@ export const en: Dictionary = {
   nav: { home: 'Home', work: 'Work', services: 'Services', about: 'About', blog: 'Writing', contact: 'Contact', menu: 'Menu', language: 'Language' },
   common: {
     readMore: 'Read article', viewAllArticles: 'View all articles', minutesRead: 'min read', published: 'Published', updated: 'Updated', backToBlog: 'Back to writing', relatedPosts: 'Related articles', startConversation: 'Discuss a project', emailMe: 'Email me', rights: 'All rights reserved.', switchToDark: 'Switch to dark mode', switchToLight: 'Switch to light mode',
-    appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Open the web app', viewServices: 'See consulting services',
+    appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Open the web app', viewServices: 'See consulting services', getInTouch: 'Get in touch', opensInNewTab: '(opens in a new tab)',
   },
   seo: {
     homeTitle: 'Pavel Smolin — Staff Product Engineer | AI Systems',
@@ -22,22 +22,22 @@ export const en: Dictionary = {
     notFoundDescription: 'The requested page could not be found.',
   },
   home: {
-    eyebrow: 'Staff Product Engineer · AI Systems',
+    role: 'Staff Product Engineer · AI Systems',
     title: 'Building production',
     titleAccent: 'AI systems.',
-    intro: 'I’m a Staff-level product engineer with 10+ years of experience building and shipping production software across AI, fintech, web, mobile, and Web3. I work across architecture, TypeScript and Node.js backends, React and Next.js, React Native, LLM systems, integrations, and production reliability.',
+    intro: 'I’m Pavel Smolin, a Staff-level product engineer with 10+ years of shipping production software across AI, fintech, web, mobile, and Web3. I built and run Council, a multi-model AI product live on web, iOS and Android, solo: architecture, backend, both clients, and release.',
     availability: 'Available now for full-time Staff-level roles',
     primaryCta: 'Work with me', secondaryCta: 'View my work',
     proofCard: { eyebrow: 'Shipped and live', status: 'Live', title: 'Council: one AI product on web, iOS and Android', body: 'Three models answer the same question and their answers are reconciled into one recommendation. Built and shipped solo, with one backend behind both clients.' },
     portraitAlt: 'Pavel Smolin overlooking the Golden Gate Bridge in San Francisco', portraitLocation: 'San Francisco · 2026',
-    stats: [{ value: '10+', label: 'years shipping production software' }, { value: 'Web + mobile', label: 'Council, an AI product built and shipped solo' }, { value: '82%', label: 'of AI runs no longer wait on a planner call' }],
-    capabilitiesEyebrow: 'What I do', capabilitiesTitle: 'Complex products, from idea to production.', capabilitiesIntro: 'The problems I’m most useful on sit where product decisions, architecture, and hands-on delivery meet.',
+    stats: [{ value: '10+', label: 'years shipping production software' }, { value: '3', label: 'platforms Council ships on, built solo' }, { value: '4 × 100', label: 'Lighthouse scores for this site on mobile' }],
+    capabilitiesTitle: 'Complex products, from idea to production.', capabilitiesIntro: 'The problems I’m most useful on sit where product decisions, architecture, and hands-on delivery meet.',
     capabilities: [
       { title: 'AI Systems', description: 'Design and ship production LLM systems: multi-model orchestration, structured outputs, streaming, evaluation, reliability, cost optimization, and agentic workflows.' },
       { title: 'Product Engineering', description: 'Take products from idea to production across web and mobile, combining product judgment with hands-on engineering.' },
       { title: 'Architecture & Platforms', description: 'Design maintainable TypeScript systems, APIs, integrations, infrastructure, and developer workflows that can evolve as the product grows.' },
     ],
-    caseStudiesEyebrow: 'Case studies', caseStudiesTitle: 'Evidence, not a portfolio.', caseStudiesIntro: 'Systems I owned end to end: the problem, the decisions, and what changed.',
+    caseStudiesTitle: 'Evidence, not a portfolio.', caseStudiesIntro: 'Systems I owned end to end: the problem, the decisions, and what changed.',
     caseStudyLabels: { problem: 'Problem', owned: 'What I owned', architecture: 'Architecture', outcome: 'Outcome', readMore: 'Read the case study' },
     caseStudies: [
       {
@@ -53,7 +53,7 @@ export const en: Dictionary = {
       },
       {
         label: 'AI reliability · Latency',
-        title: 'A 300 ms gate in front of a 15-second AI pipeline',
+        title: 'A 300 ms gate in front of a 15‑second AI pipeline',
         problem: 'Every run waited about a second for a research planner that answered “no” 82% of the time, and inputs that weren’t questions still paid for four model calls.',
         owned: 'The diagnosis from production data, the gate design, an evaluation set with a pass bar, and the rollout.',
         architecture: 'A typed judgment call returns probabilities, not text, and code applies the thresholds. Every failure path fails open, so the gate can never break the pipeline behind it.',
@@ -72,8 +72,8 @@ export const en: Dictionary = {
         path: '/blog/perfect-seo-score/',
       },
     ],
-    featuredEyebrow: 'Writing', featuredTitle: 'Notes from production systems.',
-    technologiesEyebrow: 'Toolkit', technologiesTitle: 'Tools that support the work.', technologiesIntro: 'Chosen for the product, team, and stage, not the other way around.',
+    featuredTitle: 'Notes from production systems.',
+    technologiesTitle: 'Tools that support the work.', technologiesIntro: 'Chosen for the product, team, and stage, not the other way around.',
     technologyGroups: [
       { label: 'AI', items: ['OpenAI', 'Anthropic', 'Gemini', 'LLM orchestration', 'Structured outputs', 'Evaluation'] },
       { label: 'Product', items: ['TypeScript', 'React', 'Next.js', 'React Native', 'Expo'] },
@@ -81,13 +81,13 @@ export const en: Dictionary = {
       { label: 'Infrastructure', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
       { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Wallet integrations'] },
     ],
-    experienceEyebrow: 'Experience', experienceTitle: 'Built in the messy middle between strategy and shipping.', experienceBody: 'Ten years across early-stage products, scaling platforms, and technically demanding domains: AI, fintech, and Web3.',
+    experienceTitle: 'Built in the messy middle between strategy and shipping.', experienceBody: 'Ten years across early-stage products, scaling platforms, and technically demanding domains: AI, fintech, and Web3.',
     experienceItems: [
       { period: 'Now', role: 'Staff-level product engineer & consultant', description: 'Building and operating production AI systems end to end, and helping teams with LLM architecture, reliability, latency, and cost.' },
       { period: 'Recent', role: 'Technical leadership', description: 'Architecture and delivery across TypeScript platforms, fintech, and Web3 products, as the engineer who owns the hard parts.' },
       { period: 'Foundation', role: 'Senior software engineer', description: 'Web and mobile products built end to end: interfaces, APIs, data models, and infrastructure.' },
     ],
-    ctaTitle: 'Have a difficult product or engineering problem?', ctaBody: 'I work with teams building AI products, developer platforms, fintech, and other technically demanding software.',
+    ctaTitle: 'Hiring for a Staff role?', ctaBody: 'I’m available now for full-time Staff-level product and AI engineering roles. Send me the role, or see my full history on LinkedIn.', linkedinCta: 'LinkedIn profile', ctaConsultingLead: 'Need help with an AI system instead?',
   },
   services: {
     eyebrow: 'Services', title: 'Senior engineering for AI products that have to hold up in production.', intro: 'Three focused ways to work together, for teams that need Staff-level judgment and someone who will also write the critical code.',
