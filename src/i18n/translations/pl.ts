@@ -70,8 +70,15 @@ export const pl: Dictionary = {
       { label: 'Infrastruktura', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
       { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Integracje portfeli'] },
     ],
-    experienceTitle: 'Od strategii do działającego produktu.', experienceBody: 'Dziesięć lat przy produktach early-stage, skalowanych platformach i wymagających domenach technicznych: AI, fintech i Web3.',
-    experienceItems: [{ period: 'Teraz', role: 'Product engineer na poziomie Staff i konsultant', description: 'Buduję i utrzymuję produkcyjne systemy AI od początku do końca oraz pomagam zespołom z architekturą LLM, niezawodnością, opóźnieniami i kosztami.' }, { period: 'Ostatnio', role: 'Przywództwo techniczne', description: 'Architektura i realizacja platform TypeScript, produktów fintech i Web3 — jako inżynier, który bierze na siebie najtrudniejsze części.' }, { period: 'Fundament', role: 'Starszy inżynier oprogramowania', description: 'Produkty webowe i mobilne end-to-end: interfejsy, API, modele danych i infrastruktura.' }],
+    experienceTitle: 'Od strategii do działającego produktu.', experienceBody: 'Ponad 10 lat w AI, fintechu, e‑commerce i platformach dla deweloperów; prowadziłem zespoły liczące do 18 inżynierów. Stanowiska podaję tak, jak w umowach.', experienceCv: 'Pobierz CV (PDF, po angielsku)',
+    experienceItems: [
+      { period: '2025–2026', company: 'Templar Protocol', role: 'Senior Software Engineer', note: 'Kontrakt', description: 'Odpowiadałem za architekturę frontendu i realizację platformy pożyczkowej od początku do końca: Next.js (App Router, RSC), React, TypeScript.' },
+      { period: '2024–2025', company: 'Pagoda (NEAR Protocol)', role: 'Senior Software Engineer', note: 'Kontrakt', description: 'Współtworzyłem architekturę frontendu silnika webowego i wzorce integracji dla deweloperów, współpracując z zewnętrznymi zespołami.' },
+      { period: '2021–2024', company: 'Hybrid Bridge Holdings', role: 'Frontend Team Lead', description: 'Zbudowałem zespół frontendowy od zera i wdrożyłem na produkcję platformę tradingową na web i urządzenia mobilne. Przygotowałem dema, dzięki którym firma podpisała kontrakt z jednym z największych banków w kraju.' },
+      { period: '2021', company: 'Oxagile (klient Amplifyd)', role: 'Development Lead', description: 'Prowadziłem migrację platformy e‑commerce z SPA na SSR w Next.js, żeby przyspieszyć ładowanie i poprawić SEO.' },
+      { period: '2019–2021', company: 'Klika Tech', role: 'Senior Software Engineer → Team Lead', description: 'Prowadziłem 18-osobowy zespół budujący infrastrukturę AI dla Arago oraz 5-osobowy zespół tworzący platformę IoT do sterowania oświetleniem dla Osram.' },
+      { period: '2016–2019', company: 'Godel Technologies · iTechArt · Giperlink', role: 'Senior Software Engineer · Frontend Team Lead · Software Engineer', description: 'Moduły npm używane przez ponad 10 zespołów, platformy w React i TypeScript oraz komunikator czasu rzeczywistego na Node.js.' },
+    ],
     ctaTitle: 'Szukasz inżyniera na poziomie Staff?', ctaBody: 'Jestem dostępny od zaraz na pełnoetatowe role na poziomie Staff w inżynierii produktowej i AI. Wyślij mi opis roli albo zobacz pełną historię na LinkedIn.', linkedinCta: 'Profil na LinkedIn', ctaConsultingLead: 'Potrzebujesz raczej pomocy z systemem AI?',
   },
   services: {
