@@ -83,7 +83,9 @@ export interface Dictionary {
     technologyGroups: { label: string; items: string[] }[];
     experienceTitle: string;
     experienceBody: string;
-    experienceItems: { period: string; role: string; description: string }[];
+    experienceCv: string;
+    /** Real titles as on the contracts; companies and dates match the public CV PDF. */
+    experienceItems: { period: string; company: string; role: string; note?: string; description: string }[];
     /** Closing band: the hiring path first, consulting as a secondary line. */
     ctaTitle: string;
     ctaBody: string;

@@ -70,8 +70,15 @@ export const ru: Dictionary = {
       { label: 'Инфраструктура', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
       { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Интеграции кошельков'] },
     ],
-    experienceTitle: 'От стратегии до работающего продукта.', experienceBody: 'Десять лет в продуктах ранних стадий, растущих платформах и технически сложных областях: AI, финтех и Web3.',
-    experienceItems: [{ period: 'Сейчас', role: 'Продуктовый инженер уровня Staff и консультант', description: 'Создаю и поддерживаю production AI-системы целиком и помогаю командам с архитектурой LLM, надёжностью, задержкой и стоимостью.' }, { period: 'Недавно', role: 'Техническое лидерство', description: 'Архитектура и реализация TypeScript-платформ, финтех- и Web3-продуктов — в роли инженера, который берёт на себя самое сложное.' }, { period: 'Основа', role: 'Старший инженер-программист', description: 'Веб- и мобильные продукты целиком: интерфейсы, API, модели данных и инфраструктура.' }],
+    experienceTitle: 'От стратегии до работающего продукта.', experienceBody: 'Больше 10 лет в AI, финтехе, e‑commerce и платформах для разработчиков; руководил командами до 18 инженеров. Должности указаны так, как в контрактах.', experienceCv: 'Скачать CV (PDF, на английском)',
+    experienceItems: [
+      { period: '2025–2026', company: 'Templar Protocol', role: 'Senior Software Engineer', note: 'Контракт', description: 'Отвечал за фронтенд-архитектуру и разработку кредитной платформы целиком: Next.js (App Router, RSC), React, TypeScript.' },
+      { period: '2024–2025', company: 'Pagoda (NEAR Protocol)', role: 'Senior Software Engineer', note: 'Контракт', description: 'Участвовал в создании фронтенд-архитектуры веб-движка и паттернов интеграции для разработчиков, работал с внешними командами.' },
+      { period: '2021–2024', company: 'Hybrid Bridge Holdings', role: 'Frontend Team Lead', description: 'С нуля собрал фронтенд-команду и запустил в продакшен торговую платформу для веба и мобильных устройств. Провёл демо, благодаря которым компания заключила контракт с одним из крупнейших банков страны.' },
+      { period: '2021', company: 'Oxagile (клиент Amplifyd)', role: 'Development Lead', description: 'Руководил переводом e‑commerce-платформы с SPA на SSR на Next.js ради скорости загрузки и SEO.' },
+      { period: '2019–2021', company: 'Klika Tech', role: 'Senior Software Engineer → Team Lead', description: 'Руководил командой из 18 разработчиков, создававшей AI-инфраструктуру для Arago, и командой из 5 человек, которая делала IoT-платформу управления освещением для Osram.' },
+      { period: '2016–2019', company: 'Godel Technologies · iTechArt · Giperlink', role: 'Senior Software Engineer · Frontend Team Lead · Software Engineer', description: 'npm-модули, которыми пользовались более 10 команд, платформы на React и TypeScript, мессенджер реального времени на Node.js.' },
+    ],
     ctaTitle: 'Ищете инженера уровня Staff?', ctaBody: 'Я открыт к full-time ролям уровня Staff в продуктовой и AI-разработке. Пришлите описание роли или посмотрите мой полный опыт в LinkedIn.', linkedinCta: 'Профиль в LinkedIn', ctaConsultingLead: 'Нужна помощь с AI-системой?',
   },
   services: {
