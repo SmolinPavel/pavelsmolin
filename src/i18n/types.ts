@@ -50,10 +50,14 @@ export interface Dictionary {
     googlePlay: string;
     openWeb: string;
     viewServices: string;
+    getInTouch: string;
+    /** Visually hidden suffix on links that open in a new tab. */
+    opensInNewTab: string;
   };
   seo: Record<'homeTitle' | 'homeDescription' | 'servicesTitle' | 'servicesDescription' | 'aboutTitle' | 'aboutDescription' | 'blogTitle' | 'blogDescription' | 'contactTitle' | 'contactDescription' | 'notFoundTitle' | 'notFoundDescription', string>;
   home: {
-    eyebrow: string;
+    /** Title line under the name, e.g. on the about-page portrait. */
+    role: string;
     title: string;
     titleAccent: string;
     intro: string;
@@ -66,27 +70,25 @@ export interface Dictionary {
     portraitAlt: string;
     portraitLocation: string;
     stats: { value: string; label: string }[];
-    capabilitiesEyebrow: string;
     capabilitiesTitle: string;
     capabilitiesIntro: string;
     capabilities: { title: string; description: string }[];
-    caseStudiesEyebrow: string;
     caseStudiesTitle: string;
     caseStudiesIntro: string;
     caseStudyLabels: { problem: string; owned: string; architecture: string; outcome: string; readMore: string };
     caseStudies: CaseStudyCopy[];
-    featuredEyebrow: string;
     featuredTitle: string;
-    technologiesEyebrow: string;
     technologiesTitle: string;
     technologiesIntro: string;
     technologyGroups: { label: string; items: string[] }[];
-    experienceEyebrow: string;
     experienceTitle: string;
     experienceBody: string;
     experienceItems: { period: string; role: string; description: string }[];
+    /** Closing band: the hiring path first, consulting as a secondary line. */
     ctaTitle: string;
     ctaBody: string;
+    linkedinCta: string;
+    ctaConsultingLead: string;
   };
   services: {
     eyebrow: string;

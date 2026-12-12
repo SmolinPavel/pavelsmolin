@@ -3,7 +3,7 @@ import type { Dictionary } from '../types';
 export const pl: Dictionary = {
   localeName: 'Polski',
   nav: { home: 'Start', work: 'Realizacje', services: 'Usługi', about: 'O mnie', blog: 'Artykuły', contact: 'Kontakt', menu: 'Menu', language: 'Język' },
-  common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do artykułów', relatedPosts: 'Powiązane artykuły', startConversation: 'Omówmy projekt', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.', switchToDark: 'Przełącz na tryb ciemny', switchToLight: 'Przełącz na tryb jasny', appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Otwórz wersję webową', viewServices: 'Zobacz usługi' },
+  common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do artykułów', relatedPosts: 'Powiązane artykuły', startConversation: 'Omówmy projekt', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.', switchToDark: 'Przełącz na tryb ciemny', switchToLight: 'Przełącz na tryb jasny', appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Otwórz wersję webową', getInTouch: 'Skontaktuj się', opensInNewTab: '(otwiera się w nowej karcie)', viewServices: 'Zobacz usługi' },
   seo: {
     homeTitle: 'Pavel Smolin — Staff Product Engineer | Systemy AI', homeDescription: 'Product engineer na poziomie Staff: produkcyjne systemy AI, TypeScript, React, Node.js, architektura, web i aplikacje mobilne.',
     servicesTitle: 'Architektura AI, product engineering AI i Fractional Staff Engineer', servicesDescription: 'Przeglądy architektury i niezawodności systemów LLM, praktyczna budowa produktów AI i przywództwo techniczne na poziomie Staff.',
@@ -13,20 +13,20 @@ export const pl: Dictionary = {
     notFoundTitle: 'Nie znaleziono strony — Pavel Smolin', notFoundDescription: 'Żądana strona nie została znaleziona.',
   },
   home: {
-    eyebrow: 'Staff Product Engineer · Systemy AI', title: 'Buduję produkcyjne', titleAccent: 'systemy AI.',
-    intro: 'Jestem product engineerem na poziomie Staff z ponad 10-letnim doświadczeniem w budowaniu i wdrażaniu produkcyjnego oprogramowania w AI, fintechu, webie, mobile i Web3. Pracuję na całym przekroju: architektura, backendy w TypeScript i Node.js, React i Next.js, React Native, systemy LLM, integracje i niezawodność na produkcji.',
+    role: 'Staff Product Engineer · Systemy AI', title: 'Buduję produkcyjne', titleAccent: 'systemy AI.',
+    intro: 'Jestem Pavel Smolin, product engineer na poziomie Staff z ponad 10-letnim doświadczeniem w budowaniu i wdrażaniu produkcyjnego oprogramowania w AI, fintechu, webie, mobile i Web3. Samodzielnie zbudowałem i rozwijam Council — wielomodelowy produkt AI dostępny w webie, na iOS i Androidzie: architektura, backend, obie aplikacje klienckie i wydania.',
     availability: 'Dostępny od zaraz: role Staff na pełen etat',
     primaryCta: 'Współpracujmy', secondaryCta: 'Zobacz realizacje',
     proofCard: { eyebrow: 'Wydane i działa', status: 'Na produkcji', title: 'Council: jeden produkt AI w webie, na iOS i Androidzie', body: 'Trzy modele odpowiadają na to samo pytanie, a ich odpowiedzi są łączone w jedną rekomendację. Zbudowany i wydany w pojedynkę, z jednym backendem dla obu klientów.' },
     portraitAlt: 'Pavel Smolin na tle mostu Golden Gate w San Francisco', portraitLocation: 'San Francisco · 2026',
-    stats: [{ value: '10+', label: 'lat produkcyjnego oprogramowania' }, { value: 'Web + mobile', label: 'Council — produkt AI zbudowany w pojedynkę' }, { value: '82%', label: 'uruchomień AI nie czeka już na planner' }],
-    capabilitiesEyebrow: 'Czym się zajmuję', capabilitiesTitle: 'Złożone produkty — od pomysłu do produkcji.', capabilitiesIntro: 'Najbardziej przydaję się tam, gdzie spotykają się decyzje produktowe, architektura i praktyczne wykonanie.',
+    stats: [{ value: '10+', label: 'lat produkcyjnego oprogramowania' }, { value: '3', label: 'platformy, na których działa Council, zbudowany w pojedynkę' }, { value: '4 × 100', label: 'wyniki Lighthouse tej strony na urządzeniach mobilnych' }],
+    capabilitiesTitle: 'Złożone produkty — od pomysłu do produkcji.', capabilitiesIntro: 'Najbardziej przydaję się tam, gdzie spotykają się decyzje produktowe, architektura i praktyczne wykonanie.',
     capabilities: [
       { title: 'Systemy AI', description: 'Projektuję i wdrażam produkcyjne systemy LLM: orkiestracja wielu modeli, ustrukturyzowane odpowiedzi, streaming, ewaluacja, niezawodność, optymalizacja kosztów i przepływy agentowe.' },
-      { title: 'Product engineering', description: 'Prowadzę produkty od pomysłu do produkcji w webie i na urządzeniach mobilnych, łącząc wyczucie produktu z praktyczną inżynierią.' },
+      { title: 'Inżynieria produktowa', description: 'Prowadzę produkty od pomysłu do produkcji w webie i na urządzeniach mobilnych, łącząc wyczucie produktu z praktyczną inżynierią.' },
       { title: 'Architektura i platformy', description: 'Projektuję utrzymywalne systemy TypeScript, API, integracje, infrastrukturę i procesy developerskie, które rosną razem z produktem.' },
     ],
-    caseStudiesEyebrow: 'Studia przypadków', caseStudiesTitle: 'Dowody, nie portfolio.', caseStudiesIntro: 'Systemy, za które odpowiadałem od początku do końca: problem, decyzje i to, co się zmieniło.',
+    caseStudiesTitle: 'Dowody, nie portfolio.', caseStudiesIntro: 'Systemy, za które odpowiadałem od początku do końca: problem, decyzje i to, co się zmieniło.',
     caseStudyLabels: { problem: 'Problem', owned: 'Mój zakres', architecture: 'Architektura', outcome: 'Rezultat', readMore: 'Przeczytaj studium przypadku' },
     caseStudies: [
       {
@@ -42,7 +42,7 @@ export const pl: Dictionary = {
       },
       {
         label: 'Niezawodność AI · Opóźnienia',
-        title: 'Bramka 300 ms przed 15-sekundowym pipeline’em AI',
+        title: 'Bramka 300 ms przed 15‑sekundowym pipeline’em AI',
         problem: 'Każde uruchomienie czekało około sekundy na planner researchu, który w 82% przypadków odpowiadał „nie”, a wiadomości niebędące pytaniami i tak kosztowały cztery wywołania modeli.',
         owned: 'Diagnoza na danych produkcyjnych, projekt bramki, zestaw ewaluacyjny z progiem akceptacji i wdrożenie.',
         architecture: 'Typowane wywołanie zwraca prawdopodobieństwa, nie tekst, a progi stosuje kod. Każda ścieżka błędu przywraca poprzednie zachowanie, więc bramka nie może zepsuć pipeline’u za nią.',
@@ -61,8 +61,8 @@ export const pl: Dictionary = {
         path: '/blog/perfect-seo-score/',
       },
     ],
-    featuredEyebrow: 'Artykuły', featuredTitle: 'Notatki z systemów produkcyjnych.',
-    technologiesEyebrow: 'Narzędzia', technologiesTitle: 'Narzędzia w służbie pracy.', technologiesIntro: 'Dobierane do produktu, zespołu i etapu, a nie odwrotnie.',
+    featuredTitle: 'Notatki z systemów produkcyjnych.',
+    technologiesTitle: 'Narzędzia w służbie pracy.', technologiesIntro: 'Dobierane do produktu, zespołu i etapu, a nie odwrotnie.',
     technologyGroups: [
       { label: 'AI', items: ['OpenAI', 'Anthropic', 'Gemini', 'Orkiestracja LLM', 'Ustrukturyzowane odpowiedzi', 'Ewaluacja'] },
       { label: 'Produkt', items: ['TypeScript', 'React', 'Next.js', 'React Native', 'Expo'] },
@@ -70,9 +70,9 @@ export const pl: Dictionary = {
       { label: 'Infrastruktura', items: ['Vercel', 'AWS', 'Cloudflare', 'EAS', 'PostHog'] },
       { label: 'Web3', items: ['NEAR', 'Ethereum', 'Stellar', 'Integracje portfeli'] },
     ],
-    experienceEyebrow: 'Doświadczenie', experienceTitle: 'Od strategii do działającego produktu.', experienceBody: 'Dziesięć lat przy produktach early-stage, skalowanych platformach i wymagających domenach technicznych: AI, fintech i Web3.',
-    experienceItems: [{ period: 'Teraz', role: 'Product engineer na poziomie Staff i konsultant', description: 'Buduję i utrzymuję produkcyjne systemy AI od początku do końca oraz pomagam zespołom z architekturą LLM, niezawodnością, opóźnieniami i kosztami.' }, { period: 'Ostatnio', role: 'Przywództwo techniczne', description: 'Architektura i realizacja platform TypeScript, produktów fintech i Web3 — jako inżynier, który bierze na siebie najtrudniejsze części.' }, { period: 'Fundament', role: 'Senior Software Engineer', description: 'Produkty webowe i mobilne end-to-end: interfejsy, API, modele danych i infrastruktura.' }],
-    ctaTitle: 'Masz trudny problem produktowy lub inżynierski?', ctaBody: 'Pracuję z zespołami, które budują produkty AI, platformy dla developerów, fintech i inne technicznie wymagające oprogramowanie.',
+    experienceTitle: 'Od strategii do działającego produktu.', experienceBody: 'Dziesięć lat przy produktach early-stage, skalowanych platformach i wymagających domenach technicznych: AI, fintech i Web3.',
+    experienceItems: [{ period: 'Teraz', role: 'Product engineer na poziomie Staff i konsultant', description: 'Buduję i utrzymuję produkcyjne systemy AI od początku do końca oraz pomagam zespołom z architekturą LLM, niezawodnością, opóźnieniami i kosztami.' }, { period: 'Ostatnio', role: 'Przywództwo techniczne', description: 'Architektura i realizacja platform TypeScript, produktów fintech i Web3 — jako inżynier, który bierze na siebie najtrudniejsze części.' }, { period: 'Fundament', role: 'Starszy inżynier oprogramowania', description: 'Produkty webowe i mobilne end-to-end: interfejsy, API, modele danych i infrastruktura.' }],
+    ctaTitle: 'Szukasz inżyniera na poziomie Staff?', ctaBody: 'Jestem dostępny od zaraz na pełnoetatowe role na poziomie Staff w inżynierii produktowej i AI. Wyślij mi opis roli albo zobacz pełną historię na LinkedIn.', linkedinCta: 'Profil na LinkedIn', ctaConsultingLead: 'Potrzebujesz raczej pomocy z systemem AI?',
   },
   services: {
     eyebrow: 'Usługi', title: 'Inżynieria na poziomie senior dla produktów AI, które muszą działać na produkcji.', intro: 'Trzy formy współpracy dla zespołów, które potrzebują decyzji na poziomie Staff i kogoś, kto sam napisze krytyczny kod.',
