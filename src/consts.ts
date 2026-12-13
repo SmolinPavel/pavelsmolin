@@ -6,6 +6,8 @@ export const SITE_DESCRIPTION =
   'Staff-level product engineer specializing in production AI systems, TypeScript, React, Node.js, architecture, web, and mobile.';
 export const SITE_LINKEDIN_URL = 'https://www.linkedin.com/in/p-smolin/';
 export const SITE_GITHUB_URL = 'https://github.com/SmolinPavel';
+export const SITE_X_URL = 'https://x.com/isingwithaz';
+export const SITE_X_HANDLE = '@isingwithaz';
 export const COUNCIL_URLS = {
   web: 'https://trycouncil.app',
   appStore: 'https://apps.apple.com/app/council-ai-advisors/id6784797158',

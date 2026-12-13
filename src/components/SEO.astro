@@ -2,7 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Font, getImage } from 'astro:assets';
 import DefaultImage from '../assets/images/pavel-sf.jpg';
-import { SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL } from '../consts';
+import { SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL, SITE_X_HANDLE, SITE_X_URL } from '../consts';
 import { defaultLocale, getLocalizedPath, locales, type AlternateLinks, type Locale } from '../i18n/config';
 import '../styles/global.css';
 
@@ -62,7 +62,7 @@ const graph: Record<string, unknown>[] = [
     image: imageURL.toString(),
     jobTitle: 'Staff Product Engineer',
     knowsAbout: ['AI systems', 'Large language models', 'Product engineering', 'Software architecture', 'TypeScript', 'Node.js', 'React', 'Next.js', 'React Native', 'Web3'],
-    sameAs: [SITE_LINKEDIN_URL, SITE_GITHUB_URL],
+    sameAs: [SITE_LINKEDIN_URL, SITE_GITHUB_URL, SITE_X_URL],
   },
   {
     '@type': 'WebSite',
@@ -216,6 +216,7 @@ const jsonLd = JSON.stringify({ '@context': 'https://schema.org', '@graph': grap
 {locales.filter((item) => item !== locale).map((item) => <meta property="og:locale:alternate" content={{ en: 'en_US', ru: 'ru_RU', pl: 'pl_PL' }[item]} />)}
 
 <meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:creator" content={SITE_X_HANDLE} />
 <meta name="twitter:title" content={title} />
 <meta name="twitter:description" content={description} />
 <meta name="twitter:image" content={imageURL} />
