@@ -3,6 +3,7 @@ import { SITE_EMAIL, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_X_URL }
 import { getLocalizedPath, type Locale } from '../i18n/config';
 import { useTranslations } from '../i18n/translations';
 import Container from './Container.astro';
+import SocialIcon from './SocialIcon.astro';
 
 interface Props { locale: Locale }
 const { locale } = Astro.props;
@@ -30,9 +31,9 @@ const year = new Date().getFullYear();
         </nav>
         <div class="flex flex-col gap-3">
           <!--email_off--><a href={`mailto:${SITE_EMAIL}`}>{SITE_EMAIL}</a><!--/email_off-->
-          <a href={SITE_LINKEDIN_URL} rel="me noreferrer">LinkedIn ↗</a>
-          <a href={SITE_GITHUB_URL} rel="me noreferrer">GitHub ↗</a>
-          <a href={SITE_X_URL} rel="me noreferrer">X ↗</a>
+          <a href={SITE_LINKEDIN_URL} rel="me noreferrer" class="inline-flex items-center gap-2"><SocialIcon name="linkedin" />LinkedIn <span aria-hidden="true">↗</span></a>
+          <a href={SITE_GITHUB_URL} rel="me noreferrer" class="inline-flex items-center gap-2"><SocialIcon name="github" />GitHub <span aria-hidden="true">↗</span></a>
+          <a href={SITE_X_URL} rel="me noreferrer" class="inline-flex items-center gap-2"><SocialIcon name="x" />X <span aria-hidden="true">↗</span></a>
         </div>
       </div>
     </div>
