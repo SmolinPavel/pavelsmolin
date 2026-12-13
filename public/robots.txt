@@ -2,3 +2,4 @@ User-agent: *
 Allow: /
 
 Sitemap: https://pavelsmolin.com/sitemap-index.xml
+Sitemap: https://pavelsmolin.com/sitemap.xml

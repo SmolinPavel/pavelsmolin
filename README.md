@@ -54,6 +54,12 @@ All commands are run from the root of the project, from a terminal:
 | `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
 | `npm run astro -- --help` | Get help using the Astro CLI                     |
 
+## IndexNow
+
+After a deploy that adds or changes pages, run `npm run indexnow -- --since <date of the change>` (or plain `npm run indexnow` to resend everything) so Bing and other IndexNow engines recrawl them.
+It reads the live https://pavelsmolin.com/sitemap.xml, so wait until the Cloudflare Pages build is live first; `--dry-run` shows what would be sent.
+The key is public by design and is served from `public/c25412ad89ac72e13dc7a6e9b2c6fa8f.txt`; no env vars or secrets are needed.
+
 ## 👀 Want to learn more?
 
 Check out [our documentation](https://docs.astro.build) or jump into our [Discord server](https://astro.build/chat).
