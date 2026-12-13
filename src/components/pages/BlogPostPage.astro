@@ -19,9 +19,12 @@ const alternates = getPostAlternates(post, allPosts);
 const relatedPosts = getRelatedPosts(post, allPosts);
 const canonicalPath = getPostPath(post);
 const { Content } = await render(post);
+// Google truncates titles at ~60 characters: keep the brand suffix only when it fits.
+const baseTitle = post.data.seoTitle ?? post.data.title;
+const pageTitle = `${baseTitle} — ${SITE_NAME}`.length <= 60 ? `${baseTitle} — ${SITE_NAME}` : baseTitle;
 const readingTime = getReadingTime(post.body);
 const schemaImage = post.data.heroImage
-  ? new URL((await getImage({ src: post.data.heroImage, width: 1200, format: 'webp', quality: 84 })).src, Astro.site ?? SITE_URL).toString()
+  ? new URL((await getImage({ src: post.data.heroImage, width: 1200, format: 'jpeg', quality: 84 })).src, Astro.site ?? SITE_URL).toString()
   : undefined;
 const blogPostingSchema = {
   '@type': 'BlogPosting',
@@ -45,7 +48,7 @@ const structuredData = [blogPostingSchema, breadcrumb];
 
 <BaseLayout
   {locale}
-  title={`${post.data.title} — Pavel Smolin`}
+  title={pageTitle}
   description={post.data.description}
   {canonicalPath}
   {alternates}

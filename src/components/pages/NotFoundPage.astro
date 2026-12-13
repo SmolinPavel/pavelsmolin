@@ -1,5 +1,5 @@
 ---
-import { getLocalizedPath, type Locale } from '../../i18n/config';
+import { getLocalizedPath, getPageAlternates, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import Container from '../Container.astro';
@@ -9,7 +9,7 @@ const { locale } = Astro.props;
 const t = useTranslations(locale);
 ---
 
-<BaseLayout {locale} title={t.seo.notFoundTitle} description={t.seo.notFoundDescription} canonicalPath={getLocalizedPath(locale, '/404/')} noindex>
+<BaseLayout {locale} title={t.seo.notFoundTitle} description={t.seo.notFoundDescription} canonicalPath={getLocalizedPath(locale, '/404/')} alternates={getPageAlternates('/')} noindex>
   <section class="grid min-h-[70vh] place-items-center py-20">
     <Container class="text-center">
       <p class="text-[clamp(6rem,20vw,14rem)] font-bold leading-[0.85] tracking-[-0.03em] text-lime">{t.notFound.code}</p>
