@@ -5,7 +5,8 @@ import PavelNyc2 from '../../assets/images/pavel-nyc-2.jpg';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { getPublishedPosts } from '../../lib/blog';
+import { SITE_NAME, SITE_URL } from '../../consts';
+import { getPostPath, getPublishedPosts } from '../../lib/blog';
 import { buildBreadcrumbList } from '../../lib/breadcrumbs';
 import ArticleCard from '../ArticleCard.astro';
 import Container from '../Container.astro';
@@ -14,10 +15,28 @@ interface Props { locale: Locale }
 const { locale } = Astro.props;
 const t = useTranslations(locale);
 const posts = getPublishedPosts(await getCollection('blog'), locale);
-const structuredData = buildBreadcrumbList([
-  { name: t.nav.home, path: getLocalizedPath(locale, '/') },
-  { name: t.nav.blog, path: getLocalizedPath(locale, '/blog/') },
-]);
+const blogURL = new URL(getLocalizedPath(locale, '/blog/'), SITE_URL).toString();
+const structuredData = [
+  {
+    '@type': 'Blog',
+    '@id': `${blogURL}#blog`,
+    url: blogURL,
+    name: `${SITE_NAME} — ${t.nav.blog}`,
+    description: t.seo.blogDescription,
+    inLanguage: locale,
+    author: { '@id': `${SITE_URL}/#person` },
+    blogPost: posts.map((post) => ({
+      '@type': 'BlogPosting',
+      headline: post.data.title,
+      url: new URL(getPostPath(post), SITE_URL).toString(),
+      datePublished: post.data.pubDate.toISOString(),
+    })),
+  },
+  buildBreadcrumbList([
+    { name: t.nav.home, path: getLocalizedPath(locale, '/') },
+    { name: t.nav.blog, path: getLocalizedPath(locale, '/blog/') },
+  ]),
+];
 ---
 
 <BaseLayout {locale} title={t.seo.blogTitle} description={t.seo.blogDescription} canonicalPath={getLocalizedPath(locale, '/blog/')} {structuredData}>

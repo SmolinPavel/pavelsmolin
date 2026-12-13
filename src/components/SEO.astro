@@ -48,7 +48,8 @@ const socialImage = typeof image === 'string'
       fit: imageFit,
       position: 'center',
       background: imageFit === 'contain' ? '#ffffff' : undefined,
-      format: 'webp',
+      // JPEG, not WebP: LinkedIn does not reliably render WebP link previews.
+      format: 'jpeg',
       quality: 84,
     })).src;
 const imageURL = new URL(socialImage, Astro.site ?? SITE_URL);

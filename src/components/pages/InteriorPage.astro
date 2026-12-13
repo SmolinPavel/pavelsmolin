@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { REFERRAL_URLS, SITE_EMAIL, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_X_URL } from '../../consts';
+import { REFERRAL_URLS, SITE_EMAIL, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL, SITE_X_URL } from '../../consts';
 import { Image } from 'astro:assets';
 import PavelNyc from '../../assets/images/pavel-nyc.jpg';
 import PavelLa from '../../assets/images/pavel-la.jpg';
@@ -21,10 +21,29 @@ const { locale, kind } = Astro.props;
 const t = useTranslations(locale);
 const featuredPosts =
   kind === 'services' ? getPublishedPosts(await getCollection('blog'), locale).filter((post) => post.data.featured).slice(0, 3) : [];
-const structuredData = buildBreadcrumbList([
-  { name: t.nav.home, path: getLocalizedPath(locale, '/') },
-  { name: t.nav[kind], path: getLocalizedPath(locale, `/${kind}/`) },
-]);
+const pageURL = new URL(getLocalizedPath(locale, `/${kind}/`), SITE_URL).toString();
+const person = { '@id': `${SITE_URL}/#person` };
+const pageSchema: Record<string, unknown>[] =
+  kind === 'about'
+    ? [{ '@type': 'ProfilePage', '@id': `${pageURL}#profile`, url: pageURL, inLanguage: locale, mainEntity: person }]
+    : kind === 'services'
+      ? t.services.items.map((item) => ({
+          '@type': 'Service',
+          name: item.title,
+          description: item.description,
+          serviceType: item.title,
+          provider: person,
+          areaServed: 'Worldwide',
+          url: pageURL,
+        }))
+      : [];
+const structuredData = [
+  ...pageSchema,
+  buildBreadcrumbList([
+    { name: t.nav.home, path: getLocalizedPath(locale, '/') },
+    { name: t.nav[kind], path: getLocalizedPath(locale, `/${kind}/`) },
+  ]),
+];
 const seo = {
   services: [t.seo.servicesTitle, t.seo.servicesDescription],
   about: [t.seo.aboutTitle, t.seo.aboutDescription],

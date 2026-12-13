@@ -7,6 +7,8 @@ const blog = defineCollection({
   schema: ({ image }) =>
     z.object({
       title: z.string().min(8),
+      // Shorter <title> for search results when `title` runs past ~60 characters.
+      seoTitle: z.string().min(8).max(60).optional(),
       description: z.string().min(30).max(180),
       language: z.enum(['en', 'ru', 'pl']),
       translationKey: z.string().min(3),
