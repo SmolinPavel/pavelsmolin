@@ -1,11 +1,11 @@
 ---
-title: 'How to Add Supabase, Vercel, and RevenueCat MCP Servers to Claude Code'
-seoTitle: 'Supabase, Vercel & RevenueCat MCP Servers in Claude Code'
-description: 'How I wired Supabase, Vercel, and RevenueCat into Claude Code via MCP while building Council, with the exact setup for each.'
+title: 'How I Trace Council Purchases Across Three MCP Servers'
+seoTitle: 'How I Trace Council Purchases Across Three MCP Servers'
+description: 'When a subscriber still sees a paywall, I use Claude Code to check the RevenueCat entitlement, inspect Vercel logs and verify the subscription row in Supabase.'
 language: 'en'
 translationKey: 'claude-code-mcps-council'
 pubDate: 2026-07-18
-updatedDate: 2026-10-16
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['Claude Code', 'MCP', 'Supabase', 'Vercel', 'RevenueCat']
@@ -18,41 +18,21 @@ cardImagePosition: top
 
 import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
-When I wrote up [how Council is built](/blog/council-architecture/), I focused on the architecture: one Next.js + Supabase backend, a web app, an Expo app, two payment providers reconciled into one subscription table. What I didn't cover is *how* it got built day to day — and the honest answer is that a surprising share of the work never happened in an editor at all. It happened in dashboards: the Supabase SQL editor, the Vercel deployments page, the RevenueCat product catalog.
+A customer paid on iOS. Why does the web app still ask them to subscribe? In [Council](/blog/council-architecture/) I can use Claude Code and MCP to check three things before changing any code.
 
-MCP (Model Context Protocol) is what folded those dashboards into my terminal. It's an open standard that lets tools expose their APIs to an AI assistant, and Claude Code speaks it natively. Once Supabase, Vercel, and RevenueCat were connected, "check the schema", "look at the deploy logs", and "create the iOS products" stopped being tab-switches and became sentences. This post is the setup for all three, exactly as Council uses them.
+## 1. Did RevenueCat grant access?
 
-## How to add the Supabase MCP server to Claude Code
+I start with the app user ID and check whether the monthly or annual product actually grants the active `pro` entitlement for that account.
 
-There is also a [dedicated, shorter walkthrough of the Supabase setup](/blog/supabase-mcp-claude-code/) with the current OAuth and access-token routes.
+There is also a [dedicated, shorter walkthrough of the RevenueCat setup](/blog/revenuecat-mcp-claude-code/) with the current plugin commands.
 
-Supabase ships a hosted MCP server, so there's nothing to install. It goes into the project's `.mcp.json` (checked into the repo, so every session gets it):
+Anyone who has set up in-app purchases knows the dance: products, entitlements, offerings, packages, each created in the right order, each referencing the others, spread across dashboard screens. With the MCP connected, Council's mobile subscription catalog was set up as a dialogue — "create a `pro` entitlement, attach the monthly and annual products, put them in a default offering" — with Claude Code doing the clicking-equivalent through the API and reading back the state to verify it. It can also check store-submission state for products and pull revenue metrics, which turns "how are trials converting" into a question rather than a reporting session.
 
-```json
-{
-  "mcpServers": {
-    "supabase": {
-      "type": "http",
-      "url": "https://mcp.supabase.com/mcp?project_ref=<your-project-ref>"
-    }
-  }
-}
-```
+For Council specifically this pairs with the architecture from the previous post: RevenueCat webhooks land in the same Supabase `subscriptions` table Stripe writes to. Which means one assistant, connected to both ends, can trace a purchase from the RevenueCat event all the way to the row that gates the paywall. Debugging across two SaaS boundaries in one conversation genuinely feels like cheating.
 
-Or let Claude Code write that same entry for you:
+## 2. Did Vercel receive the webhook?
 
-```sh
-claude mcp add --scope project --transport http supabase "https://mcp.supabase.com/mcp?project_ref=<your-project-ref>"
-```
-
-First use triggers an OAuth login in the browser, and that's the whole setup. Two details matter more than they look:
-
-- **Scope it with `project_ref`.** Without it, the MCP can see every project in your Supabase org. With it, Claude can only touch this project's database. If you work on several products from neighboring folders (I do), this is the difference between "assistant with access to one database" and "assistant with access to all of them."
-- **Allowlist the read-only tools.** In `.claude/settings.json`, Council permits `list_tables` and `list_migrations` without prompting, while anything that writes still asks. More on this below.
-
-What it's actually like in practice: while building the sessions feature, I could ask "what does the sessions table look like right now, and is there an index on `anon_id`?" and get an answer sourced from the live database, not from a possibly-stale migration file. Schema checks, quick read queries, log spelunking after a failed webhook, the security advisors that flag missing RLS policies — all of it without leaving the conversation where the code is being written. Claude Code cross-referencing a migration file against the actual deployed schema and catching a drift is the kind of thing that used to require me being suspicious enough to check.
-
-## How to add the Vercel MCP server to Claude Code
+I look for the request around the purchase time and check the response status and deployment. A successful response still leaves the database write to verify.
 
 Vercel also runs a hosted MCP endpoint. One command registers it:
 
@@ -60,24 +40,17 @@ Vercel also runs a hosted MCP endpoint. One command registers it:
 claude mcp add --transport http vercel https://mcp.vercel.com
 ```
 
-Like Supabase, it authenticates via OAuth on first use. Vercel additionally ships an official Claude Code plugin that layers skills on top of the MCP — `/vercel:deploy`, `/vercel:env`, `/vercel:status` — so common flows are one slash command instead of a paragraph of instructions.
+It authenticates via OAuth on first use. Vercel additionally ships an official Claude Code plugin that layers skills on top of the MCP — `/vercel:deploy`, `/vercel:env`, `/vercel:status` — so common flows are one slash command instead of a paragraph of instructions.
 
 Council's production deploy is a repo script (`npm run deploy:web`), but everything around the deploy is where the integration earns its keep: checking why a preview build failed and reading its logs, diffing environment variables between local `.env.local` and what production actually has, confirming a deployment picked up a new env var before debugging "why is this key undefined" for twenty minutes. Environment drift between local and production is one of those bug classes that's trivial when you look and maddening when you don't — and now looking costs one sentence.
 
-## How to add the RevenueCat MCP server to Claude Code
+## 3. Which subscription does Supabase return?
 
-There is also a [dedicated, shorter walkthrough of the RevenueCat setup](/blog/revenuecat-mcp-claude-code/) with the current plugin commands.
+I compare the account and expiration time in `subscriptions` with the entitlement. A mismatch narrows the search to account linking or webhook processing.
 
-This one surprised me the most. RevenueCat has both a hosted MCP server and an official Claude Code plugin (the plugin is the nicer route — it bundles skills for common jobs like paywall integration and sandbox testing). The hosted server authenticates with a project-scoped v2 secret API key:
+There is also a [dedicated, shorter walkthrough of the Supabase setup](/blog/supabase-mcp-claude-code/) with the current OAuth and access-token routes.
 
-```sh
-claude mcp add --transport http revenuecat https://mcp.revenuecat.ai/mcp \
-  --header "Authorization: Bearer sk_..."
-```
-
-Anyone who has set up in-app purchases knows the dance: products, entitlements, offerings, packages, each created in the right order, each referencing the others, spread across dashboard screens. With the MCP connected, Council's mobile subscription catalog was set up as a dialogue — "create a `pro` entitlement, attach the monthly and annual products, put them in a default offering" — with Claude Code doing the clicking-equivalent through the API and reading back the state to verify it. It can also check store-submission state for products and pull revenue metrics, which turns "how are trials converting" into a question rather than a reporting session.
-
-For Council specifically this pairs with the architecture from the previous post: RevenueCat webhooks land in the same Supabase `subscriptions` table Stripe writes to. Which means one assistant, connected to both ends, can trace a purchase from the RevenueCat event all the way to the row that gates the paywall. Debugging across two SaaS boundaries in one conversation genuinely feels like cheating.
+What it's actually like in practice: while building the sessions feature, I could ask "what does the sessions table look like right now, and is there an index on `anon_id`?" and get an answer sourced from the live database, not from a possibly-stale migration file. Schema checks, quick read queries, log spelunking after a failed webhook, the security advisors that flag missing RLS policies — all of it without leaving the conversation where the code is being written. Claude Code cross-referencing a migration file against the actual deployed schema and catching a drift is the kind of thing that used to require me being suspicious enough to check.
 
 ## Permission hygiene: reads are free, writes ask
 
