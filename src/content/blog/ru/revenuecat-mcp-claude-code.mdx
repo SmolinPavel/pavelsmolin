@@ -1,10 +1,11 @@
 ---
 title: 'Как подключить MCP-сервер RevenueCat к Claude Code'
-seoTitle: 'MCP-сервер RevenueCat в Claude Code за две команды'
-description: 'RevenueCat подключается к Claude Code двумя командами: официальный плагин или хостируемый MCP-сервер. OAuth или API-ключ, проверка и какие инструменты разрешить.'
+seoTitle: 'RevenueCat MCP в Claude Code — настройка, OAuth и примеры'
+description: 'Одна команда для прямого подключения RevenueCat MCP к Claude Code или две для плагина. Как проверить OAuth и подписку и настроить разрешения на чтение.'
 language: 'ru'
 translationKey: 'revenuecat-mcp-claude-code'
 pubDate: 2026-10-03
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Руководство'
 tags: ['RevenueCat', 'Claude Code', 'MCP', 'In-App Purchases', 'Council']
@@ -16,12 +17,12 @@ socialImageFit: cover
 
 import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
-У RevenueCat есть хостируемый MCP-сервер по адресу
-`https://mcp.revenuecat.ai/mcp`, и Claude Code начинает с ним работать после
-одной команды. Подключить его можно двумя способами: через официальный
-плагин или напрямую. Ниже оба варианта, коротко. Я пользуюсь им в
-[Council](/ru/blog/council-architecture/), а общий сетап вместе с Supabase и
-Vercel описан в [статье про три сервера](/ru/blog/claude-code-mcps-council/).
+В [Council](/ru/blog/council-architecture/) я использую [RevenueCat MCP](https://www.revenuecat.com/docs/tools/mcp), чтобы проверять, какие продукты открывают доступ к платным функциям. Выбор способа подключения зависит от задачи.
+
+| Подключение | Команд | Для чего подходит |
+|---|---|---|
+| Плагин | 2 | Инструменты MCP и инструкции для работы с SDK и экранами оплаты |
+| Напрямую по HTTP | 1 | Только инструменты MCP |
 
 ## Вариант 1: плагин RevenueCat
 
@@ -82,8 +83,13 @@ claude mcp add --transport http revenuecat https://mcp.revenuecat.ai/mcp \
 
 > Покажи мои проекты в RevenueCat.
 
-Claude Code должен вызвать `list-projects` и вернуть названия проектов. Если
-он отвечает по памяти, сервер не подключён: причину покажет `/mcp`.
+Должны появиться вызов `list-projects` и названия проектов. Если вызова нет, проверьте подключение в `/mcp` и завершите авторизацию через OAuth. Если в списке нет Council, я проверяю, под каким аккаунтом вошёл.
+
+Затем я проверяю [настройки Council](/ru/blog/claude-code-mcps-council/).
+
+> Покажи продукты, связанные с `pro`, и пакеты в предложении по умолчанию. Ничего не меняй.
+
+Я ожидаю увидеть месячную и годовую подписки. Если обе дают доступ к `pro`, а на экране оплаты видна только одна, проверьте пакет второй подписки в предложении по умолчанию.
 
 ## Что он умеет
 
@@ -121,6 +127,20 @@ MCP-инструменты проходят через обычную систе
       "mcp__plugin_RevenueCat_RevenueCat__list-projects",
       "mcp__plugin_RevenueCat_RevenueCat__list-products",
       "mcp__plugin_RevenueCat_RevenueCat__get-product-store-state"
+    ]
+  }
+}
+```
+
+Для прямого подключения с именем `revenuecat` используйте вместо этого такой блок.
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "mcp__revenuecat__list-projects",
+      "mcp__revenuecat__list-products",
+      "mcp__revenuecat__get-product-store-state"
     ]
   }
 }

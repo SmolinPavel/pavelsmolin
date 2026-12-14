@@ -1,10 +1,11 @@
 ---
 title: 'How to Add the RevenueCat MCP Server to Claude Code'
-seoTitle: 'RevenueCat MCP Server in Claude Code: Setup in 2 Commands'
-description: 'Two commands connect RevenueCat to Claude Code: the official plugin or the hosted MCP server. OAuth versus API key, how to check it works, and which tools to allowlist.'
+seoTitle: 'RevenueCat MCP for Claude Code — Setup, OAuth & Examples'
+description: 'Connect RevenueCat to Claude Code with one MCP command or two plugin commands. Verify OAuth, check a subscription and configure read permissions for either setup.'
 language: 'en'
 translationKey: 'revenuecat-mcp-claude-code'
 pubDate: 2026-10-03
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['RevenueCat', 'Claude Code', 'MCP', 'In-App Purchases', 'Council']
@@ -16,12 +17,12 @@ socialImageFit: cover
 
 import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
-RevenueCat runs a hosted MCP server at `https://mcp.revenuecat.ai/mcp`, and
-Claude Code can talk to it after one command. There are two ways to connect
-it: the official plugin, or the bare server. This is the short version of
-both. I use it on [Council](/blog/council-architecture/), and the wider setup
-with Supabase and Vercel is in
-[the three-server post](/blog/claude-code-mcps-council/).
+I use [RevenueCat MCP](https://www.revenuecat.com/docs/tools/mcp) for [Council](/blog/council-architecture/) to check which products unlock paid features. Here is how to choose between the two connections.
+
+| Connection | Commands | Best for |
+|---|---|---|
+| Plugin | 2 | MCP tools plus SDK and paywall skills |
+| Direct HTTP | 1 | MCP tools only |
 
 ## Option 1: the RevenueCat plugin
 
@@ -82,8 +83,13 @@ Ask for something read-only:
 
 > List my RevenueCat projects.
 
-Claude Code should call `list-projects` and return your project names. If it
-answers from memory instead, the server isn't connected: `/mcp` shows why.
+Look for a `list-projects` call and your project names. If there is no tool call, check the connection in `/mcp` and finish OAuth. If the list is missing Council, I check which account I authorized.
+
+My next check is specific to [the Council workflow](/blog/claude-code-mcps-council/).
+
+> Show the products linked to `pro` and the packages in the default offering. Make no changes.
+
+I expect both monthly and annual products. If both unlock `pro` but only one appears on the paywall, check the missing product’s package in the default offering.
 
 ## What it can do
 
@@ -120,6 +126,20 @@ prompt:
       "mcp__plugin_RevenueCat_RevenueCat__list-projects",
       "mcp__plugin_RevenueCat_RevenueCat__list-products",
       "mcp__plugin_RevenueCat_RevenueCat__get-product-store-state"
+    ]
+  }
+}
+```
+
+For a direct connection named `revenuecat`, use this block instead.
+
+```json
+{
+  "permissions": {
+    "allow": [
+      "mcp__revenuecat__list-projects",
+      "mcp__revenuecat__list-products",
+      "mcp__revenuecat__get-product-store-state"
     ]
   }
 }
