@@ -5,7 +5,7 @@ export const pl: Dictionary = {
   nav: { home: 'Start', work: 'Realizacje', services: 'Usługi', about: 'O mnie', blog: 'Artykuły', contact: 'Kontakt', menu: 'Menu', language: 'Język' },
   common: { readMore: 'Czytaj artykuł', viewAllArticles: 'Wszystkie artykuły', minutesRead: 'min czytania', published: 'Opublikowano', updated: 'Zaktualizowano', backToBlog: 'Wróć do artykułów', relatedPosts: 'Powiązane artykuły', startConversation: 'Omówmy projekt', emailMe: 'Napisz do mnie', rights: 'Wszelkie prawa zastrzeżone.', switchToDark: 'Przełącz na tryb ciemny', switchToLight: 'Przełącz na tryb jasny', appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Otwórz wersję webową', getInTouch: 'Skontaktuj się', opensInNewTab: '(otwiera się w nowej karcie)', viewServices: 'Zobacz usługi' },
   seo: {
-    homeTitle: 'Pavel Smolin — Staff Product Engineer | Systemy AI', homeDescription: 'Product engineer na poziomie Staff: produkcyjne systemy AI, TypeScript, React, Node.js, architektura, web i aplikacje mobilne.',
+    homeTitle: 'Pavel Smolin — Staff Product Engineer, systemy AI', homeDescription: 'Product engineer na poziomie Staff: produkcyjne systemy AI, TypeScript, React, Node.js, architektura, web i aplikacje mobilne.',
     servicesTitle: 'Architektura AI, product engineering AI i Fractional Staff Engineer', servicesDescription: 'Przeglądy architektury i niezawodności systemów LLM, praktyczna budowa produktów AI i przywództwo techniczne na poziomie Staff.',
     aboutTitle: 'O Pavlu Smolinie — Staff Product Engineer', aboutDescription: 'Product engineer na poziomie Staff: ponad 10 lat budowania produkcyjnego oprogramowania w AI, fintechu, Web3, webie i mobile.',
     blogTitle: 'Artykuły — Pavel Smolin', blogDescription: 'Notatki z budowy produkcyjnych systemów AI i produktów full-stack na TypeScript, Next.js, React Native i Supabase.',
@@ -13,7 +13,7 @@ export const pl: Dictionary = {
     notFoundTitle: 'Nie znaleziono strony — Pavel Smolin', notFoundDescription: 'Żądana strona nie została znaleziona.',
   },
   home: {
-    role: 'Staff Product Engineer · Systemy AI', title: 'Buduję produkcyjne', titleAccent: 'systemy AI.',
+    role: 'Staff Product Engineer · Systemy AI', title: 'Wdrażam', titleAccent: 'systemy AI.',
     intro: 'Jestem Pavel Smolin, product engineer na poziomie Staff z ponad 10-letnim doświadczeniem w budowaniu i wdrażaniu produkcyjnego oprogramowania w AI, fintechu, webie, mobile i Web3. Samodzielnie zbudowałem i rozwijam Council — wielomodelowy produkt AI dostępny w webie, na iOS i Androidzie: architektura, backend, obie aplikacje klienckie i wydania.',
     availability: 'Dostępny od zaraz: role Staff na pełen etat',
     primaryCta: 'Współpracujmy', secondaryCta: 'Zobacz realizacje',

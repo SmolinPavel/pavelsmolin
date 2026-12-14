@@ -6,6 +6,7 @@ import PavelNyc from '../../assets/images/pavel-nyc.jpg';
 import PavelLa from '../../assets/images/pavel-la.jpg';
 import PavelVegas from '../../assets/images/pavel-vegas.jpg';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
+import { services, labels } from '../../i18n/portfolio';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { getPublishedPosts } from '../../lib/blog';
@@ -105,6 +106,16 @@ const portrait = kind === 'services' || kind === 'contact' ? heroPortrait[kind] 
               </article>
             ))}
           </div>
+          <section class="my-12">
+            <h2 class="eyebrow">{labels[locale].approach}</h2>
+            <ul class="mt-5 border-t border-line">
+              {services.map((service) => (
+                <li class="border-b border-line">
+                  <a class="block py-5 text-xl font-bold" href={getLocalizedPath(locale, service.path)}>{service.copy[locale].title} →</a>
+                </li>
+              ))}
+            </ul>
+          </section>
           <aside class="mt-5 grid gap-6 rounded-[1.5rem] border border-line p-7 sm:p-9 md:grid-cols-[1fr_auto] md:items-center">
             <div>
               <p class="text-xs font-bold uppercase tracking-[0.12em] text-muted">{t.services.web3.eyebrow}</p>

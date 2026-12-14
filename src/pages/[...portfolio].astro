@@ -1,0 +1,103 @@
+---
+import { getCollection } from 'astro:content';
+import { SITE_NAME, SITE_URL } from '../consts';
+import { getLocalizedPath, locales, type Locale } from '../i18n/config';
+import { labels, services, studies } from '../i18n/portfolio';
+import { useTranslations } from '../i18n/translations';
+import { getPostPath, getPublishedPosts } from '../lib/blog';
+import { buildBreadcrumbList } from '../lib/breadcrumbs';
+import BaseLayout from '../layouts/BaseLayout.astro';
+import Container from '../components/Container.astro';
+
+interface Props {
+  locale: Locale;
+  entry?: (typeof studies)[number];
+}
+
+// Only emit the explicitly listed static paths, including their localized variants.
+export function getStaticPaths() {
+  return locales.flatMap((locale) =>
+    [undefined, ...studies, ...services].map((entry) => ({
+      params: { portfolio: getLocalizedPath(locale, entry?.path ?? '/work/').slice(1, -1) },
+      props: { locale, entry },
+    })),
+  );
+}
+
+const { locale, entry } = Astro.props;
+const t = useTranslations(locale);
+const label = labels[locale];
+const local = (path: string) => getLocalizedPath(locale, path);
+const isService = entry?.path.startsWith('/services/');
+const section = isService ? 'services' : 'work';
+const copy = entry?.copy[locale];
+const heading = copy?.title ?? label.title;
+const description = copy?.summary ?? label.intro;
+const canonicalPath = local(entry?.path ?? '/work/');
+const posts = getPublishedPosts(await getCollection('blog'), locale);
+const sources = entry?.evidence.map((slug) => {
+  const post = posts.find((item) => item.data.translationKey === slug);
+  if (!post) throw new Error(`Missing published source ${locale}/${slug}`);
+  return post;
+});
+const structuredData = [
+  buildBreadcrumbList([
+    { name: t.nav.home, path: local('/') },
+    { name: t.nav[section], path: local(`/${section}/`) },
+    ...(entry ? [{ name: heading, path: canonicalPath }] : []),
+  ]),
+  {
+    '@type': isService ? 'Service' : entry ? 'WebPage' : 'CollectionPage',
+    name: heading,
+    description,
+    url: new URL(canonicalPath, SITE_URL).href,
+    [isService ? 'provider' : 'author']: { '@id': `${SITE_URL}/#person` },
+    ...(isService ? { areaServed: 'Worldwide' } : { inLanguage: locale }),
+  },
+];
+---
+
+<BaseLayout {locale} title={`${heading} — ${SITE_NAME}`} {description} {canonicalPath} {structuredData}>
+  <section class="border-b border-line bg-surface py-16 sm:py-24">
+    <Container>
+      {entry ? <a href={local(`/${section}/`)} class="eyebrow">← {t.nav[section]}</a> : <p class="eyebrow">{t.nav.work}</p>}
+      <h1 class="display-title mt-7 max-w-5xl text-[clamp(2.4rem,6vw,5rem)] font-bold leading-[1.05] [overflow-wrap:anywhere]">{heading}</h1>
+      <p class="mt-7 max-w-3xl text-xl leading-9 text-muted">{description}</p>
+    </Container>
+  </section>
+  <Container class="py-16 sm:py-24">
+    {copy ? (
+      <div class="grid gap-14 lg:grid-cols-[1.6fr_1fr] lg:gap-24">
+        <article class="min-w-0">
+          <h2 class="text-3xl font-bold">{isService ? label.approach : label.decision}</h2>
+          <p class="mt-5 text-lg leading-8 text-muted">{copy.decision}</p>
+          <h2 class="mt-12 text-3xl font-bold">{isService ? label.deliverable : t.home.caseStudyLabels.outcome}</h2>
+          <p class="mt-5 text-lg leading-8 text-muted">{copy.result}</p>
+          <div class="mt-10 flex flex-wrap gap-4">
+            <a class="button" href={local('/contact/')}>{t.common.getInTouch} →</a>
+            {!isService && <a class="button button-secondary" href="/Pavel_Smolin_CV.pdf" download>{t.home.experienceCv} ↓</a>}
+          </div>
+        </article>
+        <aside class="min-w-0">
+          <h2 class="eyebrow">{label.evidence}</h2>
+          <ul class="mt-5 border-t border-line">
+            {sources?.map((post) => <li class="border-b border-line">
+              <a class="block py-5 font-bold leading-6" href={getPostPath(post)}>{post.data.title} →</a>
+            </li>)}
+          </ul>
+        </aside>
+      </div>
+    ) : (
+      <div class="grid gap-6 lg:grid-cols-3">
+        {studies.map((study, i) => (
+          <article class="flex flex-col rounded-[1.5rem] border border-line bg-card p-7 sm:p-9">
+            <span class="eyebrow">0{i + 1}</span>
+            <h2 class="mt-7 text-3xl font-bold leading-tight">{study.copy[locale].title}</h2>
+            <p class="mb-9 mt-5 leading-7 text-muted">{study.copy[locale].summary}</p>
+            <a class="mt-auto font-bold" aria-label={`${t.home.caseStudyLabels.readMore} — ${study.copy[locale].title}`} href={local(study.path)}>{t.home.caseStudyLabels.readMore} →</a>
+          </article>
+        ))}
+      </div>
+    )}
+  </Container>
+</BaseLayout>

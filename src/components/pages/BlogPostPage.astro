@@ -34,7 +34,7 @@ const blogPostingSchema = {
   datePublished: post.data.pubDate.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   inLanguage: locale,
-  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: SITE_URL },
+  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: new URL(getLocalizedPath(locale, '/about/'), SITE_URL).href },
   mainEntityOfPage: new URL(canonicalPath, Astro.site ?? 'https://pavelsmolin.com'),
   keywords: post.data.tags.join(', '),
 };
@@ -66,10 +66,17 @@ const structuredData = [blogPostingSchema, breadcrumb];
         <a href={getLocalizedPath(locale, '/blog/')} class="inline-flex items-center gap-2 text-sm font-bold text-muted no-underline hover:text-ink"><span aria-hidden="true">←</span>{t.common.backToBlog}</a>
         <div class="mt-12 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs font-bold uppercase tracking-[0.1em] text-muted">
           <span class="text-violet">{post.data.category}</span>
-          <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, locale)}</time>
           <span>{readingTime} {t.common.minutesRead}</span>
         </div>
-        <h1 class="mt-7 text-[clamp(2.7rem,6.5vw,5rem)] font-bold leading-[1.05] tracking-[-0.02em]">{post.data.title}</h1>
+        <h1 class="mt-7 [overflow-wrap:anywhere] text-[clamp(2.7rem,6.5vw,5rem)] font-bold leading-[1.05] tracking-[-0.02em]">{post.data.title}</h1>
+        <div class="mt-6 flex flex-wrap items-baseline gap-x-4 gap-y-2 text-sm text-muted">
+          <a rel="author" href={getLocalizedPath(locale, '/about/')} class="font-bold text-ink">{post.data.author}</a>
+          <span>{t.home.role}</span>
+          <span>{t.common.published} <time datetime={post.data.pubDate.toISOString()}>{formatPostDate(post.data.pubDate, locale)}</time></span>
+          {post.data.updatedDate && post.data.updatedDate > post.data.pubDate && (
+            <span>{t.common.updated} <time datetime={post.data.updatedDate.toISOString()}>{formatPostDate(post.data.updatedDate, locale)}</time></span>
+          )}
+        </div>
         <p class="mt-8 max-w-3xl text-lg leading-8 text-muted sm:text-xl">{post.data.description}</p>
         <div class="mt-10 flex flex-wrap gap-2">{post.data.tags.map((tag) => <span class="rounded-full border border-line px-3 py-1 text-xs font-bold text-muted">{tag}</span>)}</div>
       </Container>
@@ -91,7 +98,6 @@ const structuredData = [blogPostingSchema, breadcrumb];
     )}
     <Container class="max-w-[820px] py-16 sm:py-24">
       <div class="prose"><Content /></div>
-      <footer class="mt-20 border-t border-line pt-8"><p class="text-sm text-muted">{post.data.author} · {formatPostDate(post.data.updatedDate ?? post.data.pubDate, locale)}</p></footer>
     </Container>
   </article>
   {relatedPosts.length > 0 && (

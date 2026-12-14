@@ -8,7 +8,7 @@ export const en: Dictionary = {
     appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Open the web app', viewServices: 'See consulting services', getInTouch: 'Get in touch', opensInNewTab: '(opens in a new tab)',
   },
   seo: {
-    homeTitle: 'Pavel Smolin — Staff Product Engineer | AI Systems',
+    homeTitle: 'Pavel Smolin — Staff AI & Product Engineer',
     homeDescription: 'Staff-level product engineer specializing in production AI systems, TypeScript, React, Node.js, architecture, web, and mobile.',
     servicesTitle: 'AI Architecture, AI Product Engineering & Fractional Staff Engineering',
     servicesDescription: 'Architecture and reliability reviews for LLM systems, hands-on AI product engineering, and fractional Staff-level technical leadership.',
