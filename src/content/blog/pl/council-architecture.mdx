@@ -1,10 +1,11 @@
 ---
 title: 'Jak zbudowałem Council: jeden backend na Next.js + Supabase, dwie aplikacje i trzy modele AI'
 seoTitle: 'Jak zbudowałem Council: Next.js, Supabase i trzy modele AI'
-description: 'Studium przypadku Council: backend na Next.js i Supabase dla aplikacji webowej i Expo, pipeline syntezy przez SSE oraz jedna subskrypcja łącząca Stripe i RevenueCat.'
+description: 'W Council trzy modele odpowiadają równolegle. Serwer Next.js przesyła wspólny wniosek przez SSE do przeglądarki i aplikacji mobilnej. Dane ze Stripe i RevenueCat łączę w Supabase.'
 language: 'pl'
 translationKey: 'council-architecture'
 pubDate: 2026-07-04
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Studium przypadku'
 tags: ['Next.js', 'TypeScript', 'React Native', 'Supabase', 'RevenueCat']
@@ -33,6 +34,8 @@ Council zbudowałem jako prawdziwy produkt, a nie demo. To aplikacja webowa na N
 <Image src={Hook} width={600} format="webp" quality={80} alt="Ekran pytania w Council: wpisanie decyzji i przycisk zwołania council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Ekran pytania: pierwszy council można zwołać bez konta.</figcaption>
 </figure>
+
+W osobnych poradnikach pokazuję, jak w Claude Code sprawdzić [schemat bazy w Supabase](/pl/blog/supabase-mcp-claude-code/) i [katalog RevenueCat](/pl/blog/revenuecat-mcp-claude-code/).
 
 ## Co oznacza „council”
 

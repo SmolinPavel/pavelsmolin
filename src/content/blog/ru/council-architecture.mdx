@@ -1,10 +1,11 @@
 ---
 title: 'Как я построил Council: единый бэкенд на Next.js + Supabase, два приложения и три ИИ-модели'
 seoTitle: 'Как я построил Council: Next.js, Supabase и три ИИ-модели'
-description: 'Кейс о Council: бэкенд на Next.js и Supabase для веб- и Expo-приложений, пайплайн синтеза через SSE и единая подписка, объединяющая Stripe и RevenueCat.'
+description: 'В Council три модели отвечают параллельно. Сервер на Next.js передаёт общий вывод через SSE в браузер и мобильное приложение. Подписки Stripe и RevenueCat я свожу в Supabase.'
 language: 'ru'
 translationKey: 'council-architecture'
 pubDate: 2026-07-04
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Кейс-стади'
 tags: ['Next.js', 'TypeScript', 'React Native', 'Supabase', 'RevenueCat']
@@ -33,6 +34,8 @@ Council — реальный продукт, а не демо. Это веб-п�
 <Image src={Hook} width={600} format="webp" quality={80} alt="Экран запроса Council: ввод вопроса и кнопка «Собрать совет»" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">Экран запроса: совет можно созвать без аккаунта.</figcaption>
 </figure>
+
+В отдельных инструкциях я показал, как в Claude Code проверить [схему базы в Supabase](/ru/blog/supabase-mcp-claude-code/) и [каталог RevenueCat](/ru/blog/revenuecat-mcp-claude-code/).
 
 ## Что значит «совет»
 
