@@ -1,11 +1,11 @@
 ---
 title: 'Google Play: 12 testerów przez 14 dni — jak opublikować aplikację na Androida w 2026'
 seoTitle: 'Google Play: 12 testerów przez 14 dni w 2026 roku'
-description: 'Czego Google Play wymaga od solo dewelopera: weryfikacja urządzenia, test zamknięty z 12 testerami przez 14 dni i rynek wzajemnego testowania, który z tej zasady wyrósł.'
+description: 'Na koncie osobistym Google Play założonym po 13 listopada 2023 r. przed złożeniem wniosku o publikację trzeba mieć co najmniej 12 testerów w teście zamkniętym przez 14 dni z rzędu.'
 language: 'pl'
 translationKey: 'google-play-12-testers'
 pubDate: 2026-09-06
-updatedDate: 2026-10-03
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Poradnik'
 tags: ['Google Play', 'Android', 'Expo', 'EAS', 'Council']
@@ -72,12 +72,12 @@ Testy wewnętrzne opublikowały się natychmiast. Produkcja była szara, a wymag
 |---|---|
 | Opublikować wydanie testu zamkniętego | Przechodzi pełną recenzję zasad, w odróżnieniu od testów wewnętrznych |
 | Co najmniej 12 testerów, którzy dołączyli | Jednocześnie, na prawdziwych kontach Google |
-| Prowadzić test zamknięty przez 14 dni z rzędu | Spadek licznika poniżej 12 przerywa odliczanie |
+| Udział przez 14 kolejnych dni | Każdy z 12 testerów musi spełnić ten warunek |
 | Zgłosić się do produkcji | Ankieta o twoim teście zamkniętym, potem weryfikacja |
 
-Dotyczy to kont osobistych założonych 13 listopada 2023 roku lub później. Moje jest jednym z nich.
+[Wymagania Google Play dotyczące testów](https://support.google.com/googleplay/android-developer/answer/14151465?hl=pl) dotyczą osobistych kont deweloperów założonych po 13 listopada 2023 r. Moje konto też się do nich zalicza.
 
-Rzecz warta zapamiętania: **zegar mierzy dołączenia, nie buildy.** Wydałem trzy wydania na torze zamkniętym w trzy dni, podczas gdy licznik stał w miejscu, i żadne z nich niczego nie zresetowało. Liczy się jedna liczba: ilu ludzi ma teraz twoją aplikację zainstalowaną na koncie Google, które dołączyło do testu.
+W trzy dni opublikowałem trzy wersje w teście zamkniętym. Dla każdej osoby liczy się czas nieprzerwanego udziału. Jeśli ktoś zrezygnuje, jego zastępca zaczyna własne 14 dni od zera.
 
 ## Skąd naprawdę bierze się dwunastu testerów
 
@@ -118,7 +118,7 @@ Trzy prawdziwe błędy, od dziesięciu testerów, w trzy dni. Wszystkie trzy bym
 4. Ustaw na torze Google Group od samego początku, nie listę adresów. Przełączanie później oznacza zapraszanie wszystkich od nowa.
 5. Załóż konto sprzedawcy i produkty w sklepie **zanim** zainstaluje aplikację pierwszy tester, a nie po.
 6. Rekrutuj, zanim będziesz gotowy. Dojście do dwunastu to najdłuższy odcinek i jest w całości społeczny, nie techniczny.
-7. Spokojnie poprawiaj błędy w trakcie testu. Wydania nie resetują zegara; resetują go testerzy, którzy odinstalowują aplikację.
+7. Poprawiaj błędy. Nowe wersje nie przerywają udziału w teście. Sprawdź, ile osób uczestniczyło w nim przez pełne 14 dni.
 
 Build, wpis w sklepie, deklaracje, subskrypcje i trzy poprawki zajęły jakieś sześć godzin realnej pracy rozłożonej na cztery wieczory, w większości prowadzonej z terminala [tym samym zestawem, którego używam do wszystkiego innego](/pl/blog/claude-code-mcps-council/). Namówienie dwunastu osób, żeby nie odinstalowywały aplikacji przez dwa tygodnie, to część, która nie ma żadnego rozwiązania inżynierskiego.
 
