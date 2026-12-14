@@ -1,10 +1,11 @@
 ---
 title: 'How I Built Council: A Next.js + Supabase Backend, Two Apps, Three AI Models'
 seoTitle: 'How I Built Council: Next.js, Supabase, Three AI Models'
-description: 'A case study of Council: a Next.js and Supabase backend behind a web app and an Expo app, an SSE synthesis pipeline, and Stripe + RevenueCat reconciled into one subscription.'
+description: 'I run three models in parallel on a Next.js backend, stream a single verdict to web and mobile over SSE, and reconcile Stripe and RevenueCat subscriptions in Supabase.'
 language: 'en'
 translationKey: 'council-architecture'
 pubDate: 2026-07-04
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Case Study'
 tags: ['Next.js', 'TypeScript', 'React Native', 'Supabase', 'RevenueCat']
@@ -33,6 +34,8 @@ I built Council as a real product, not a demo. It's a Next.js 16 web app and a R
 <Image src={Hook} width={600} format="webp" quality={80} alt="Council's ask screen: type in a decision and tap Convene the council" loading="lazy" style="width: 100%; height: auto; border-radius: 12px; display: block;" />
 <figcaption style="text-align: center; color: #616871; font-size: 0.85rem; margin-top: 0.75rem;">The ask screen — a council can be convened without an account.</figcaption>
 </figure>
+
+Here is how I check the [deployed Supabase schema](/blog/supabase-mcp-claude-code/) and verify the [RevenueCat catalog](/blog/revenuecat-mcp-claude-code/) in Claude Code.
 
 ## What "council" means
 
