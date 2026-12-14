@@ -5,7 +5,7 @@ export const ru: Dictionary = {
   nav: { home: 'Главная', work: 'Проекты', services: 'Услуги', about: 'Обо мне', blog: 'Статьи', contact: 'Контакты', menu: 'Меню', language: 'Язык' },
   common: { readMore: 'Читать статью', viewAllArticles: 'Все статьи', minutesRead: 'мин чтения', published: 'Опубликовано', updated: 'Обновлено', backToBlog: 'Назад к статьям', relatedPosts: 'Похожие статьи', startConversation: 'Обсудить проект', emailMe: 'Написать мне', rights: 'Все права защищены.', switchToDark: 'Переключить на тёмную тему', switchToLight: 'Переключить на светлую тему', appStore: 'App Store', googlePlay: 'Google Play', openWeb: 'Открыть веб-версию', getInTouch: 'Связаться', opensInNewTab: '(откроется в новой вкладке)', viewServices: 'Посмотреть услуги' },
   seo: {
-    homeTitle: 'Павел Смолин — Staff Product Engineer | AI-системы', homeDescription: 'Продуктовый инженер уровня Staff: production AI-системы, TypeScript, React, Node.js, архитектура, веб и мобильные приложения.',
+    homeTitle: 'Павел Смолин — Staff Product Engineer, ИИ-системы', homeDescription: 'Продуктовый инженер уровня Staff: production AI-системы, TypeScript, React, Node.js, архитектура, веб и мобильные приложения.',
     servicesTitle: 'Архитектура AI-систем, AI-разработка и Staff Engineer на частичную занятость', servicesDescription: 'Аудит архитектуры и надёжности LLM-систем, практическая разработка AI-продуктов и техническое лидерство уровня Staff.',
     aboutTitle: 'О Павле Смолине — Staff Product Engineer', aboutDescription: 'Продуктовый инженер уровня Staff: 10+ лет production-разработки в AI, финтехе, Web3, вебе и мобайле.',
     blogTitle: 'Статьи — Павел Смолин', blogDescription: 'Заметки о production AI-системах и full-stack продуктах на TypeScript, Next.js, React Native и Supabase.',
@@ -13,7 +13,7 @@ export const ru: Dictionary = {
     notFoundTitle: 'Страница не найдена — Павел Смолин', notFoundDescription: 'Запрошенная страница не найдена.',
   },
   home: {
-    role: 'Staff Product Engineer · AI-системы', title: 'Строю production', titleAccent: 'AI-системы.',
+    role: 'Staff Product Engineer · AI-системы', title: 'Разрабатываю', titleAccent: 'ИИ-системы.',
     intro: 'Я Павел Смолин, продуктовый инженер уровня Staff: более 10 лет создаю и запускаю production-софт в AI, финтехе, вебе, мобайле и Web3. В одиночку построил и развиваю Council — мультимодельный AI-продукт для веба, iOS и Android: архитектура, бэкенд, оба клиента и релизы.',
     availability: 'Открыт к Staff-ролям на полную занятость',
     primaryCta: 'Работать вместе', secondaryCta: 'Посмотреть проекты',

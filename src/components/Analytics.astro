@@ -49,6 +49,9 @@ const profiles = { linkedin: SITE_LINKEDIN_URL, github: SITE_GITHUB_URL, x: SITE
       }
       if (href.startsWith('#')) return;
       const url = new URL(href, location.href);
+      if (url.origin === location.origin && url.pathname === '/Pavel_Smolin_CV.pdf') {
+        gtag('event', 'cv_download', { transport_type: 'beacon' });
+      }
       if (url.origin === location.origin && /^\/(?:(?:ru|pl)\/)?contact\/?$/.test(url.pathname)) {
         gtag('event', 'cta_click', { link_text: text, transport_type: 'beacon' });
       }
