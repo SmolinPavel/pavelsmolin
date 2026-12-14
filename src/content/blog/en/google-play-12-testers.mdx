@@ -1,11 +1,11 @@
 ---
 title: 'Google Play’s 12 Testers for 14 Days Rule: Publishing an Android App in 2026'
 seoTitle: 'Google Play 12 Testers for 14 Days Rule, Explained (2026)'
-description: 'What Google Play actually requires from a solo developer now: device verification, a closed test with 12 testers for 14 days, and the tester-swap economy that rule created.'
+description: 'For personal Google Play accounts created after 13 November 2023, at least 12 testers must stay opted into a closed test for 14 days before you can apply for production.'
 language: 'en'
 translationKey: 'google-play-12-testers'
 pubDate: 2026-09-06
-updatedDate: 2026-10-03
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['Google Play', 'Android', 'Expo', 'EAS', 'Council']
@@ -72,12 +72,12 @@ Internal testing published instantly. Production was grey, with the requirements
 |---|---|
 | Publish a closed testing release | Goes through full policy review, unlike internal |
 | At least 12 testers opted in | Simultaneously, on real Google accounts |
-| Run the closed test for 14 continuous days | The count dropping below 12 breaks the run |
+| Stay opted in for 14 consecutive days | Each of the 12 testers must qualify individually |
 | Apply for production | A questionnaire about your closed test, then a review |
 
-This applies to personal accounts created on or after 13 November 2023. Mine is one of them.
+The [Google Play testing requirements](https://support.google.com/googleplay/android-developer/answer/14151465?hl=en) apply to personal developer accounts created after 13 November 2023, including mine.
 
-The thing worth internalizing: **the clock measures opt-ins, not builds.** I shipped three closed-track releases in three days while the counter sat still, and none of them reset anything. The only number that matters is how many people currently have your app installed with a Google account that opted in.
+I shipped three closed releases in three days. What counts is how long each tester has stayed opted in. If someone leaves, a replacement starts their own 14 days.
 
 ## Where twelve testers actually come from
 
@@ -118,7 +118,7 @@ Three real bugs, from ten testers, in three days. I would have shipped all three
 4. Put the track on a Google Group from the very beginning, not an email list. Switching later means re-inviting everyone.
 5. Set up the merchant account and store products *before* the first tester installs, not after.
 6. Recruit before you're ready. Getting to twelve is the long pole, and it is entirely social, not technical.
-7. Fix bugs freely during the test. Releases don't reset the clock; testers uninstalling does.
+7. Keep fixing bugs. New releases do not interrupt participation. Check how many testers have stayed opted in for the full 14 days.
 
 The build, the store listing, the declarations, the subscriptions and the three bug fixes took about six hours of actual work, spread over four evenings, mostly driven from a terminal through [the same setup I use for everything else](/blog/claude-code-mcps-council/). Getting twelve people to keep an app installed for a fortnight is the part with no engineering solution at all.
 
