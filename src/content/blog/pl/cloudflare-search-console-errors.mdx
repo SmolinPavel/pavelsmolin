@@ -1,11 +1,11 @@
 ---
 title: 'Jak naprawić błąd 404 na /cdn-cgi/l/email-protection w Search Console (zaciemnianie e-maili w Cloudflare)'
-seoTitle: 'Jak naprawić 404 na /cdn-cgi/l/email-protection'
-description: 'Dwa błędy w Search Console, których mój kod nie wygenerował: zaciemnianie e-maili w Cloudflare tworzy adres 404, a rekord www wciąż wskazuje parking Namecheap.'
+seoTitle: 'Błąd 404 dla /cdn-cgi/l/email-protection w Search Console'
+description: 'Cloudflare może zastąpić adres e-mail linkiem do /cdn-cgi/l/email-protection. Aby usunąć błąd 404 w Search Console, otocz link komentarzami email_off.'
 language: 'pl'
 translationKey: 'cloudflare-search-console-errors'
 pubDate: 2026-09-25
-updatedDate: 2026-10-28
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Poradnik'
 tags: ['Cloudflare', 'SEO', 'Search Console', 'DNS', 'Astro']
@@ -17,16 +17,9 @@ socialImageFit: cover
 
 import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
-Ta strona jest statyczna. [Buduje ją Astro](/pl/blog/perfect-seo-score/),
-serwuje Cloudflare Pages, a CI sprawdza każdy pull request. Build nigdy nie
-wygenerował zepsutego linku. Mimo to Search Console znalazł na niej dwa błędy:
-`Not found (404)` i `Server error (5xx)`.
+Sprawdź kod HTML zwracany przez Cloudflare. Jeśli usługa zmieniła link do adresu e-mail, wstaw `<!--email_off-->` przed całym linkiem i `<!--/email_off-->` za nim. Po wdrożeniu ponownie sprawdź HTML na stronie i uruchom weryfikację poprawki w Search Console. Adres będzie widoczny dla botów zbierających adresy e-mail.
 
-Żaden nie pochodził z repozytorium. Oba wzięły się z konfiguracji Cloudflare,
-który stoi przed stroną, więc nie złapałby ich ani build, ani testy, ani
-lokalny podgląd. Poniżej: czym był każdy z nich, jak sprawdzić, czy masz to
-samo, i jak to naprawić — na wypadek, gdybyś trafił tu, wklejając adres z
-raportu do wyszukiwarki.
+Na [tej stronie w Astro](/pl/blog/perfect-seo-score/) znalazłem też błąd 525 dla `www`. Niżej opisuję, jak poprawiłem rekord DNS.
 
 ## 404: `/cdn-cgi/l/email-protection`
 

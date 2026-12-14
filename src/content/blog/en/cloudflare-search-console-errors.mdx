@@ -1,11 +1,11 @@
 ---
 title: 'How to Fix the Search Console 404 on /cdn-cgi/l/email-protection (Cloudflare Email Obfuscation)'
-seoTitle: 'Fix the /cdn-cgi/l/email-protection 404 in Search Console'
-description: 'Two Search Console errors my code never produced: Cloudflare email obfuscation minting a 404 URL, and a www record still aimed at a Namecheap parking page.'
+seoTitle: 'Fix /cdn-cgi/l/email-protection 404 in Google Search Console'
+description: 'Cloudflare Email Address Obfuscation can trigger a /cdn-cgi/l/email-protection 404 in Search Console. Exclude the email link with email_off and verify the deployed HTML.'
 language: 'en'
 translationKey: 'cloudflare-search-console-errors'
 pubDate: 2026-09-25
-updatedDate: 2026-10-28
+updatedDate: 2026-12-14
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['Cloudflare', 'SEO', 'Search Console', 'DNS', 'Astro']
@@ -17,15 +17,9 @@ socialImageFit: cover
 
 import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
-This site is static. [Astro builds it](/blog/perfect-seo-score/), Cloudflare
-Pages serves it, and CI checks every pull request. The build has never produced
-a broken link. Search Console still reported two errors on it: a `Not found (404)`
-and a `Server error (5xx)`.
+Check the HTML that Cloudflare serves. If it rewrote your mail link, put `<!--email_off-->` before the entire link and `<!--/email_off-->` after it. Redeploy, check the live HTML again and start validation in Search Console. The address will be visible to scrapers.
 
-Neither came from the repository. Both came from Cloudflare configuration that
-sits in front of the site, which is why no build, test, or local preview could
-have caught them. Here is what each one was, how to confirm it's yours, and the
-fix, in case you landed here by pasting the URL into a search box.
+On [this Astro site](/blog/perfect-seo-score/) I also found a separate 525 error on `www`. I cover that DNS fix below.
 
 ## The 404: `/cdn-cgi/l/email-protection`
 
