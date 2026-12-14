@@ -253,6 +253,7 @@
   .prose ul, .prose ol { padding-left: 1.5rem; }
   .prose li + li { margin-top: 0.5rem; }
   .prose blockquote { border-left: 3px solid var(--color-violet); padding-left: 1.25rem; color: var(--color-ink); font-size: 1.2em; }
+  .prose :not(pre) > code { overflow-wrap: anywhere; }
   .prose code { border-radius: 0.3rem; background: var(--color-surface); padding: 0.12rem 0.35rem; font-size: 0.9em; }
   .prose pre { overflow-x: auto; border-radius: 1rem; background: var(--color-contrast); padding: 1.25rem; color: white; }
   .prose pre code { background: transparent; padding: 0; }
