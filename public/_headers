@@ -6,3 +6,6 @@
 
 /pl/rss.xml
   X-Robots-Tag: noindex
+
+/llms-full.txt
+  X-Robots-Tag: noindex

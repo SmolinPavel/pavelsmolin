@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL } from '../../consts';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
-import { formatPostDate, getPostAlternates, getPostPath, getReadingTime, getRelatedPosts, type BlogPost } from '../../lib/blog';
+import { formatPostDate, getPostAlternates, getPostPath, getReadingTime, getWordCount, getRelatedPosts, type BlogPost } from '../../lib/blog';
 import { buildBreadcrumbList } from '../../lib/breadcrumbs';
 import ArticleCard from '../ArticleCard.astro';
 import Container from '../Container.astro';
@@ -35,6 +35,9 @@ const blogPostingSchema = {
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   inLanguage: locale,
   author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: new URL(getLocalizedPath(locale, '/about/'), SITE_URL).href },
+  publisher: { '@id': `${SITE_URL}/#person` },
+  wordCount: getWordCount(post.body),
+  ...(post.data.category && { articleSection: post.data.category }),
   mainEntityOfPage: new URL(canonicalPath, Astro.site ?? 'https://pavelsmolin.com'),
   keywords: post.data.tags.join(', '),
 };

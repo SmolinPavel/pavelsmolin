@@ -13,6 +13,8 @@ export const COUNCIL_URLS = {
   appStore: 'https://apps.apple.com/app/council-ai-advisors/id6784797158',
   googlePlay: 'https://play.google.com/store/apps/details?id=com.isingwithaz.council',
 } as const;
+// Same @id as the Organization node on trycouncil.app, so both sites describe one entity.
+export const COUNCIL_ORG_ID = 'https://trycouncil.app/#organization';
 export const REFERRAL_URLS = {
   revenuecat: 'https://get.revenuecat.com/jdlpp8wdymgu',
   wise: 'https://wise.com/invite/dic/pavels1194',

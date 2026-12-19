@@ -27,6 +27,7 @@ export const GET: APIRoute = async () => {
     `# ${SITE_NAME}`,
     `> ${SITE_DESCRIPTION}`,
     `Pavel Smolin is a Staff-level product engineer and consultant who builds production AI systems end to end (multi-model orchestration, structured outputs, streaming, evaluation, latency and cost) and ships web and mobile products with TypeScript, Next.js, React Native and Supabase. He built and runs Council, a multi-model AI product on web, iOS and Android. He is available now for full-time Staff-level product and AI engineering roles, and for a limited number of remote consulting engagements. The site is published in English, Russian and Polish.`,
+    `Full text of every English article: ${SITE_URL}/llms-full.txt`,
     `## Pages\n\n${pages.map(([name, path, description]) => `- [${name}](${SITE_URL}${path}): ${description}`).join('\n')}`,
     `## Original research\n\n- [Model confidence](${SITE_URL}/work/multi-model-evaluation/) — 98 matched sessions from a sample of 222.\n- [LLM latency](${SITE_URL}/work/llm-latency-optimization/) — how often Council needed research across 135 runs.`,
     ...sections,

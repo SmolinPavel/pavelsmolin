@@ -33,13 +33,35 @@ export const getRelatedPosts = (post: BlogPost, posts: BlogPost[], limit = 3): B
     .slice(0, limit);
 };
 
-export const getReadingTime = (body = ''): number => {
-  const plainText = body
+export const getWordCount = (body = ''): number =>
+  body
     .replace(/```[\s\S]*?```/g, ' ')
     .replace(/<[^>]+>/g, ' ')
-    .replace(/[#_*`>\[\](){}|-]/g, ' ');
-  const words = plainText.trim().split(/\s+/u).filter(Boolean).length;
-  return Math.max(1, Math.ceil(words / 220));
+    .replace(/[#_*`>\[\](){}|-]/g, ' ')
+    .trim()
+    .split(/\s+/u)
+    .filter(Boolean).length;
+
+export const getReadingTime = (body = ''): number => Math.max(1, Math.ceil(getWordCount(body) / 220));
+
+// MDX source as plain Markdown for llms-full.txt: drops the ESM imports/exports and
+// component tags outside code fences, and keeps image alt text.
+export const toPlainMarkdown = (body = ''): string => {
+  let inFence = false;
+  return body
+    .split('\n')
+    .flatMap((line) => {
+      if (/^\s*(```|~~~)/.test(line)) inFence = !inFence;
+      if (inFence || /^\s*(```|~~~)/.test(line)) return [line];
+      if (/^(import|export)\s/.test(line)) return [];
+      const image = line.match(/^\s*<Image\b[^>]*\balt="([^"]*)"[^>]*\/>\s*$/);
+      if (image) return image[1] ? [`[Image: ${image[1]}]`] : [];
+      if (/^\s*<Fragment\b.*\/>\s*$/.test(line) || /^\s*<[A-Z][\w.]*\b[^>]*\/>\s*$/.test(line)) return [];
+      return [line];
+    })
+    .join('\n')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim();
 };
 
 export const formatPostDate = (date: Date, locale: Locale): string =>

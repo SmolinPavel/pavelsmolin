@@ -1,6 +1,6 @@
 ---
 import { getCollection } from 'astro:content';
-import { SITE_NAME, SITE_URL } from '../consts';
+import { COUNCIL_ORG_ID, SITE_NAME, SITE_URL } from '../consts';
 import { getLocalizedPath, locales, type Locale } from '../i18n/config';
 import { labels, services, studies } from '../i18n/portfolio';
 import { useTranslations } from '../i18n/translations';
@@ -52,7 +52,7 @@ const structuredData = [
     description,
     url: new URL(canonicalPath, SITE_URL).href,
     [isService ? 'provider' : 'author']: { '@id': `${SITE_URL}/#person` },
-    ...(isService ? { areaServed: 'Worldwide' } : { inLanguage: locale }),
+    ...(isService ? { areaServed: 'Worldwide' } : { inLanguage: locale, about: { '@id': COUNCIL_ORG_ID } }),
   },
 ];
 ---
