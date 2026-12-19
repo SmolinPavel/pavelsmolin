@@ -2,7 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Font, getImage } from 'astro:assets';
 import DefaultImage from '../assets/images/pavel-sf.jpg';
-import { SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL, SITE_X_HANDLE, SITE_X_URL } from '../consts';
+import { COUNCIL_ORG_ID, COUNCIL_URLS, SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL, SITE_X_HANDLE, SITE_X_URL } from '../consts';
 import { defaultLocale, getLocalizedPath, locales, type AlternateLinks, type Locale } from '../i18n/config';
 import '../styles/global.css';
 
@@ -61,15 +61,25 @@ const graph: Record<string, unknown>[] = [
     name: SITE_NAME,
     url: new URL(getLocalizedPath(locale, '/about/'), SITE_URL).href,
     image: new URL('/avatar-512.png', SITE_URL).href,
+    description: 'Staff-level product engineer and consultant who builds production AI systems end to end and ships web and mobile products. Founder and engineer of Council, a multi-model AI app on web, iOS and Android.',
     jobTitle: 'Staff Product Engineer',
     knowsAbout: ['AI systems', 'Large language models', 'Product engineering', 'Software architecture', 'TypeScript', 'Node.js', 'React', 'Next.js', 'React Native', 'Web3'],
     sameAs: [SITE_LINKEDIN_URL, SITE_GITHUB_URL, SITE_X_URL],
+  },
+  {
+    '@type': 'Organization',
+    '@id': COUNCIL_ORG_ID,
+    name: 'Council',
+    url: COUNCIL_URLS.web,
+    founder: { '@id': `${SITE_URL}/#person` },
+    sameAs: [COUNCIL_URLS.appStore, COUNCIL_URLS.googlePlay],
   },
   {
     '@type': 'WebSite',
     '@id': `${SITE_URL}/#website`,
     url: SITE_URL,
     name: SITE_NAME,
+    publisher: { '@id': `${SITE_URL}/#person` },
     inLanguage: locales,
   },
   ...(Array.isArray(structuredData) ? structuredData : structuredData ? [structuredData] : []),
