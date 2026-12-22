@@ -1,0 +1,251 @@
+---
+title: 'How to Sync Stripe and RevenueCat Subscriptions Across Web, iOS and Android'
+seoTitle: 'Sync Stripe and RevenueCat Subscriptions: One Pro Status'
+description: 'Two webhooks, one Supabase table and one Slack channel: how I keep a single Pro status across Stripe and RevenueCat, and the edge cases that broke it.'
+language: 'en'
+translationKey: 'stripe-revenuecat-sync'
+pubDate: 2026-12-22
+author: 'Pavel Smolin'
+category: 'Guide'
+tags: ['Stripe', 'RevenueCat', 'Supabase', 'Subscriptions', 'Council']
+featured: true
+heroImage: ../../../assets/blog/stripe-revenuecat-sync/hero.png
+heroImageAlt: 'The headline One Pro status, two payment providers beside a card where Stripe and RevenueCat webhooks write to one subscriptions table, with a Slack line reading Web trial started'
+socialImageFit: cover
+---
+
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
+
+To keep Stripe and RevenueCat subscriptions in sync, give each provider its
+own webhook, have both write to one `subscriptions` table keyed by your user
+id, and make every paywall read that table. The app never asks which store
+the money came from.
+
+That is how [Council](/blog/council-architecture/) works: Stripe on the web,
+RevenueCat for the App Store and Google Play, Supabase in the middle. The
+happy path is short. Most of this post is about the cases that broke it, and
+the Slack channel that now tells me when something happens.
+
+## Do you need two webhooks at all?
+
+Maybe not. RevenueCat can
+[track Stripe Billing purchases](https://www.revenuecat.com/docs/web/integrations/stripe),
+including ones made outside its own checkout. Then RevenueCat holds the
+entitlement for every platform.
+
+| | Stripe through RevenueCat | Two webhooks, one table |
+| --- | --- | --- |
+| Source of truth | RevenueCat | Your database |
+| Webhook handlers | One | Two |
+| Slack alerts for web sales | Included | You write them |
+| Web checkout | Within RevenueCat's supported Stripe features | Anything Stripe offers |
+| Linking web and mobile users | Still your job | Still your job |
+
+If you are starting today with a plain monthly plan, try the first column
+first. Council uses the second: the backend already checks quotas in
+Supabase, so a Pro check is one more read from the same database, and web
+checkout talks to Stripe directly.
+
+## The table
+
+One row per customer. This is a simplified version of Council's schema:
+
+```sql
+create table public.subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid unique references auth.users(id) on delete cascade,
+  anon_id uuid unique,
+  status text not null check (status in ('active', 'expired')),
+  provider text not null check (provider in ('stripe', 'revenuecat')),
+  provider_sub_id text,
+  stripe_customer_id text,
+  current_period_end timestamptz,
+  updated_at timestamptz not null default now(),
+  check (user_id is not null or anon_id is not null)
+);
+
+alter table public.subscriptions enable row level security;
+```
+
+There are only two statuses. Trials, renewals and cancelled plans that are
+still paid up are all `active`. With row level security on and no policy, the
+browser cannot read or write the table; only the server can.
+
+`anon_id` is there because people pay before they sign in. More on that
+below.
+
+## Map both providers to the same two states
+
+| What happened | Stripe | RevenueCat | Row |
+| --- | --- | --- | --- |
+| Trial or purchase | `checkout.session.completed` | `INITIAL_PURCHASE` | `active` |
+| Renewal | `customer.subscription.updated` | `RENEWAL` | `active`, new end date |
+| Auto-renew turned off | `customer.subscription.updated` | `CANCELLATION` | no change |
+| Auto-renew back on | `customer.subscription.updated` | `UNCANCELLATION` | `active` |
+| Access ended | `customer.subscription.deleted` | `EXPIRATION` | `expired` |
+
+The third row is the one to get right. A cancellation means "don't charge me
+again", not "lock me out now". The customer has paid until the end of the
+period, so access stays until `EXPIRATION` or `customer.subscription.deleted`.
+
+The RevenueCat side then comes down to two sets:
+
+```ts
+const GRANT_ACCESS = new Set(["INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION"]);
+const REVOKE_ACCESS = new Set(["EXPIRATION"]);
+```
+
+On the Stripe side, `active` and `trialing` count as active, and everything
+else is expired.
+
+## Link one person across three stores
+
+A webhook is only useful if you know whose it is.
+
+- **Stripe:** pass your user id as `client_reference_id` when you create the
+  Checkout Session. Save `stripe_customer_id` on the first event, because
+  later subscription events name the customer, not your user.
+- **RevenueCat:** call `Purchases.logIn(userId)` with the same id. It arrives
+  as `app_user_id`.
+
+Now the harder case: someone buys on the first-run paywall, before creating
+an account. RevenueCat sends `INITIAL_PURCHASE` under an id like
+`$RCAnonymousID:…`, and there is no user to give access to. When that person
+signs in a minute later, no new purchase event arrives. In Council this meant
+a paying customer could sit on the free limits until the next renewal.
+
+Two things fixed it:
+
+1. The webhook looks for a user id in `app_user_id`, then `aliases`, then
+   `original_app_user_id`. If there is none, it records the event and returns
+   200. A retry would send the same body, so an error helps nobody.
+2. The app calls a sync endpoint after every purchase and every sign-in. The
+   server asks RevenueCat's API whether this user has an active subscription
+   and updates the row. It can only grant access, never remove it.
+
+On the web, a signed-out checkout puts an anonymous id in the session
+metadata. The row is stored under `anon_id` and moves to the account at the
+next sign-in.
+
+## What breaks
+
+**The same event arrives twice.** Both providers say this can happen. An
+upsert on `user_id` makes the row safe to write again. Side effects such as
+analytics, emails and Slack messages are not, so send them only when the row
+actually changed state, or remember the event id.
+
+**Events arrive out of order.** Stripe
+[doesn't guarantee ordering](https://docs.stripe.com/webhooks#event-ordering).
+When the order matters, fetch the current subscription from the API instead
+of trusting the payload. RevenueCat
+[recommends the same](https://www.revenuecat.com/docs/integrations/webhooks):
+treat any webhook as a signal to read the customer again.
+
+**An old subscription closes a new one.** Someone's iOS plan runs out after
+they have subscribed on the web. If the `EXPIRATION` handler only looks at
+the user id, it switches off a subscription they are paying for. Before
+marking a row expired, check that `provider` and `provider_sub_id` match the
+event. The leftover ids matter too: I had to clear an old
+`stripe_customer_id` when a mobile purchase took over a row, because a late
+Stripe event could still find it.
+
+**Someone pays twice.** Check for an active row before creating a Checkout
+Session, whichever provider it came from. Council returns a 409 and shows
+"You're on Pro" instead.
+
+**A sync erases the end date.** Seconds after a purchase, RevenueCat's API
+may not have an end date yet. My sync wrote that `null` over the date the
+webhook had just saved, and the trial reminder never went out. Leave unknown
+fields out of the update.
+
+**Someone deletes their account.** Deleting your row doesn't stop Stripe from
+charging the card. Cancel the Stripe subscription first, and if that fails,
+don't delete the account. For store subscriptions, tell people to cancel in
+the App Store or Google Play before they go.
+
+**A payment fails.** A RevenueCat `BILLING_ISSUE` doesn't mean the
+subscription is over, since the store may still be in its grace period. Keep
+access and ask the customer to update their card.
+
+## Put both providers in one Slack channel
+
+RevenueCat has a
+[built-in Slack integration](https://www.revenuecat.com/docs/integrations/third-party-integrations/slack).
+You create a Slack app with an incoming webhook, paste the URL into
+RevenueCat, and trials, renewals and cancellations start showing up.
+
+It only reports purchases RevenueCat knows about. With Stripe on a separate
+webhook, web sales are missing, and the channel gives no hint of that. I
+found Council's first web trial by reading the database.
+
+So the Stripe webhook now posts to the same channel:
+
+```ts
+export async function postSlackAlert(text: string, url?: string) {
+  if (!url) return false;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(5_000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+```
+
+A message looks like this:
+
+```text
+⏳ Web trial started: 9.99 USD, trial ends 2026-12-25 14:30 UTC,
+from pricing_page, user `8f2c…` · Stripe
+```
+
+Four rules keep it useful:
+
+- **Write the row first, then post.** Slack being down must never make the
+  webhook fail, or Stripe will retry a payment you have already handled.
+- **Say where it came from.** Every Stripe message starts with "Web", so it
+  can't be confused with a store purchase.
+- **Link to the Stripe customer, and leave out the email.** An internal id is
+  enough to look someone up.
+- **Post failed payments too.** `invoice.payment_failed` is the message you
+  can still act on.
+
+One trap: a cancellation in Stripe's Customer Portal can set `cancel_at`
+while `cancel_at_period_end` stays `false`. I only checked the second field,
+so some trial cancellations never reached Slack. Check both.
+
+## "I paid, but I still see the paywall"
+
+With this setup there are three places to look, in this order:
+
+1. **Slack.** Is there a message for this purchase? If so, the provider saw
+   the payment.
+2. **The webhook log.** Did your endpoint return 200, and did it find a user?
+   An unlinked purchase returns 200 as well.
+3. **The row.** Is it `active`, under the right `user_id`, with an end date in
+   the future?
+
+If the row is right and the paywall is still there, the client is showing
+cached data. Refetch the subscription after every purchase.
+
+I do most of this from the terminal, with
+[RevenueCat, Vercel and Supabase connected to Claude Code](/blog/claude-code-mcps-council/).
+
+## The short version
+
+- One table decides who is Pro. Providers write to it, apps read it.
+- Cancelling is not expiring.
+- Use the same user id everywhere, and plan for people who pay before they
+  sign in.
+- An expiry may only close the subscription it belongs to.
+- Put web and store events in one Slack channel, so a missing one stands out.
+
+If you are adding mobile subscriptions to a web product, or the other way
+round, [get in touch](/contact/). I have already made these mistakes.
+
+<AIConsultingCTA />

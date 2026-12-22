@@ -234,6 +234,8 @@ if (GRANT_ACCESS.has(type)) {
 
 Every quota check and paywall decision in the app reads this one table: it never has to know or care which store a given user paid through. The one gotcha worth flagging for anyone doing the same: RevenueCat's native module isn't available in Expo Go, only in a real dev build, which means purchase testing can't happen in the fastest local loop; budget for that when planning a mobile subscription rollout. Crypto payments are next on the roadmap, as a third provider reconciled into this same table rather than a parallel system.
 
+The full setup, with account linking, the edge cases and Slack alerts, is in [how to sync Stripe and RevenueCat](/blog/stripe-revenuecat-sync/).
+
 ## One Supabase project, two independently-coded clients
 
 It would be easy to overclaim here, so to be precise: the web app and the mobile app don't share a code package. There's no monorepo workspace linking them: `mobile/` has its own `analytics.ts`, its own API types, written independently rather than imported from the root `lib/`. What's actually shared is the Supabase project itself (schema, RLS policies, and the single Postgres source of truth) and the API contract: the mobile app is just another client hitting the same `/api/council`, the same session-claim endpoint, the same subscription state. The two codebases mirror each other's conventions (event names, quota rules, auth flow) by discipline, documented side by side in each app's own guidance file, not by a shared import. For a two-app product built solo, that turned out to be the right amount of coupling: one backend that can't drift, two clients that can evolve at their own pace.

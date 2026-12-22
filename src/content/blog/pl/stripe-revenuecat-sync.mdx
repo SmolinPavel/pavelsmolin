@@ -1,0 +1,259 @@
+---
+title: 'Jak zsynchronizować subskrypcje Stripe i RevenueCat w przeglądarce, na iOS i Androidzie'
+seoTitle: 'Jak zsynchronizować subskrypcje Stripe i RevenueCat'
+description: 'Dwa webhooki, jedna tabela w Supabase i jeden kanał na Slacku: jak utrzymuję wspólny status Pro dla Stripe i RevenueCat oraz co go psuło.'
+language: 'pl'
+translationKey: 'stripe-revenuecat-sync'
+pubDate: 2026-12-22
+author: 'Pavel Smolin'
+category: 'Poradnik'
+tags: ['Stripe', 'RevenueCat', 'Supabase', 'Subscriptions', 'Council']
+featured: true
+heroImage: ../../../assets/blog/stripe-revenuecat-sync/hero.png
+heroImageAlt: 'Nagłówek One Pro status, two payment providers obok karty, na której webhooki Stripe i RevenueCat zapisują do jednej tabeli subscriptions, a niżej widać wiadomość na Slacku o rozpoczęciu okresu próbnego w przeglądarce'
+socialImageFit: cover
+---
+
+import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
+
+Żeby subskrypcje Stripe i RevenueCat się nie rozjeżdżały, daj każdemu
+dostawcy osobny webhook. Niech oba zapisują do jednej tabeli `subscriptions` z
+kluczem w postaci id użytkownika, a każdy ekran płatności czyta tylko z niej.
+Aplikacja nie musi wiedzieć, przez który sklep przyszły pieniądze.
+
+Tak działa [Council](/pl/blog/council-architecture/): Stripe w przeglądarce,
+RevenueCat dla App Store i Google Play, a pośrodku Supabase. Podstawowy
+scenariusz jest krótki. Większość tego wpisu dotyczy przypadków, które go
+psuły, oraz kanału na Slacku, na którym widzę teraz każde zdarzenie.
+
+## Czy w ogóle potrzebujesz dwóch webhooków?
+
+Być może nie. RevenueCat potrafi
+[śledzić zakupy ze Stripe Billing](https://www.revenuecat.com/docs/web/integrations/stripe),
+także te dokonane poza jego własnym formularzem płatności. Wtedy to RevenueCat
+przechowuje uprawnienia dla wszystkich platform.
+
+| | Stripe przez RevenueCat | Dwa webhooki, jedna tabela |
+| --- | --- | --- |
+| Źródło prawdy | RevenueCat | Twoja baza danych |
+| Obsługa webhooków | Jeden | Dwa |
+| Powiadomienia na Slacku o sprzedaży w przeglądarce | Gotowe | Piszesz je samodzielnie |
+| Płatność w przeglądarce | W granicach tego, co RevenueCat obsługuje w Stripe | Wszystko, co oferuje Stripe |
+| Powiązanie użytkowników z obu światów | Po Twojej stronie | Po Twojej stronie |
+
+Jeśli zaczynasz dziś i sprzedajesz zwykły plan miesięczny, najpierw wypróbuj
+pierwszą opcję. Council korzysta z drugiej: backend i tak sprawdza limity w
+Supabase, więc sprawdzenie Pro to jeszcze jeden odczyt z tej samej bazy, a
+płatność w przeglądarce idzie bezpośrednio przez Stripe.
+
+## Tabela
+
+Jeden wiersz na klienta. To uproszczona wersja schematu z Council:
+
+```sql
+create table public.subscriptions (
+  id uuid primary key default gen_random_uuid(),
+  user_id uuid unique references auth.users(id) on delete cascade,
+  anon_id uuid unique,
+  status text not null check (status in ('active', 'expired')),
+  provider text not null check (provider in ('stripe', 'revenuecat')),
+  provider_sub_id text,
+  stripe_customer_id text,
+  current_period_end timestamptz,
+  updated_at timestamptz not null default now(),
+  check (user_id is not null or anon_id is not null)
+);
+
+alter table public.subscriptions enable row level security;
+```
+
+Statusy są tylko dwa. Okres próbny, odnowienie i plan anulowany, ale wciąż
+opłacony, to zawsze `active`. Row level security jest włączone, a polityk nie
+ma, więc przeglądarka nie może tej tabeli ani odczytać, ani zmienić. Dostęp ma
+tylko serwer.
+
+Kolumna `anon_id` istnieje dlatego, że ludzie płacą przed zalogowaniem. Więcej
+o tym niżej.
+
+## Sprowadź zdarzenia do dwóch stanów
+
+| Co się stało | Stripe | RevenueCat | Wiersz |
+| --- | --- | --- | --- |
+| Okres próbny lub zakup | `checkout.session.completed` | `INITIAL_PURCHASE` | `active` |
+| Odnowienie | `customer.subscription.updated` | `RENEWAL` | `active`, nowa data końca |
+| Wyłączone automatyczne odnawianie | `customer.subscription.updated` | `CANCELLATION` | bez zmian |
+| Ponownie włączone odnawianie | `customer.subscription.updated` | `UNCANCELLATION` | `active` |
+| Koniec dostępu | `customer.subscription.deleted` | `EXPIRATION` | `expired` |
+
+Najbardziej uważaj na trzeci wiersz. Anulowanie znaczy „nie pobierajcie
+kolejnej opłaty”, a nie „zablokujcie mnie teraz”. Okres jest już opłacony, więc
+dostęp trwa do `EXPIRATION` albo `customer.subscription.deleted`.
+
+Po stronie RevenueCat wystarczą dwa zbiory:
+
+```ts
+const GRANT_ACCESS = new Set(["INITIAL_PURCHASE", "RENEWAL", "UNCANCELLATION"]);
+const REVOKE_ACCESS = new Set(["EXPIRATION"]);
+```
+
+Po stronie Stripe za aktywne uznaję statusy `active` i `trialing`, a wszystkie
+pozostałe za `expired`.
+
+## Jedna osoba w trzech sklepach
+
+Webhook przydaje się tylko wtedy, gdy wiadomo, kogo dotyczy.
+
+- **Stripe:** przy tworzeniu Checkout Session przekaż id użytkownika w
+  `client_reference_id`. Przy pierwszym zdarzeniu zapisz `stripe_customer_id`,
+  bo późniejsze zdarzenia subskrypcji wskazują klienta Stripe, a nie Twojego
+  użytkownika.
+- **RevenueCat:** wywołaj `Purchases.logIn(userId)` z tym samym id. Przyjdzie w
+  polu `app_user_id`.
+
+Teraz trudniejszy przypadek: ktoś kupuje na pierwszym ekranie płatności, zanim
+założy konto. RevenueCat wysyła `INITIAL_PURCHASE` z id w rodzaju
+`$RCAnonymousID:…` i nie ma komu przyznać dostępu. Minutę później ta osoba się
+loguje, ale nowe zdarzenie zakupu już nie przychodzi. W Council oznaczało to, że
+płacący klient mógł zostać na darmowych limitach aż do następnego odnowienia.
+
+Pomogły dwie rzeczy:
+
+1. Webhook szuka id użytkownika w `app_user_id`, potem w `aliases`, a na końcu w
+   `original_app_user_id`. Jeśli nigdzie go nie ma, zapisuje zdarzenie i
+   odpowiada 200. Ponowiona próba przyniosłaby tę samą treść, więc błąd nic by
+   nie dał.
+2. Po każdym zakupie i każdym logowaniu aplikacja wywołuje endpoint
+   synchronizacji. Serwer pyta API RevenueCat, czy użytkownik ma aktywną
+   subskrypcję, i aktualizuje wiersz. Może przyznać dostęp, ale nigdy go nie
+   odbiera.
+
+W przeglądarce płatność bez logowania umieszcza anonimowe id w metadanych
+sesji. Wiersz jest zapisany pod `anon_id` i przechodzi na konto przy następnym
+logowaniu.
+
+## Co się psuje
+
+**To samo zdarzenie przychodzi dwa razy.** Obaj dostawcy uprzedzają, że to
+możliwe. Upsert po `user_id` można bezpiecznie powtórzyć. Analityki, e-maili i
+wiadomości na Slacku już nie, więc wysyłaj je tylko wtedy, gdy stan wiersza
+naprawdę się zmienił, albo zapamiętuj id zdarzenia.
+
+**Zdarzenia przychodzą w złej kolejności.** Stripe
+[nie gwarantuje kolejności](https://docs.stripe.com/webhooks#event-ordering).
+Gdy ma ona znaczenie, pobierz aktualną subskrypcję z API, zamiast ufać treści
+zdarzenia. RevenueCat
+[zaleca to samo](https://www.revenuecat.com/docs/integrations/webhooks): każdy
+webhook traktuj jako sygnał, żeby ponownie odczytać dane klienta.
+
+**Stara subskrypcja zamyka nową.** Plan na iOS wygasa już po tym, jak ktoś
+wykupił subskrypcję w przeglądarce. Jeśli obsługa `EXPIRATION` patrzy tylko na
+id użytkownika, wyłączy subskrypcję, za którą ta osoba płaci. Zanim ustawisz
+`expired`, sprawdź, czy `provider` i `provider_sub_id` zgadzają się ze
+zdarzeniem. Stare identyfikatory też przeszkadzają: musiałem czyścić dawny
+`stripe_customer_id`, gdy wiersz przejmował zakup mobilny, bo spóźnione
+zdarzenie ze Stripe nadal mogło go znaleźć.
+
+**Ktoś płaci dwa razy.** Zanim utworzysz Checkout Session, sprawdź, czy nie ma
+aktywnego wiersza od dowolnego dostawcy. Council odpowiada wtedy 409 i pokazuje,
+że Pro jest już aktywne.
+
+**Synchronizacja kasuje datę końca.** W pierwszych sekundach po zakupie API
+RevenueCat może jeszcze nie znać tej daty. Moja synchronizacja nadpisywała
+wartością `null` datę, którą webhook zapisał chwilę wcześniej, i przypomnienie o
+końcu okresu próbnego nie wychodziło. Nieznane pola pomijaj w aktualizacji.
+
+**Ktoś usuwa konto.** Usunięcie wiersza u Ciebie nie powstrzyma Stripe przed
+obciążaniem karty. Najpierw anuluj subskrypcję w Stripe, a jeśli to się nie uda,
+nie usuwaj konta. Przy subskrypcjach ze sklepów uprzedź użytkownika, żeby
+wcześniej anulował je w App Store lub Google Play.
+
+**Płatność się nie udaje.** `BILLING_ISSUE` z RevenueCat nie oznacza jeszcze
+końca subskrypcji, bo w sklepie może trwać okres karencji. Zachowaj dostęp i
+poproś o zaktualizowanie karty.
+
+## Obaj dostawcy na jednym kanale Slacka
+
+RevenueCat ma
+[gotową integrację ze Slackiem](https://www.revenuecat.com/docs/integrations/third-party-integrations/slack).
+Tworzysz aplikację Slacka z przychodzącym webhookiem, wklejasz URL do RevenueCat
+i na kanale zaczynają się pojawiać okresy próbne, odnowienia i anulowania.
+
+Integracja zgłasza jednak tylko te zakupy, o których RevenueCat wie. Gdy Stripe
+ma osobny webhook, sprzedaży z przeglądarki tam nie ma i nic na kanale tego nie
+zdradza. Pierwszy okres próbny w przeglądarkowej wersji Council znalazłem,
+przeglądając bazę danych.
+
+Dlatego webhook Stripe pisze teraz na ten sam kanał:
+
+```ts
+export async function postSlackAlert(text: string, url?: string) {
+  if (!url) return false;
+  try {
+    const res = await fetch(url, {
+      method: "POST",
+      headers: { "content-type": "application/json" },
+      body: JSON.stringify({ text }),
+      signal: AbortSignal.timeout(5_000),
+    });
+    return res.ok;
+  } catch {
+    return false;
+  }
+}
+```
+
+Wiadomość wygląda tak:
+
+```text
+⏳ Web trial started: 9.99 USD, trial ends 2026-12-25 14:30 UTC,
+from pricing_page, user `8f2c…` · Stripe
+```
+
+Żeby kanał był przydatny, trzymam się czterech zasad:
+
+- **Najpierw zapis do bazy, potem wiadomość.** Awaria Slacka nie może wywrócić
+  webhooka, bo Stripe ponownie wyśle zdarzenie, które już obsłużyłeś.
+- **Podawaj źródło.** Każda wiadomość o Stripe zaczyna się od „Web”, więc nie
+  pomylisz jej z zakupem w sklepie.
+- **Linkuj do klienta w Stripe, ale pomijaj adres e-mail.** Do odszukania osoby
+  wystarczy wewnętrzne id.
+- **Zgłaszaj też nieudane płatności.** Po `invoice.payment_failed` możesz
+  jeszcze zareagować.
+
+Jedna pułapka: przy anulowaniu w Customer Portal Stripe może ustawić
+`cancel_at`, a `cancel_at_period_end` zostawić jako `false`. Sprawdzałem tylko
+drugie pole, więc część anulowanych okresów próbnych nie trafiała na Slacka.
+Sprawdzaj oba.
+
+## „Zapłaciłem, a nadal widzę ekran płatności”
+
+Przy takim układzie są trzy miejsca do sprawdzenia, w tej kolejności:
+
+1. **Slack.** Czy jest wiadomość o tym zakupie? Jeśli tak, dostawca widział
+   płatność.
+2. **Log webhooka.** Czy endpoint odpowiedział 200 i czy znalazł użytkownika? Na
+   niepowiązany zakup też odpowiada 200.
+3. **Wiersz w tabeli.** Czy ma status `active`, właściwe `user_id` i datę końca w
+   przyszłości?
+
+Jeśli wiersz się zgadza, a ekran płatności nie znika, klient pokazuje dane z
+pamięci podręcznej. Po każdym zakupie pobieraj subskrypcję od nowa.
+
+Większość z tego robię w terminalu, z
+[RevenueCat, Vercelem i Supabase podłączonymi do Claude Code](/pl/blog/claude-code-mcps-council/).
+
+## W skrócie
+
+- O tym, kto ma Pro, decyduje jedna tabela. Dostawcy do niej piszą, aplikacje z
+  niej czytają.
+- Anulowanie to jeszcze nie wygaśnięcie.
+- Używaj wszędzie tego samego id użytkownika i pamiętaj o osobach, które płacą
+  przed zalogowaniem.
+- Zdarzenie o wygaśnięciu może zamknąć tylko swoją subskrypcję.
+- Zbieraj zdarzenia z przeglądarki i sklepów na jednym kanale Slacka, a brak
+  któregoś szybciej rzuci się w oczy.
+
+Jeśli dodajesz subskrypcje mobilne do produktu webowego albo odwrotnie,
+[napisz do mnie](/pl/contact/). Te błędy mam już za sobą.
+
+<AIConsultingCTA locale="pl" />
