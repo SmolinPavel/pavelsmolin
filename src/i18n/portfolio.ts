@@ -10,7 +10,7 @@ type Entry = {
 export const studies: Entry[] = [
   {
     path: '/work/council/',
-    evidence: ['council-architecture', 'claude-code-mcps-council', 'supabase-mcp-claude-code', 'revenuecat-mcp-claude-code'],
+    evidence: ['council-architecture', 'stripe-revenuecat-sync', 'claude-code-mcps-council', 'supabase-mcp-claude-code', 'revenuecat-mcp-claude-code'],
     copy: {
       en: {
         title: 'One Council subscription across web, iOS and Android',
