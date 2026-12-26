@@ -5,7 +5,7 @@ description: 'Одна команда для прямого подключени
 language: 'ru'
 translationKey: 'revenuecat-mcp-claude-code'
 pubDate: 2026-10-03
-updatedDate: 2026-12-14
+updatedDate: 2026-12-25
 author: 'Pavel Smolin'
 category: 'Руководство'
 tags: ['RevenueCat', 'Claude Code', 'MCP', 'In-App Purchases', 'Council']
@@ -23,6 +23,7 @@ import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 |---|---|---|
 | Плагин | 2 | Инструменты MCP и инструкции для работы с SDK и экранами оплаты |
 | Напрямую по HTTP | 1 | Только инструменты MCP |
+| Коннектор Claude | 0 | Инструменты MCP в Claude в браузере, на компьютере и в Claude Code |
 
 ## Вариант 1: плагин RevenueCat
 
@@ -49,6 +50,28 @@ claude mcp add --transport http revenuecat https://mcp.revenuecat.ai/mcp
 
 Локально ничего не ставится. Сервер удалённый, Claude Code обращается к нему
 по HTTP.
+
+## Вариант 3: коннектор RevenueCat в Claude
+
+Чтобы работать с RevenueCat в Claude в браузере или в приложении для
+компьютера, добавьте тот же сервер как пользовательский коннектор:
+
+1. Откройте в Claude раздел
+   [Connectors](https://claude.ai/customize/connectors), нажмите **+ Add** и
+   выберите **Add custom connector**.
+2. Вставьте `https://mcp.revenuecat.ai/mcp` и продолжите.
+3. Выберите вход через OAuth, добавьте коннектор, затем подключите его и
+   войдите в RevenueCat.
+
+На бесплатном тарифе доступен один пользовательский коннектор. На тарифах Team
+и Enterprise его сначала добавляет владелец в настройках организации, а потом
+каждый участник подключает свой аккаунт.
+
+Если войти в Claude Code с тем же аккаунтом Claude, коннектор
+[появится и там](https://code.claude.com/docs/en/mcp). Проверить это можно
+командой `/mcp`. Если Claude Code работает по API-ключу Anthropic, коннектор не
+загрузится. А если вы уже добавили сервер по варианту 2, Claude Code
+использует его.
 
 ## OAuth или API-ключ
 

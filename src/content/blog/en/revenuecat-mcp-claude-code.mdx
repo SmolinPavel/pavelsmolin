@@ -5,7 +5,7 @@ description: 'Connect RevenueCat to Claude Code with one MCP command or two plug
 language: 'en'
 translationKey: 'revenuecat-mcp-claude-code'
 pubDate: 2026-10-03
-updatedDate: 2026-12-14
+updatedDate: 2026-12-25
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['RevenueCat', 'Claude Code', 'MCP', 'In-App Purchases', 'Council']
@@ -17,12 +17,13 @@ socialImageFit: cover
 
 import AIConsultingCTA from '../../../components/AIConsultingCTA.astro';
 
-I use [RevenueCat MCP](https://www.revenuecat.com/docs/tools/mcp) for [Council](/blog/council-architecture/) to check which products unlock paid features. Here is how to choose between the two connections.
+I use [RevenueCat MCP](https://www.revenuecat.com/docs/tools/mcp) for [Council](/blog/council-architecture/) to check which products unlock paid features. Here is how to choose between the three connections.
 
 | Connection | Commands | Best for |
 |---|---|---|
 | Plugin | 2 | MCP tools plus SDK and paywall skills |
 | Direct HTTP | 1 | MCP tools only |
+| Claude connector | 0 | MCP tools in Claude on the web and desktop, and in Claude Code |
 
 ## Option 1: the RevenueCat plugin
 
@@ -49,6 +50,26 @@ claude mcp add --transport http revenuecat https://mcp.revenuecat.ai/mcp
 
 Nothing is installed locally. The server is remote, and Claude Code calls it
 over HTTP.
+
+## Option 3: a RevenueCat connector in Claude
+
+To use RevenueCat in Claude on the web or in the desktop app, add the same
+server as a custom connector:
+
+1. Open [Connectors](https://claude.ai/customize/connectors) in Claude, click
+   **+ Add** and choose **Add custom connector**.
+2. Paste `https://mcp.revenuecat.ai/mcp` and continue.
+3. Choose OAuth as the sign-in method, add the connector, then connect it and
+   log in to RevenueCat.
+
+The free plan allows one custom connector. On Team and Enterprise plans, an
+owner adds it in the organization settings first, and then each member
+connects their own account.
+
+If you log in to Claude Code with the same Claude account, the connector
+[shows up there too](https://code.claude.com/docs/en/mcp). Run `/mcp` to check.
+It won't load if Claude Code is using an Anthropic API key. If you have also
+added the server with option 2, Claude Code uses that one.
 
 ## OAuth or an API key
 

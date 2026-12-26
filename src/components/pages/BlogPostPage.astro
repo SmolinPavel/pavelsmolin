@@ -3,6 +3,7 @@ import { Image, getImage } from 'astro:assets';
 import { getCollection, render } from 'astro:content';
 import { SITE_NAME, SITE_URL } from '../../consts';
 import { getLocalizedPath, type Locale } from '../../i18n/config';
+import { getEntriesCiting, labels } from '../../i18n/portfolio';
 import { useTranslations } from '../../i18n/translations';
 import BaseLayout from '../../layouts/BaseLayout.astro';
 import { formatPostDate, getPostAlternates, getPostPath, getReadingTime, getWordCount, getRelatedPosts, type BlogPost } from '../../lib/blog';
@@ -17,6 +18,7 @@ const t = useTranslations(locale);
 const allPosts = await getCollection('blog');
 const alternates = getPostAlternates(post, allPosts);
 const relatedPosts = getRelatedPosts(post, allPosts);
+const citedIn = getEntriesCiting(post.data.translationKey);
 const canonicalPath = getPostPath(post);
 const { Content } = await render(post);
 // Google truncates titles at ~60 characters: keep the brand suffix only when it fits.
@@ -34,7 +36,7 @@ const blogPostingSchema = {
   datePublished: post.data.pubDate.toISOString(),
   dateModified: (post.data.updatedDate ?? post.data.pubDate).toISOString(),
   inLanguage: locale,
-  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: new URL(getLocalizedPath(locale, '/about/'), SITE_URL).href },
+  author: { '@type': 'Person', '@id': `${SITE_URL}/#person`, name: SITE_NAME, url: `${SITE_URL}/about/` },
   publisher: { '@id': `${SITE_URL}/#person` },
   wordCount: getWordCount(post.body),
   ...(post.data.category && { articleSection: post.data.category }),
@@ -101,6 +103,16 @@ const structuredData = [blogPostingSchema, breadcrumb];
     )}
     <Container class="max-w-[820px] py-16 sm:py-24">
       <div class="prose"><Content /></div>
+      {citedIn.length > 0 && (
+        <aside class="mt-16">
+          <h2 class="eyebrow">{labels[locale].related}</h2>
+          <ul class="mt-5 border-t border-line">
+            {citedIn.map((entry) => <li class="border-b border-line">
+              <a class="block py-5 font-bold leading-6" href={getLocalizedPath(locale, entry.path)}>{entry.copy[locale].title} →</a>
+            </li>)}
+          </ul>
+        </aside>
+      )}
     </Container>
   </article>
   {relatedPosts.length > 0 && (

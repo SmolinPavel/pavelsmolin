@@ -59,7 +59,8 @@ const graph: Record<string, unknown>[] = [
     '@type': 'Person',
     '@id': `${SITE_URL}/#person`,
     name: SITE_NAME,
-    url: new URL(getLocalizedPath(locale, '/about/'), SITE_URL).href,
+    // One @id is one entity, so its url must not change with the page language.
+    url: `${SITE_URL}/about/`,
     image: new URL('/avatar-512.png', SITE_URL).href,
     description: 'Staff-level product engineer and consultant who builds production AI systems end to end and ships web and mobile products. Founder and engineer of Council, a multi-model AI app on web, iOS and Android.',
     jobTitle: 'Staff Product Engineer',
