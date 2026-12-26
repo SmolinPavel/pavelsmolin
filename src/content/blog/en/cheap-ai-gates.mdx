@@ -5,7 +5,7 @@ description: 'Only 24 of 135 Council runs needed research in 30 days. I added a 
 language: 'en'
 translationKey: 'cheap-ai-gates'
 pubDate: 2026-09-18
-updatedDate: 2026-12-14
+updatedDate: 2026-12-26
 author: 'Pavel Smolin'
 category: 'Guide'
 tags: ['TypeSafe', 'Council', 'AI Engineering', 'Next.js', 'Latency']
@@ -137,7 +137,7 @@ engineering.
 ## Thresholds are measured, not guessed
 
 `0.2` and `0.5` look arbitrary because, written down, they are. What makes
-them defensible is that both sit in a measured gap.
+them defensible is that both were set against measured scores.
 
 | Gate | Threshold | Junk / negatives | Real / positives |
 |---|---|---|---|
@@ -145,9 +145,13 @@ them defensible is that both sit in a measured gap.
 | `needs_live_data` | 0.5 | ≤ 0.70 | ≥ 0.92 |
 
 The planner fixture is thirty questions, half of them research-positive. Every
-positive scored 0.92 or above and every negative 0.70 or below, so 0.5 leaves
-0.2 of margin on each side — I can move the threshold a long way before
-either class crosses it.
+positive scored 0.92 or above and every negative 0.70 or below. The gap between
+the classes starts at 0.70, so 0.5 sits below it on purpose, and one of the
+fifteen negatives lands on the wrong side.
+
+That is the cheap mistake. A false "yes" only waits for the planner, as every
+run did before the gate. A false "no" answers a question about today without
+looking anything up. So the wide margin, 0.42, protects the positives.
 
 The threshold is not the deliverable, though. The bench script is. It runs
 both gates over the fixtures and fails the build on recall below 1.0,
@@ -280,7 +284,8 @@ where one input costs real money and real seconds:
 3. **Choose the primitive by what the answer means.** Condition, degree, or
    one-of-a-set.
 4. **Put the examples in the criteria.** That is where the accuracy came from.
-5. **Measure the gap, then set the threshold inside it — and keep the bench.**
+5. **Measure both classes, put the margin where a mistake costs more, and keep
+   the bench.**
 6. **Fail open on every path, and log every decision.**
 
 The honest caveat: these are bench numbers and thirty days of production
