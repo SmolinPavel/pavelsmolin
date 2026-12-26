@@ -5,7 +5,7 @@ description: 'Połącz RevenueCat z Claude Code jedną komendą MCP lub dwiema k
 language: 'pl'
 translationKey: 'revenuecat-mcp-claude-code'
 pubDate: 2026-10-03
-updatedDate: 2026-12-14
+updatedDate: 2026-12-25
 author: 'Pavel Smolin'
 category: 'Poradnik'
 tags: ['RevenueCat', 'Claude Code', 'MCP', 'In-App Purchases', 'Council']
@@ -23,6 +23,7 @@ W [Council](/pl/blog/council-architecture/) korzystam z [RevenueCat MCP](https:/
 |---|---|---|
 | Wtyczka | 2 | Narzędzia MCP i instrukcje dotyczące SDK oraz ekranów płatności |
 | Bezpośrednio przez HTTP | 1 | Same narzędzia MCP |
+| Konektor Claude | 0 | Narzędzia MCP w Claude w przeglądarce, w aplikacji na komputer i w Claude Code |
 
 ## Opcja 1: plugin RevenueCat
 
@@ -49,6 +50,28 @@ claude mcp add --transport http revenuecat https://mcp.revenuecat.ai/mcp
 
 Lokalnie nic się nie instaluje. Serwer jest zdalny, a Claude Code łączy się z
 nim po HTTP.
+
+## Opcja 3: konektor RevenueCat w Claude
+
+Żeby korzystać z RevenueCat w Claude w przeglądarce lub w aplikacji na
+komputer, dodaj ten sam serwer jako własny konektor:
+
+1. Otwórz w Claude sekcję
+   [Connectors](https://claude.ai/customize/connectors), kliknij **+ Add** i
+   wybierz **Add custom connector**.
+2. Wklej `https://mcp.revenuecat.ai/mcp` i przejdź dalej.
+3. Wybierz logowanie przez OAuth, dodaj konektor, a potem połącz go i zaloguj
+   się do RevenueCat.
+
+W darmowym planie można mieć jeden własny konektor. W planach Team i Enterprise
+najpierw dodaje go właściciel w ustawieniach organizacji, a potem każdy członek
+zespołu łączy swoje konto.
+
+Jeśli zalogujesz się do Claude Code na to samo konto Claude, konektor
+[pojawi się także tam](https://code.claude.com/docs/en/mcp). Sprawdzisz to
+komendą `/mcp`. Konektor nie załaduje się, gdy Claude Code korzysta z klucza API
+Anthropic. Jeśli serwer jest już dodany według opcji 2, Claude Code użyje
+właśnie jego.
 
 ## OAuth czy klucz API
 

@@ -2,7 +2,7 @@
 import { getCollection } from 'astro:content';
 import { COUNCIL_ORG_ID, SITE_NAME, SITE_URL } from '../consts';
 import { getLocalizedPath, locales, type Locale } from '../i18n/config';
-import { labels, services, studies } from '../i18n/portfolio';
+import { getCounterparts, labels, services, studies } from '../i18n/portfolio';
 import { useTranslations } from '../i18n/translations';
 import { getPostPath, getPublishedPosts } from '../lib/blog';
 import { buildBreadcrumbList } from '../lib/breadcrumbs';
@@ -40,6 +40,9 @@ const sources = entry?.evidence.map((slug) => {
   if (!post) throw new Error(`Missing published source ${locale}/${slug}`);
   return post;
 });
+const related = entry ? getCounterparts(entry) : [];
+// Same rule as blog posts: keep the brand suffix only when the title stays within ~60 characters.
+const pageTitle = `${heading} — ${SITE_NAME}`.length <= 60 ? `${heading} — ${SITE_NAME}` : heading;
 const structuredData = [
   buildBreadcrumbList([
     { name: t.nav.home, path: local('/') },
@@ -57,7 +60,7 @@ const structuredData = [
 ];
 ---
 
-<BaseLayout {locale} title={`${heading} — ${SITE_NAME}`} {description} {canonicalPath} {structuredData}>
+<BaseLayout {locale} title={pageTitle} {description} {canonicalPath} {structuredData}>
   <section class="border-b border-line bg-surface py-16 sm:py-24">
     <Container>
       {entry ? <a href={local(`/${section}/`)} class="eyebrow">← {t.nav[section]}</a> : <p class="eyebrow">{t.nav.work}</p>}
@@ -73,6 +76,12 @@ const structuredData = [
           <p class="mt-5 text-lg leading-8 text-muted">{copy.decision}</p>
           <h2 class="mt-12 text-3xl font-bold">{isService ? label.deliverable : t.home.caseStudyLabels.outcome}</h2>
           <p class="mt-5 text-lg leading-8 text-muted">{copy.result}</p>
+          {copy.details?.map((item) => (
+            <Fragment>
+              <h2 class="mt-12 text-2xl font-bold leading-tight">{item.title}</h2>
+              <p class="mt-5 text-lg leading-8 text-muted">{item.body}</p>
+            </Fragment>
+          ))}
           <div class="mt-10 flex flex-wrap gap-4">
             <a class="button" href={local('/contact/')}>{t.common.getInTouch} →</a>
             {!isService && <a class="button button-secondary" href="/Pavel_Smolin_CV.pdf" download>{t.home.experienceCv} ↓</a>}
@@ -85,6 +94,16 @@ const structuredData = [
               <a class="block py-5 font-bold leading-6" href={getPostPath(post)}>{post.data.title} →</a>
             </li>)}
           </ul>
+          {related.length > 0 && (
+            <Fragment>
+              <h2 class="eyebrow mt-12">{label.related}</h2>
+              <ul class="mt-5 border-t border-line">
+                {related.map((item) => <li class="border-b border-line">
+                  <a class="block py-5 font-bold leading-6" href={local(item.path)}>{item.copy[locale].title} →</a>
+                </li>)}
+              </ul>
+            </Fragment>
+          )}
         </aside>
       </div>
     ) : (
