@@ -5,7 +5,7 @@ description: 'W ciągu 30 dni tylko 24 ze 135 zapytań w Council wymagały wyszu
 language: 'pl'
 translationKey: 'cheap-ai-gates'
 pubDate: 2026-09-18
-updatedDate: 2026-12-14
+updatedDate: 2026-12-26
 author: 'Pavel Smolin'
 category: 'Poradnik'
 tags: ['TypeSafe', 'Council', 'AI Engineering', 'Next.js', 'Latency']
@@ -140,7 +140,7 @@ pytanie. To jedna poprawka w `criteria`, nie inżynieria promptów.
 ## Progi się mierzy, nie zgaduje
 
 `0.2` i `0.5` wyglądają arbitralnie i — tak zapisane — są. Uzasadnionymi czyni
-je to, że oba siedzą w zmierzonej luce.
+je to, że oba dobrałem na podstawie zmierzonych wyników.
 
 | Bramkarz | Próg | Śmieci / negatywy | Prawdziwe / pozytywy |
 |---|---|---|---|
@@ -148,9 +148,13 @@ je to, że oba siedzą w zmierzonej luce.
 | `needs_live_data` | 0.5 | ≤ 0.70 | ≥ 0.92 |
 
 Zestaw testowy planera to trzydzieści pytań, połowa wymaga wyszukiwania.
-Każdy pozytyw dostał 0.92 lub więcej, każdy negatyw 0.70 lub mniej, więc próg
-0.5 ma 0.2 zapasu z obu stron — mogę go przesuwać daleko, zanim któraś z klas
-go przekroczy.
+Każdy pozytyw dostał 0.92 lub więcej, każdy negatyw 0.70 lub mniej. Luka między
+klasami zaczyna się od 0.70, więc próg 0.5 celowo leży poniżej niej, a jeden z
+piętnastu negatywów trafia na niewłaściwą stronę.
+
+To tani błąd. Fałszywe „tak” tylko czeka na planer, tak jak każde uruchomienie
+przed wprowadzeniem bramkarza. Fałszywe „nie” odpowiada na pytanie o dzisiejszy
+dzień bez sprawdzenia czegokolwiek. Dlatego duży zapas, 0.42, chroni pozytywy.
 
 Ale produktem nie jest próg. Produktem jest skrypt pomiarowy. Przepuszcza obu
 bramkarzy przez zestawy i wywala build przy recall poniżej 1.0, precision
@@ -285,7 +289,8 @@ gdzie jedno wejście kosztuje prawdziwe pieniądze i prawdziwe sekundy:
 3. **Wybieraj prymityw po znaczeniu odpowiedzi.** Warunek, stopień albo jedna
    ze zbioru.
 4. **Przykłady wkładaj do kryteriów.** Stamtąd wzięła się dokładność.
-5. **Zmierz lukę, postaw próg w jej środku — i zachowaj pomiar.**
+5. **Zmierz obie klasy, zostaw zapas tam, gdzie błąd kosztuje więcej, i zachowaj
+   pomiar.**
 6. **Awaria przepuszcza na każdej ścieżce, decyzja idzie do logu.**
 
 Uczciwe zastrzeżenie: za *problemem* stoją liczby z pomiarów i trzydzieści dni
