@@ -1,0 +1,130 @@
+---
+title: 'Your Bugs, My Business: Will Founders Pay Me to Fix Vibe-Coded Apps?'
+seoTitle: '3 Bugs to Check in Your Vibe-Coded App Before Launch'
+description: 'I launched Vibe Rescue, a service for founders stuck with an AI-built app. The offer, the starting numbers, and three bugs to check for in your own app today.'
+language: 'en'
+translationKey: 'vibe-rescue-experiment'
+pubDate: 2026-12-27
+author: 'Pavel Smolin'
+category: 'Case Study'
+tags: ['Vibe Rescue', 'Vibe Coding', 'Build in Public', 'Supabase', 'Stripe']
+featured: true
+heroImage: ../../../assets/blog/vibe-rescue-experiment/hero.png
+heroImageAlt: 'The headline “It works. Until customers arrive.” beside a card listing three hidden bugs: the last spot sold twice, a payment with no booking, and one customer seeing another’s data'
+socialImageFit: cover
+---
+
+I launched a small experiment called
+[Vibe Rescue](https://vibe-rescue.com). If you built an app with Cursor,
+Lovable, Replit, Claude Code or Codex and got stuck, you can hire me to fix it,
+finish it or help you launch it.
+
+So far it has had zero enquiries. I'm building it in public, so this post is
+the starting point: what I'm selling, what I want to learn, and three bugs you
+can check for in your own app without hiring anyone.
+
+## The offer
+
+| Service | Price | When it fits |
+| --- | --- | --- |
+| Engineering Consultation | $149 | One thing is wrong and you need to know why |
+| Code Review | $399 | It works, and you want to know if it's ready for customers |
+| Fix My App | from $699 | Your AI tool keeps going around in circles |
+| Ship My App | from $1,999 | It's nearly there and needs to go live |
+
+I normally keep the code you have and repair it. I have nothing against building
+with AI: I [use Claude Code myself](/blog/ai-adoption-ladder-audit/). It gets you
+to a working demo quickly. The trouble starts with the things a demo never
+shows you.
+
+## Three bugs a demo won't show you
+
+The Vibe Rescue site has a small interactive example: Tidepool, a booking app
+for children's swimming classes. I made it up, but the bugs are ordinary ones.
+Each screen looks fine when one person clicks through it.
+
+### 1. Two people buy the last spot
+
+The app checks that a spot is free, then waits for the payment. While the first
+customer is typing their card number, a second one passes the same check. Both
+pay for one spot.
+
+**Check it:** set a class to one remaining spot, open it in two browsers and
+start both checkouts before paying in either.
+
+**Fix it:** take the spot before the payment starts, in a single database
+statement.
+
+```sql
+update classes
+set spots_left = spots_left - 1
+where id = $1 and spots_left > 0
+returning id;
+```
+
+If no row comes back, the class is full. If the customer abandons the payment,
+return the spot when the checkout expires.
+
+### 2. The customer paid, but there is no booking
+
+The app creates the booking on the "thank you" page. The customer pays, closes
+the tab or loses signal, and that page never loads. The money has moved, and
+your database doesn't know.
+
+**Check it:** make a payment in test mode and close the tab before you're sent
+back to the app. Is the booking there?
+
+**Fix it:** create the booking from the payment provider's webhook. In Stripe
+that's `checkout.session.completed`. If saving fails, return an error so Stripe
+sends the event again. The same event can also arrive twice, so make sure a
+repeat doesn't create a second booking.
+
+I hit several problems of this kind in my own product and wrote them up in
+[how I sync Stripe and RevenueCat](/blog/stripe-revenuecat-sync/).
+
+### 3. One customer can see another's data
+
+The page shows only your bookings, but the database would hand over everyone's
+to anybody who asked. Nothing crashes, so nobody notices.
+
+**Check it:** create two accounts. Open a booking as the first one, copy the
+address, and open it as the second. Then look for tables with Row Level Security
+turned off in your Supabase dashboard. A page can look right while the table
+behind it is open.
+
+**Fix it:** put the rule in the database, not only on the screen.
+
+```sql
+alter table bookings enable row level security;
+
+create policy "Customers read their own bookings"
+on bookings for select
+to authenticated
+using ((select auth.uid()) = user_id);
+```
+
+Then review the table's other policies. By default, Postgres allows a row if any
+one of them does, so an old "allow everyone" policy would cancel this one out.
+
+If you only have time for one check, make it this one.
+
+## What I'm measuring
+
+| | At launch |
+| --- | --- |
+| Enquiries | 0 |
+| Paying clients | 0 |
+
+Success at this stage is modest: a few real enquiries, and some people following
+along on YouTube. I want to find out whether founders will pay for this kind of
+help, and which problem makes them ask.
+
+I'll share how it goes on
+[my YouTube channel](https://www.youtube.com/@pavelsmolindev), even if the answer
+turns out to be "nobody wrote".
+
+## Stuck with your own app?
+
+Tell me what you expected and what happened instead. You don't need to know the
+cause or the right technical words.
+[Describe the problem on Vibe Rescue](https://vibe-rescue.com/#contact).
