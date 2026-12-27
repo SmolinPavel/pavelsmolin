@@ -1,0 +1,132 @@
+---
+title: 'Twoje bugi, mój biznes: czy ktoś zapłaci mi za naprawę vibe-codowanych aplikacji?'
+seoTitle: '3 błędy do sprawdzenia przed startem aplikacji z AI'
+description: 'Uruchomiłem Vibe Rescue: pomoc dla osób, które utknęły z aplikacją zbudowaną z AI. Oferta, liczby na starcie i trzy błędy, które możesz sprawdzić u siebie.'
+language: 'pl'
+translationKey: 'vibe-rescue-experiment'
+pubDate: 2026-12-27
+author: 'Pavel Smolin'
+category: 'Studium przypadku'
+tags: ['Vibe Rescue', 'Vibe Coding', 'Build in Public', 'Supabase', 'Stripe']
+featured: true
+heroImage: ../../../assets/blog/vibe-rescue-experiment/hero.png
+heroImageAlt: 'Nagłówek It works. Until customers arrive. obok karty z trzema ukrytymi błędami: ostatnie miejsce sprzedane dwa razy, płatność bez rezerwacji i klient, który widzi cudze dane'
+socialImageFit: cover
+---
+
+Uruchomiłem mały eksperyment: [Vibe Rescue](https://vibe-rescue.com). Jeśli
+Twoja aplikacja powstała w Cursorze, Lovable, Replit, Claude Code albo Codeksie
+i nie możesz ruszyć dalej, możesz mnie zatrudnić, żebym ją naprawił, dokończył
+albo pomógł Ci ją wypuścić.
+
+Na razie mam zero zapytań. Rozwijam ten projekt publicznie, więc ten wpis to
+punkt wyjścia: co sprzedaję, czego chcę się dowiedzieć i jakie trzy błędy możesz
+sprawdzić u siebie bez zatrudniania kogokolwiek.
+
+## Oferta
+
+| Usługa | Cena | Kiedy pasuje |
+| --- | --- | --- |
+| Konsultacja | 149 USD | Jedna rzecz nie działa i chcesz wiedzieć dlaczego |
+| Przegląd kodu | 399 USD | Aplikacja działa, ale nie wiesz, czy jest gotowa na klientów |
+| Naprawa aplikacji | od 699 USD | Narzędzie AI kręci się w kółko |
+| Wypuszczenie aplikacji | od 1999 USD | Prawie gotowe, czas na start |
+
+Strona i usługi są po angielsku. Zwykle zostawiam Twój kod i go naprawiam,
+zamiast pisać wszystko od nowa. Nie mam nic przeciwko budowaniu z AI:
+[sam pracuję z Claude Code](/pl/blog/ai-adoption-ladder-audit/). Do działającego
+dema dochodzi się w ten sposób szybko. Kłopoty zaczynają się tam, gdzie demo już
+nie sięga.
+
+## Trzy błędy, których nie widać w demie
+
+Na stronie Vibe Rescue jest mały interaktywny przykład: Tidepool, aplikacja do
+zapisywania dzieci na zajęcia z pływania. Wymyśliłem ją, ale błędy są zupełnie
+typowe. Dopóki klika w niej jedna osoba, każdy ekran wygląda dobrze.
+
+### 1. Dwie osoby kupują ostatnie miejsce
+
+Aplikacja sprawdza, czy miejsce jest wolne, a potem czeka na płatność. Gdy
+pierwszy klient wpisuje numer karty, drugi przechodzi to samo sprawdzenie.
+Miejsce jest jedno, a zapłacili obaj.
+
+**Jak sprawdzić:** zostaw na zajęciach jedno wolne miejsce, otwórz je w dwóch
+przeglądarkach i rozpocznij zakup w obu, zanim w którejkolwiek zapłacisz.
+
+**Jak naprawić:** zajmij miejsce przed rozpoczęciem płatności, jednym zapytaniem
+do bazy.
+
+```sql
+update classes
+set spots_left = spots_left - 1
+where id = $1 and spots_left > 0
+returning id;
+```
+
+Jeśli zapytanie nie zwróci wiersza, miejsc już nie ma. Jeśli klient porzuci
+płatność, zwolnij miejsce, gdy sesja płatności wygaśnie.
+
+### 2. Klient zapłacił, a rezerwacji nie ma
+
+Aplikacja tworzy rezerwację na stronie z podziękowaniem. Klient płaci, zamyka
+kartę albo traci zasięg i ta strona nigdy się nie ładuje. Pieniądze zostały
+pobrane, a Twoja baza nic o tym nie wie.
+
+**Jak sprawdzić:** wykonaj płatność w trybie testowym i zamknij kartę
+przeglądarki przed powrotem do aplikacji. Czy rezerwacja się pojawiła?
+
+**Jak naprawić:** twórz rezerwację na podstawie webhooka od operatora płatności.
+W Stripe to `checkout.session.completed`. Jeśli zapis się nie uda, zwróć błąd, a
+Stripe wyśle zdarzenie ponownie. To samo zdarzenie może też przyjść dwa razy,
+więc zadbaj o to, żeby powtórka nie utworzyła drugiej rezerwacji.
+
+Na kilka takich problemów trafiłem we własnym produkcie. Opisałem je we wpisie o
+tym, [jak synchronizuję Stripe i RevenueCat](/pl/blog/stripe-revenuecat-sync/).
+
+### 3. Jeden klient widzi dane drugiego
+
+Na stronie widać tylko Twoje rezerwacje, ale baza wyda cudze każdemu, kto o nie
+poprosi. Nic się nie wysypuje, więc nikt tego nie zauważa.
+
+**Jak sprawdzić:** załóż dwa konta. Otwórz rezerwację na pierwszym, skopiuj adres
+i otwórz go na drugim. Potem sprawdź w panelu Supabase, czy nie ma tabel z
+wyłączonym Row Level Security. Strona może wyglądać poprawnie, nawet gdy tabela
+pod spodem jest otwarta dla wszystkich.
+
+**Jak naprawić:** zapisz regułę w bazie, a nie tylko na ekranie.
+
+```sql
+alter table bookings enable row level security;
+
+create policy "Customers read their own bookings"
+on bookings for select
+to authenticated
+using ((select auth.uid()) = user_id);
+```
+
+Następnie przejrzyj pozostałe polityki tej tabeli. Domyślnie Postgres zwraca
+wiersz, jeśli pozwala na to choć jedna z nich, więc stara polityka „zezwól
+wszystkim” zniweczy działanie nowej.
+
+Jeśli masz czas tylko na jedno sprawdzenie, wybierz właśnie to.
+
+## Co mierzę
+
+| | Na starcie |
+| --- | --- |
+| Zapytania | 0 |
+| Płacący klienci | 0 |
+
+Cel na tym etapie jest skromny: kilka prawdziwych zapytań i trochę osób, które
+śledzą projekt na YouTubie. Chcę się dowiedzieć, czy założyciele zapłacą za taką
+pomoc i jaki problem skłania ich do napisania.
+
+O tym, jak poszło, opowiem na
+[moim kanale na YouTubie](https://www.youtube.com/@pavelsmolindev), nawet jeśli
+odpowiedź będzie brzmiała „nikt nie napisał”.
+
+## Twoja aplikacja też utknęła?
+
+Napisz, czego oczekujesz i co dzieje się zamiast tego. Nie musisz znać przyczyny
+ani technicznych określeń.
+[Opisz problem na Vibe Rescue](https://vibe-rescue.com/#contact).
