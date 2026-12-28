@@ -43,11 +43,14 @@ Requires Node 22.12 or newer.
 npm install
 npm run dev            # http://localhost:4321
 npm run check:content  # en/ru/pl invariants
+npm test               # contact function
 npm run check          # astro check (types)
 npm run build          # static build into dist/
 ```
 
 The contact form needs a `RESEND_API_KEY` binding in Cloudflare (optionally `CONTACT_TO` and `CONTACT_FROM`). Without it, the function answers `503` and the rest of the site still works.
+
+To block bots, create a [Turnstile](https://developers.cloudflare.com/turnstile/) widget and set both `PUBLIC_TURNSTILE_SITE_KEY` (read at build time) and the secret `TURNSTILE_SECRET_KEY`. Set them together: with only the secret, every submission is refused. With neither, the check is off.
 
 ## License
 

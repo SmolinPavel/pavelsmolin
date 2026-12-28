@@ -21,6 +21,8 @@ jobs:
       - run: npm ci
       - name: Content invariants
         run: npm run check:content
+      - name: Tests
+        run: npm test
       - name: Astro check
         run: npm run check
       - name: Build
