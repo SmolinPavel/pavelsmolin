@@ -7,6 +7,7 @@ export const SITE_DESCRIPTION =
 export const SITE_LINKEDIN_URL = 'https://www.linkedin.com/in/p-smolin/';
 export const SITE_GITHUB_URL = 'https://github.com/SmolinPavel';
 export const SITE_X_URL = 'https://x.com/isingwithaz';
+export const SITE_YOUTUBE_URL = 'https://www.youtube.com/@pavelsmolindev';
 export const SITE_X_HANDLE = '@isingwithaz';
 export const COUNCIL_URLS = {
   web: 'https://trycouncil.app',
@@ -15,6 +16,9 @@ export const COUNCIL_URLS = {
 } as const;
 // Same @id as the Organization node on trycouncil.app, so both sites describe one entity.
 export const COUNCIL_ORG_ID = 'https://trycouncil.app/#organization';
+// Same @id as the Organization node on vibe-rescue.com.
+export const VIBE_RESCUE_URL = 'https://vibe-rescue.com';
+export const VIBE_RESCUE_ORG_ID = `${VIBE_RESCUE_URL}/#organization`;
 export const REFERRAL_URLS = {
   revenuecat: 'https://get.revenuecat.com/jdlpp8wdymgu',
   wise: 'https://wise.com/invite/dic/pavels1194',

@@ -2,7 +2,7 @@
 import type { ImageMetadata } from 'astro';
 import { Font, getImage } from 'astro:assets';
 import DefaultImage from '../assets/images/pavel-sf.jpg';
-import { COUNCIL_ORG_ID, COUNCIL_URLS, SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL, SITE_X_HANDLE, SITE_X_URL } from '../consts';
+import { COUNCIL_ORG_ID, COUNCIL_URLS, SITE_DESCRIPTION, SITE_GITHUB_URL, SITE_LINKEDIN_URL, SITE_NAME, SITE_URL, SITE_X_HANDLE, SITE_X_URL, SITE_YOUTUBE_URL, VIBE_RESCUE_ORG_ID, VIBE_RESCUE_URL } from '../consts';
 import { defaultLocale, getLocalizedPath, locales, type AlternateLinks, type Locale } from '../i18n/config';
 import '../styles/global.css';
 
@@ -65,7 +65,7 @@ const graph: Record<string, unknown>[] = [
     description: 'Staff-level product engineer and consultant who builds production AI systems end to end and ships web and mobile products. Founder and engineer of Council, a multi-model AI app on web, iOS and Android.',
     jobTitle: 'Staff Product Engineer',
     knowsAbout: ['AI systems', 'Large language models', 'Product engineering', 'Software architecture', 'TypeScript', 'Node.js', 'React', 'Next.js', 'React Native', 'Web3'],
-    sameAs: [SITE_LINKEDIN_URL, SITE_GITHUB_URL, SITE_X_URL],
+    sameAs: [SITE_LINKEDIN_URL, SITE_GITHUB_URL, SITE_X_URL, SITE_YOUTUBE_URL],
   },
   {
     '@type': 'Organization',
@@ -74,6 +74,13 @@ const graph: Record<string, unknown>[] = [
     url: COUNCIL_URLS.web,
     founder: { '@id': `${SITE_URL}/#person` },
     sameAs: [COUNCIL_URLS.appStore, COUNCIL_URLS.googlePlay],
+  },
+  {
+    '@type': 'Organization',
+    '@id': VIBE_RESCUE_ORG_ID,
+    name: 'Vibe Rescue',
+    url: `${VIBE_RESCUE_URL}/`,
+    founder: { '@id': `${SITE_URL}/#person` },
   },
   {
     '@type': 'WebSite',
