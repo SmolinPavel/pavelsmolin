@@ -22,6 +22,16 @@ const blog = defineCollection({
       heroImage: image().optional(),
       heroImageAlt: z.string().optional(),
       socialImageFit: z.enum(['cover', 'contain']).optional(),
+      // The YouTube video embedded in the post, described for search engines.
+      video: z
+        .object({
+          youtubeId: z.string().length(11),
+          name: z.string(),
+          description: z.string(),
+          uploadDate: z.coerce.date(),
+          duration: z.string().regex(/^PT(\d+H)?(\d+M)?(\d+S)?$/),
+        })
+        .optional(),
       cardImagePosition: z.enum(['center', 'top', 'bottom', 'left', 'right']).optional(),
     }),
 });

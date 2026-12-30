@@ -41,14 +41,28 @@ const blogPostingSchema = {
   wordCount: getWordCount(post.body),
   ...(post.data.category && { articleSection: post.data.category }),
   mainEntityOfPage: new URL(canonicalPath, Astro.site ?? 'https://pavelsmolin.com'),
+  ...(post.data.video && { video: { '@id': `https://www.youtube.com/watch?v=${post.data.video.youtubeId}` } }),
   keywords: post.data.tags.join(', '),
+};
+const { video } = post.data;
+const videoSchema = video && {
+  '@type': 'VideoObject',
+  '@id': `https://www.youtube.com/watch?v=${video.youtubeId}`,
+  name: video.name,
+  description: video.description,
+  thumbnailUrl: `https://i.ytimg.com/vi/${video.youtubeId}/maxresdefault.jpg`,
+  uploadDate: video.uploadDate.toISOString(),
+  duration: video.duration,
+  embedUrl: `https://www.youtube-nocookie.com/embed/${video.youtubeId}`,
+  url: `https://www.youtube.com/watch?v=${video.youtubeId}`,
+  creator: { '@id': `${SITE_URL}/#person` },
 };
 const breadcrumb = buildBreadcrumbList([
   { name: t.nav.home, path: getLocalizedPath(locale, '/') },
   { name: t.nav.blog, path: getLocalizedPath(locale, '/blog/') },
   { name: post.data.title, path: canonicalPath },
 ]);
-const structuredData = [blogPostingSchema, breadcrumb];
+const structuredData = [blogPostingSchema, ...(videoSchema ? [videoSchema] : []), breadcrumb];
 ---
 
 <BaseLayout
