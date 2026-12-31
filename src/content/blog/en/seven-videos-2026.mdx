@@ -15,9 +15,19 @@ video:
   youtubeId: '-ldGPaov-K8'
   name: '7 things to watch from 2026, picked by Pavel Smolin'
   description: 'Pavel Smolin recommends seven videos he found or rewatched in 2026: AI, programming, blockchain, cryptography, personal finance and space.'
-  uploadDate: 2026-12-31
+  uploadDate: 2026-12-31T11:14:17Z
   duration: 'PT10M6S'
 ---
+
+import VideoThumb from '../../../components/VideoThumb.astro';
+import lexFridman from '../../../assets/blog/seven-videos-2026/lex-fridman.jpg';
+import jomaTech from '../../../assets/blog/seven-videos-2026/joma-tech.jpg';
+import karpathy from '../../../assets/blog/seven-videos-2026/karpathy.jpg';
+import blockchain from '../../../assets/blog/seven-videos-2026/blockchain.jpg';
+import computerphile from '../../../assets/blog/seven-videos-2026/computerphile.jpg';
+import howToGetRich from '../../../assets/blog/seven-videos-2026/how-to-get-rich.jpg';
+import taoPart1 from '../../../assets/blog/seven-videos-2026/tao-part-1.jpg';
+import taoPart2 from '../../../assets/blog/seven-videos-2026/tao-part-2.jpg';
 
 I watched a huge number of videos in 2026. Some made me a better engineer, some
 made me rethink money, and some just reminded me how strange and big the world
@@ -56,6 +66,13 @@ the wrong language, change the audio track in the player settings.
 
 ## 1. Lex Fridman: the people building Claude Code
 
+<VideoThumb
+  image={lexFridman}
+  href="https://www.youtube.com/watch?v=Ghu6Od2nCuA"
+  alt="Boris Cherny and Katelyn Lesse on the cover of Lex Fridman Podcast #507"
+  caption="Lex Fridman Podcast #507 · 2 h 34 min"
+/>
+
 Boris Cherny created Claude Code, and Katelyn Lesse leads Claude platform
 engineering at Anthropic. In this episode they talk about where programming is
 going, and I like hearing that from people who are building it.
@@ -69,6 +86,13 @@ follow it.
 
 ## 2. Joma Tech: a day from another era
 
+<VideoThumb
+  image={jomaTech}
+  href="https://www.youtube.com/watch?v=Rgx8dpiPwpA"
+  alt="An engineer slumped in a chair in front of several monitors in a home office"
+  caption="Joma Tech · 8 min"
+/>
+
 This sketch about an engineer working from home came out in 2021. Pointless
 calls, colleagues who barely work, a startup burning investors' money.
 
@@ -77,6 +101,13 @@ of 2026, with the tech job market as it is, it looks like a monument to the
 golden age of developers. That makes it funnier, and a little sad.
 
 ## 3. Andrej Karpathy: neural networks from zero
+
+<VideoThumb
+  image={karpathy}
+  href="https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
+  alt="Andrej Karpathy in front of a neural network computation graph"
+  caption="Andrej Karpathy · 10 videos, about 19 h"
+/>
 
 This one is a whole course. Karpathy was a founding member of OpenAI and led AI
 at Tesla, and he promises nothing like "become an AI expert in seven days". He
@@ -92,6 +123,13 @@ engineer.
 
 ## 4. Artyom Lisovskij: the most underrated video here
 
+<VideoThumb
+  image={blockchain}
+  href="https://www.youtube.com/watch?v=yU_bPJX6EhQ"
+  alt="A man in a cap launching a paper plane, with the words “Ethereum vs TON” in the video thumbnail"
+  caption="Artyom Lisovskij · 37 min, in Russian"
+/>
+
 I found this one by accident, in the comments under another blockchain video.
 The author disagreed with that video, fairly in my view, and left a link to his
 own explanation for colleagues.
@@ -105,6 +143,13 @@ It had about 900 views when I published this post. It deserves far more. The
 video is in Russian.
 
 ## 5. Computerphile: is bank encryption broken?
+
+<VideoThumb
+  image={computerphile}
+  href="https://www.youtube.com/watch?v=1rQEGKjcVEM"
+  alt="The words “Bank Encryption is Not Broken” over a drawing of a bank"
+  caption="Computerphile · 11 min"
+/>
 
 Late in 2026 the internet panicked about cryptography. I saw claims that RSA had
 been cracked and that banks and logins were next.
@@ -120,6 +165,13 @@ example of how to answer a sensational headline: look at what was actually shown
 
 ## 6. Ramit Sethi: How to Get Rich
 
+<VideoThumb
+  image={howToGetRich}
+  href="https://www.netflix.com/title/81410436"
+  alt="Ramit Sethi walking down a city street in the How to Get Rich trailer"
+  caption="How to Get Rich · Netflix"
+/>
+
 This Netflix series has nothing to do with tech. I first watched it in 2023 and
 enjoyed it just as much this year.
 
@@ -132,6 +184,21 @@ My own finances have gone up and down over the past few years. His principles
 were useful in both directions.
 
 ## 7. 3Blue1Brown and Terence Tao: measuring the universe
+
+<div class="grid gap-5 sm:grid-cols-2">
+<VideoThumb
+  image={taoPart1}
+  href="https://www.youtube.com/watch?v=YdOXS_9_P4U"
+  alt="Terence Tao beside a diagram of planetary orbits"
+  caption="3Blue1Brown, part 1 · 29 min"
+/>
+<VideoThumb
+  image={taoPart2}
+  href="https://www.youtube.com/watch?v=hFMaT9oRbs4"
+  alt="Terence Tao beside a 3D map of galaxies"
+  caption="3Blue1Brown, part 2 · 26 min"
+/>
+</div>
 
 Two videos on how people learned to measure the distance to the Moon, the Sun,
 other stars and faraway galaxies. The first steps were taken without telescopes

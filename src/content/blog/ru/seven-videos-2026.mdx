@@ -15,9 +15,19 @@ video:
   youtubeId: '-ldGPaov-K8'
   name: '7 видео, которые стоит посмотреть: подборка Павла Смолина за 2026 год'
   description: 'Павел Смолин рекомендует семь видео, которые открыл или пересмотрел в 2026 году: ИИ, программирование, блокчейн, криптография, личные финансы и космос.'
-  uploadDate: 2026-12-31
+  uploadDate: 2026-12-31T11:14:17Z
   duration: 'PT10M6S'
 ---
+
+import VideoThumb from '../../../components/VideoThumb.astro';
+import lexFridman from '../../../assets/blog/seven-videos-2026/lex-fridman.jpg';
+import jomaTech from '../../../assets/blog/seven-videos-2026/joma-tech.jpg';
+import karpathy from '../../../assets/blog/seven-videos-2026/karpathy.jpg';
+import blockchain from '../../../assets/blog/seven-videos-2026/blockchain.jpg';
+import computerphile from '../../../assets/blog/seven-videos-2026/computerphile.jpg';
+import howToGetRich from '../../../assets/blog/seven-videos-2026/how-to-get-rich.jpg';
+import taoPart1 from '../../../assets/blog/seven-videos-2026/tao-part-1.jpg';
+import taoPart2 from '../../../assets/blog/seven-videos-2026/tao-part-2.jpg';
 
 В 2026 году я посмотрел огромное количество видео. Одни помогли мне стать лучше
 как инженеру, другие заставили иначе взглянуть на деньги, а третьи просто
@@ -58,6 +68,13 @@ video:
 
 ## 1. Лекс Фридман: разговор с создателями Claude Code
 
+<VideoThumb
+  image={lexFridman}
+  href="https://www.youtube.com/watch?v=Ghu6Od2nCuA"
+  alt="Борис Черный и Кейтлин Лесс на обложке подкаста Лекса Фридмана № 507"
+  caption="Подкаст Лекса Фридмана № 507 · 2 ч 34 мин"
+/>
+
 Борис Черный создал Claude Code, а Кейтлин Лесс руководит разработкой платформы
 Claude в Anthropic. В этом выпуске они рассуждают о будущем программирования, и
 мне интересно слышать это от людей, которые сами его создают.
@@ -71,6 +88,13 @@ Adoption» подтолкнули меня написать статью о то
 
 ## 2. Joma Tech: день из другой эпохи
 
+<VideoThumb
+  image={jomaTech}
+  href="https://www.youtube.com/watch?v=Rgx8dpiPwpA"
+  alt="Инженер развалился в кресле перед несколькими мониторами в домашнем кабинете"
+  caption="Joma Tech · 8 мин"
+/>
+
 Скетч о рабочем дне инженера на удалёнке вышел в 2021 году. Бессмысленные
 созвоны, коллеги, которые не слишком утруждают себя работой, стартап, сжигающий
 деньги инвесторов.
@@ -81,6 +105,13 @@ Adoption» подтолкнули меня написать статью о то
 немного грустнее.
 
 ## 3. Андрей Карпатый: нейросети с нуля
+
+<VideoThumb
+  image={karpathy}
+  href="https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
+  alt="Андрей Карпатый на фоне вычислительного графа нейросети"
+  caption="Андрей Карпатый · 10 видео, около 19 ч"
+/>
 
 Это не одно видео, а целый курс. Карпатый был одним из основателей OpenAI и
 руководил направлением ИИ в Tesla, но не обещает сделать из вас эксперта за семь
@@ -97,6 +128,13 @@ Adoption» подтолкнули меня написать статью о то
 
 ## 4. Артём Лисовский: самое недооценённое видео подборки
 
+<VideoThumb
+  image={blockchain}
+  href="https://www.youtube.com/watch?v=yU_bPJX6EhQ"
+  alt="Мужчина в кепке запускает бумажный самолётик, на обложке видео надпись «Ethereum vs TON для айтишника»"
+  caption="Артём Лисовский · 37 мин"
+/>
+
 Я нашёл его случайно, в комментариях под другим выпуском о блокчейне. Автор
 критиковал тот выпуск, на мой взгляд справедливо, и оставил ссылку на
 собственное объяснение, записанное для коллег.
@@ -110,6 +148,13 @@ Protocol и Templar Protocol, и всегда рад материалам о б�
 гораздо большего.
 
 ## 5. Computerphile: банковское шифрование взломали?
+
+<VideoThumb
+  image={computerphile}
+  href="https://www.youtube.com/watch?v=1rQEGKjcVEM"
+  alt="Надпись «Bank Encryption is Not Broken» на фоне нарисованного банка"
+  caption="Computerphile · 11 мин"
+/>
 
 В конце 2026 года в интернете началась паника вокруг криптографии. Мне
 попадались заявления, что RSA взломан, а следом рухнут банки и системы
@@ -128,6 +173,13 @@ Protocol и Templar Protocol, и всегда рад материалам о б�
 
 ## 6. Рамит Сети: How to Get Rich
 
+<VideoThumb
+  image={howToGetRich}
+  href="https://www.netflix.com/title/81410436"
+  alt="Рамит Сети идёт по городской улице в трейлере How to Get Rich"
+  caption="How to Get Rich · Netflix"
+/>
+
 Этот сериал Netflix вообще не про IT. Впервые я посмотрел его в 2023 году, а в
 этом пересмотрел с не меньшим удовольствием.
 
@@ -140,6 +192,21 @@ Protocol и Templar Protocol, и всегда рад материалам о б�
 Принципы Рамита пригодились и в хорошие времена, и в трудные.
 
 ## 7. 3Blue1Brown и Теренс Тао: как измерили Вселенную
+
+<div class="grid gap-5 sm:grid-cols-2">
+<VideoThumb
+  image={taoPart1}
+  href="https://www.youtube.com/watch?v=YdOXS_9_P4U"
+  alt="Теренс Тао рядом со схемой планетных орбит"
+  caption="3Blue1Brown, часть 1 · 29 мин"
+/>
+<VideoThumb
+  image={taoPart2}
+  href="https://www.youtube.com/watch?v=hFMaT9oRbs4"
+  alt="Теренс Тао рядом с трёхмерной картой галактик"
+  caption="3Blue1Brown, часть 2 · 26 мин"
+/>
+</div>
 
 Два видео о том, как люди научились измерять расстояния до Луны, Солнца, других
 звёзд и далёких галактик. Первые шаги были сделаны без телескопов и

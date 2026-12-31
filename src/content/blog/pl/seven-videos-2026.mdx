@@ -15,9 +15,19 @@ video:
   youtubeId: '-ldGPaov-K8'
   name: '7 filmów wartych obejrzenia: lista Pavla Smolina z 2026 roku'
   description: 'Pavel Smolin poleca siedem filmów, które odkrył lub obejrzał ponownie w 2026 roku: AI, programowanie, blockchain, kryptografia, finanse osobiste i kosmos.'
-  uploadDate: 2026-12-31
+  uploadDate: 2026-12-31T11:14:17Z
   duration: 'PT10M6S'
 ---
+
+import VideoThumb from '../../../components/VideoThumb.astro';
+import lexFridman from '../../../assets/blog/seven-videos-2026/lex-fridman.jpg';
+import jomaTech from '../../../assets/blog/seven-videos-2026/joma-tech.jpg';
+import karpathy from '../../../assets/blog/seven-videos-2026/karpathy.jpg';
+import blockchain from '../../../assets/blog/seven-videos-2026/blockchain.jpg';
+import computerphile from '../../../assets/blog/seven-videos-2026/computerphile.jpg';
+import howToGetRich from '../../../assets/blog/seven-videos-2026/how-to-get-rich.jpg';
+import taoPart1 from '../../../assets/blog/seven-videos-2026/tao-part-1.jpg';
+import taoPart2 from '../../../assets/blog/seven-videos-2026/tao-part-2.jpg';
 
 W 2026 roku obejrzałem mnóstwo filmów. Jedne pomogły mi rozwinąć się jako
 inżynierowi, inne zmieniły moje podejście do pieniędzy, a jeszcze inne po prostu
@@ -59,6 +69,13 @@ Pozostałe filmy są w oryginale po angielsku.
 
 ## 1. Lex Fridman: rozmowa z twórcami Claude Code
 
+<VideoThumb
+  image={lexFridman}
+  href="https://www.youtube.com/watch?v=Ghu6Od2nCuA"
+  alt="Boris Cherny i Katelyn Lesse na okładce podcastu Lexa Fridmana nr 507"
+  caption="Podcast Lexa Fridmana nr 507 · 2 godz. 34 min"
+/>
+
 Boris Cherny stworzył Claude Code, a Katelyn Lesse kieruje rozwojem platformy
 Claude w Anthropic. W tym odcinku rozmawiają o przyszłości programowania. Lubię
 słuchać o niej od ludzi, którzy sami ją budują.
@@ -72,6 +89,13 @@ trzeba być ekspertem od AI, żeby za nim nadążyć.
 
 ## 2. Joma Tech: dzień z innej epoki
 
+<VideoThumb
+  image={jomaTech}
+  href="https://www.youtube.com/watch?v=Rgx8dpiPwpA"
+  alt="Inżynier rozparty w fotelu przed kilkoma monitorami w domowym biurze"
+  caption="Joma Tech · 8 min"
+/>
+
 Ten skecz o dniu pracy zdalnego inżyniera ukazał się w 2021 roku. Bezsensowne
 spotkania online, koledzy, którzy się nie przemęczają, startup przepalający
 pieniądze inwestorów.
@@ -81,6 +105,13 @@ koniec 2026 roku, przy obecnym rynku pracy w IT, film wygląda jak pomnik złote
 ery programistów. Przez to jest jeszcze zabawniejszy. I trochę smutniejszy.
 
 ## 3. Andrej Karpathy: sieci neuronowe od zera
+
+<VideoThumb
+  image={karpathy}
+  href="https://www.youtube.com/watch?v=VMj-3S1tku0&list=PLAqhIrjkxbuWI23v9cThsA9GvCAUhRvKZ"
+  alt="Andrej Karpathy na tle grafu obliczeniowego sieci neuronowej"
+  caption="Andrej Karpathy · 10 filmów, około 19 godz."
+/>
 
 To nie pojedynczy film, tylko cały kurs. Karpathy był jednym ze współzałożycieli
 OpenAI i kierował działem AI w Tesli, a mimo to nie obiecuje, że w siedem dni
@@ -97,6 +128,13 @@ inżyniera.
 
 ## 4. Artyom Lisovskij: najbardziej niedoceniony film na liście
 
+<VideoThumb
+  image={blockchain}
+  href="https://www.youtube.com/watch?v=yU_bPJX6EhQ"
+  alt="Mężczyzna w czapce puszcza papierowy samolocik, na miniaturze filmu napis „Ethereum vs TON”"
+  caption="Artyom Lisovskij · 37 min, po rosyjsku"
+/>
+
 Trafiłem na niego przypadkiem, w komentarzach pod innym materiałem o
 blockchainie. Autor krytykował tamten film, moim zdaniem słusznie, i zostawił
 link do własnego wyjaśnienia, nagranego dla kolegów z pracy.
@@ -110,6 +148,13 @@ W chwili publikacji tego wpisu film miał około 900 wyświetleń. Zasługuje na
 więcej. Jest po rosyjsku.
 
 ## 5. Computerphile: czy złamano szyfrowanie banków?
+
+<VideoThumb
+  image={computerphile}
+  href="https://www.youtube.com/watch?v=1rQEGKjcVEM"
+  alt="Napis „Bank Encryption is Not Broken” na tle rysunku banku"
+  caption="Computerphile · 11 min"
+/>
 
 Pod koniec 2026 roku w internecie wybuchła panika wokół kryptografii. Trafiałem
 na twierdzenia, że złamano RSA, a następne w kolejce są banki i systemy
@@ -127,6 +172,13 @@ przykład, co zrobić z sensacyjnym nagłówkiem: sprawdzić, co naprawdę wykaz
 
 ## 6. Ramit Sethi: How to Get Rich
 
+<VideoThumb
+  image={howToGetRich}
+  href="https://www.netflix.com/title/81410436"
+  alt="Ramit Sethi idzie ulicą miasta w zwiastunie How to Get Rich"
+  caption="How to Get Rich · Netflix"
+/>
+
 Ten serial Netfliksa nie ma nic wspólnego z IT. Pierwszy raz obejrzałem go w 2023
 roku, a w tym roku wróciłem do niego z równie dużą przyjemnością.
 
@@ -139,6 +191,21 @@ W ostatnich latach moja sytuacja finansowa zmieniała się w obie strony. Zasady
 Ramita przydawały się i w lepszych, i w gorszych momentach.
 
 ## 7. 3Blue1Brown i Terence Tao: jak zmierzono Wszechświat
+
+<div class="grid gap-5 sm:grid-cols-2">
+<VideoThumb
+  image={taoPart1}
+  href="https://www.youtube.com/watch?v=YdOXS_9_P4U"
+  alt="Terence Tao obok schematu orbit planet"
+  caption="3Blue1Brown, część 1 · 29 min"
+/>
+<VideoThumb
+  image={taoPart2}
+  href="https://www.youtube.com/watch?v=hFMaT9oRbs4"
+  alt="Terence Tao obok trójwymiarowej mapy galaktyk"
+  caption="3Blue1Brown, część 2 · 26 min"
+/>
+</div>
 
 Dwa filmy o tym, jak ludzie nauczyli się mierzyć odległość do Księżyca, Słońca,
 innych gwiazd i dalekich galaktyk. Pierwsze kroki postawili bez teleskopów i
